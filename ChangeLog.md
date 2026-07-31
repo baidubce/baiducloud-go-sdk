@@ -1,3 +1,6 @@
+2026-07-30 Version: v0.0.115
+- SDK Core 新增 API Key、AccessToken 鉴权方式支持
+
 2026-07-27 Version: v0.0.114
 - 涉及产品: CLOUDASSISTANT，SDK版本更新
 
