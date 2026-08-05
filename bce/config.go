@@ -56,7 +56,7 @@ type BceClientConfiguration struct {
 	ProxyUrl                  string
 	Region                    string
 	UserAgent                 string
-	Credentials               auth.Credentials
+	Credentials               *auth.BceCredentials
 	SignOption                *auth.SignOptions
 	Retry                     RetryPolicy
 	ConnectionTimeoutInMillis int
