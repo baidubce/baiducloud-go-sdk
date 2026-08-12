@@ -8,9 +8,16 @@ import (
 )
 
 func QuerySandboxes() {
-	// 设置Client的Access Key ID和Secret Access Key，获取AKSK详见:https://cloud.baidu.com/doc/Reference/s/9jwvz2egb
-	ak, sk, endpoint := "Your Ak", "Your Sk", "Your endpoint"
-	client, err := ax.NewClient(ak, sk, endpoint)
+	endpoint := "Your Endpoint"
+
+	// ==== AK/SK 鉴权 ====
+	// ak, sk := "Your Ak", "Your Sk"
+	// client, err := ax.NewClient(ak, sk, endpoint)
+
+	// ==== API Key 鉴权 ====
+	apiKey := "Your ApiKey"
+	client, err := ax.NewClientWithApiKey(apiKey, endpoint)
+
 	if err != nil {
 		fmt.Println("create client err:", err)
 		return
