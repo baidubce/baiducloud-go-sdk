@@ -1,0 +1,8 @@
+package cfc
+
+import "github.com/baidubce/baiducloud-go-sdk/bce"
+
+type ListFunctionsResponse struct {
+	bce.BaseResponse
+	Functions []*FunctionConfiguration `json:"Functions,omitempty"`
+}
