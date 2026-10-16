@@ -2,7 +2,7 @@ package cfc
 
 import "github.com/baidubce/baiducloud-go-sdk/bce"
 
-type UpdateWorkflowResponse struct {
+type UpdateFlowResponse struct {
 	bce.BaseResponse
 	Name        *string `json:"name,omitempty"`
 	WorkspaceId *string `json:"workspaceId,omitempty"`
