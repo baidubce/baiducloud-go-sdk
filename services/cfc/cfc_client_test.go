@@ -3,8 +3,9 @@ package cfc
 import (
 	"encoding/json"
 	"fmt"
+	"net/http"
+	"net/http/httptest"
 	"os"
-	"path/filepath"
 	"reflect"
 	"runtime"
 	"testing"
@@ -14,32 +15,28 @@ import (
 )
 
 var (
-	CFC_CLIENT *Client
+	CFC_CLIENT    *Client
+	cfcTestServer *httptest.Server
 )
 
-// For security reason, ak/sk should not hard write here.
-type Conf struct {
-	AK       string
-	SK       string
-	Endpoint string
-}
-
 func init() {
-	_, f, _, _ := runtime.Caller(0)
-	conf := filepath.Join(filepath.Dir(f), "config.json")
-	fp, err := os.Open(conf)
+	cfcTestServer = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte("{}"))
+	}))
+	var err error
+	CFC_CLIENT, err = NewClient("test-ak", "test-sk", cfcTestServer.URL)
 	if err != nil {
-		log.Fatal("config json file of ak/sk not given:", conf)
-		os.Exit(1)
+		panic(err)
 	}
-	decoder := json.NewDecoder(fp)
-	confObj := &Conf{}
-	decoder.Decode(confObj)
-
-	// ==== AK/SK 鉴权 ====
-	CFC_CLIENT, _ = NewClient(confObj.AK, confObj.SK, confObj.Endpoint)
 
 	log.SetLogLevel(log.WARN)
+}
+
+func TestMain(m *testing.M) {
+	code := m.Run()
+	cfcTestServer.Close()
+	os.Exit(code)
 }
 
 // ExpectEqual is the helper function for test each case
@@ -119,11 +116,10 @@ func TestClient_CreateFunction(t *testing.T) {
 		VpcConfig:       VpcConfig,
 		DeadLetterTopic: util.PtrString(""),
 	}
-	err := CFC_CLIENT.CreateFunction(createFunctionRequest)
+	_, err := CFC_CLIENT.CreateFunction(createFunctionRequest)
 	ExpectEqual(t.Errorf, nil, err)
 }
 func TestClient_CreateTrigger(t *testing.T) {
-	Data := make(map[string]string)
 	createTriggerRequest := &CreateTriggerRequest{
 		Target: util.PtrString(""),
 		Source: util.PtrString(""),
@@ -143,15 +139,15 @@ func TestClient_CreateTrigger(t *testing.T) {
 	fmt.Println(string(data))
 	ExpectEqual(t.Errorf, nil, err)
 }
-func TestClient_CreateWorkflowCreateFlow(t *testing.T) {
-	createWorkflowCreateFlowRequest := &CreateWorkflowCreateFlowRequest{
+func TestClient_CreateFlow(t *testing.T) {
+	createFlowRequest := &CreateFlowRequest{
 		Name:        util.PtrString(""),
 		CfcType:     util.PtrString(""),
 		Definition:  util.PtrString(""),
 		Description: util.PtrString(""),
 	}
-	result := &CreateWorkflowCreateFlowResponse{}
-	result, err := CFC_CLIENT.CreateWorkflowCreateFlow(createWorkflowCreateFlowRequest)
+	result := &CreateFlowResponse{}
+	result, err := CFC_CLIENT.CreateFlow(createFlowRequest)
 	if err != nil {
 		fmt.Println("request failed:", err)
 		return
@@ -164,12 +160,12 @@ func TestClient_CreateWorkflowCreateFlow(t *testing.T) {
 	fmt.Println(string(data))
 	ExpectEqual(t.Errorf, nil, err)
 }
-func TestClient_DeleteAliasInformation(t *testing.T) {
-	deleteAliasInformationRequest := &DeleteAliasInformationRequest{
+func TestClient_DeleteAlias(t *testing.T) {
+	deleteAliasRequest := &DeleteAliasRequest{
 		FunctionName: util.PtrString(""),
 		AliasName:    util.PtrString(""),
 	}
-	err := CFC_CLIENT.DeleteAliasInformation(deleteAliasInformationRequest)
+	err := CFC_CLIENT.DeleteAlias(deleteAliasRequest)
 	ExpectEqual(t.Errorf, nil, err)
 }
 func TestClient_DeleteFunction(t *testing.T) {
@@ -240,23 +236,29 @@ func TestClient_DescribeFlow(t *testing.T) {
 	fmt.Println(string(data))
 	ExpectEqual(t.Errorf, nil, err)
 }
-func TestClient_FunctionCallInterface(t *testing.T) {
-	functionCallInterfaceRequest := &FunctionCallInterfaceRequest{
+func TestClient_Invocations(t *testing.T) {
+	invocationsRequest := &InvocationsRequest{
 		FunctionName:   util.PtrString(""),
 		InvocationType: util.PtrString(""),
 		LogType:        util.PtrString(""),
 		Qualifier:      util.PtrString(""),
+		Payload: map[string]interface{}{
+			"key": "value",
+		},
 	}
-	err := CFC_CLIENT.FunctionCallInterface(functionCallInterfaceRequest)
+	result, err := CFC_CLIENT.Invocations(invocationsRequest)
+	if result != nil {
+		defer result.Close()
+	}
 	ExpectEqual(t.Errorf, nil, err)
 }
-func TestClient_GetAliasInformation(t *testing.T) {
-	getAliasInformationRequest := &GetAliasInformationRequest{
+func TestClient_GetAlias(t *testing.T) {
+	getAliasRequest := &GetAliasRequest{
 		AliasName:    util.PtrString(""),
 		FunctionName: util.PtrString(""),
 	}
-	result := &GetAliasInformationResponse{}
-	result, err := CFC_CLIENT.GetAliasInformation(getAliasInformationRequest)
+	result := &GetAliasResponse{}
+	result, err := CFC_CLIENT.GetAlias(getAliasRequest)
 	if err != nil {
 		fmt.Println("request failed:", err)
 		return
@@ -274,7 +276,7 @@ func TestClient_GetFunction(t *testing.T) {
 		FunctionName: util.PtrString(""),
 		Qualifier:    util.PtrString(""),
 	}
-	err := CFC_CLIENT.GetFunction(getFunctionRequest)
+	_, err := CFC_CLIENT.GetFunction(getFunctionRequest)
 	ExpectEqual(t.Errorf, nil, err)
 }
 func TestClient_GetFunctionConfiguration(t *testing.T) {
@@ -282,7 +284,7 @@ func TestClient_GetFunctionConfiguration(t *testing.T) {
 		FunctionName: util.PtrString(""),
 		Qualifier:    util.PtrString(""),
 	}
-	err := CFC_CLIENT.GetFunctionConfiguration(getFunctionConfigurationRequest)
+	_, err := CFC_CLIENT.GetFunctionConfiguration(getFunctionConfigurationRequest)
 	ExpectEqual(t.Errorf, nil, err)
 }
 func TestClient_ListAliases(t *testing.T) {
@@ -402,14 +404,14 @@ func TestClient_PublishVersion(t *testing.T) {
 	fmt.Println(string(data))
 	ExpectEqual(t.Errorf, nil, err)
 }
-func TestClient_RetrieveExecutionHistory(t *testing.T) {
-	retrieveExecutionHistoryRequest := &RetrieveExecutionHistoryRequest{
+func TestClient_GetExecutionHistory(t *testing.T) {
+	getExecutionHistoryRequest := &GetExecutionHistoryRequest{
 		FlowName:      util.PtrString(""),
 		ExecutionName: util.PtrString(""),
 		Limit:         util.PtrInt32(int32(0)),
 	}
-	result := &RetrieveExecutionHistoryResponse{}
-	result, err := CFC_CLIENT.RetrieveExecutionHistory(retrieveExecutionHistoryRequest)
+	result := &GetExecutionHistoryResponse{}
+	result, err := CFC_CLIENT.GetExecutionHistory(getExecutionHistoryRequest)
 	if err != nil {
 		fmt.Println("request failed:", err)
 		return
@@ -469,15 +471,15 @@ func TestClient_StopExecution(t *testing.T) {
 	fmt.Println(string(data))
 	ExpectEqual(t.Errorf, nil, err)
 }
-func TestClient_UpdateAliasInformation(t *testing.T) {
-	updateAliasInformationRequest := &UpdateAliasInformationRequest{
+func TestClient_UpdateAlias(t *testing.T) {
+	updateAliasRequest := &UpdateAliasRequest{
 		FunctionName:    util.PtrString(""),
 		AliasName:       util.PtrString(""),
 		FunctionVersion: util.PtrString(""),
 		Description:     util.PtrString(""),
 	}
-	result := &UpdateAliasInformationResponse{}
-	result, err := CFC_CLIENT.UpdateAliasInformation(updateAliasInformationRequest)
+	result := &UpdateAliasResponse{}
+	result, err := CFC_CLIENT.UpdateAlias(updateAliasRequest)
 	if err != nil {
 		fmt.Println("request failed:", err)
 		return
@@ -499,7 +501,7 @@ func TestClient_UpdateFunctionCode(t *testing.T) {
 		Publish:      util.PtrBool(false),
 		DryRun:       util.PtrBool(false),
 	}
-	err := CFC_CLIENT.UpdateFunctionCode(updateFunctionCodeRequest)
+	_, err := CFC_CLIENT.UpdateFunctionCode(updateFunctionCodeRequest)
 	ExpectEqual(t.Errorf, nil, err)
 }
 func TestClient_UpdateFunctionConfig(t *testing.T) {
@@ -524,11 +526,10 @@ func TestClient_UpdateFunctionConfig(t *testing.T) {
 		VpcConfig:       VpcConfig,
 		DeadLetterTopic: util.PtrString(""),
 	}
-	err := CFC_CLIENT.UpdateFunctionConfig(updateFunctionConfigRequest)
+	_, err := CFC_CLIENT.UpdateFunctionConfig(updateFunctionConfigRequest)
 	ExpectEqual(t.Errorf, nil, err)
 }
 func TestClient_UpdateTrigger(t *testing.T) {
-	Data := make(map[string]string)
 	updateTriggerRequest := &UpdateTriggerRequest{
 		RelationId: util.PtrString(""),
 		Target:     util.PtrString(""),
@@ -549,15 +550,15 @@ func TestClient_UpdateTrigger(t *testing.T) {
 	fmt.Println(string(data))
 	ExpectEqual(t.Errorf, nil, err)
 }
-func TestClient_UpdateWorkflow(t *testing.T) {
-	updateWorkflowRequest := &UpdateWorkflowRequest{
+func TestClient_UpdateFlow(t *testing.T) {
+	updateFlowRequest := &UpdateFlowRequest{
 		Name:        util.PtrString(""),
 		CfcType:     util.PtrString(""),
 		Definition:  util.PtrString(""),
 		Description: util.PtrString(""),
 	}
-	result := &UpdateWorkflowResponse{}
-	result, err := CFC_CLIENT.UpdateWorkflow(updateWorkflowRequest)
+	result := &UpdateFlowResponse{}
+	result, err := CFC_CLIENT.UpdateFlow(updateFlowRequest)
 	if err != nil {
 		fmt.Println("request failed:", err)
 		return
@@ -570,9 +571,9 @@ func TestClient_UpdateWorkflow(t *testing.T) {
 	fmt.Println(string(data))
 	ExpectEqual(t.Errorf, nil, err)
 }
-func TestClient_WorkflowListListflow(t *testing.T) {
-	result := &WorkflowListListflowResponse{}
-	result, err := CFC_CLIENT.WorkflowListListflow()
+func TestClient_ListFlow(t *testing.T) {
+	result := &ListFlowResponse{}
+	result, err := CFC_CLIENT.ListFlow()
 	if err != nil {
 		fmt.Println("request failed:", err)
 		return

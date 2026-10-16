@@ -2,7 +2,7 @@ package cfc
 
 import "github.com/baidubce/baiducloud-go-sdk/bce"
 
-type GetAliasInformationResponse struct {
+type GetAliasResponse struct {
 	bce.BaseResponse
 	AliasBrn        *string `json:"AliasBrn,omitempty"`
 	AliasArn        *string `json:"AliasArn,omitempty"`

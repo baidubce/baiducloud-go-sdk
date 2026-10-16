@@ -1,6 +1,6 @@
 package cfc
 
-type UpdateWorkflowRequest struct {
+type UpdateFlowRequest struct {
 	Name        *string `json:"name,omitempty"`
 	CfcType     *string `json:"type,omitempty"`
 	Definition  *string `json:"definition,omitempty"`

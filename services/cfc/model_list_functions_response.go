@@ -4,5 +4,6 @@ import "github.com/baidubce/baiducloud-go-sdk/bce"
 
 type ListFunctionsResponse struct {
 	bce.BaseResponse
-	Functions []*FunctionConfiguration `json:"Functions,omitempty"`
+	Functions  []*FunctionConfiguration `json:"Functions,omitempty"`
+	NextMarker *string                  `json:"NextMarker,omitempty"`
 }

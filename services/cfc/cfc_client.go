@@ -1,6 +1,7 @@
 package cfc
 
 import (
+	"fmt"
 	"github.com/baidubce/baiducloud-go-sdk/bce"
 	"github.com/baidubce/baiducloud-go-sdk/core/http"
 	"github.com/baidubce/baiducloud-go-sdk/core/util"
@@ -36,14 +37,20 @@ func (c *Client) CreateAlias(request *CreateAliasRequest) (*CreateAliasResponse,
 //   - request: the arguments to CreateFunction
 //
 // RETURNS:
-
-// - error: nil if success otherwise the specific error
-func (c *Client) CreateFunction(request *CreateFunctionRequest) error {
-	return bce.NewRequestBuilder(c).
+//   - CreateFunctionResponse: The created function configuration.
+//   - error: nil if success otherwise the specific error
+func (c *Client) CreateFunction(request *CreateFunctionRequest) (*CreateFunctionResponse, error) {
+	result := &CreateFunctionResponse{}
+	err := bce.NewRequestBuilder(c).
 		WithMethod(http.POST).
 		WithURL(getCreateFunctionUri()).
 		WithBody(request).
+		WithResult(result).
 		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
 }
 
 // CreateTrigger
@@ -68,19 +75,19 @@ func (c *Client) CreateTrigger(request *CreateTriggerRequest) (*CreateTriggerRes
 	return result, nil
 }
 
-// CreateWorkflowCreateFlow
+// CreateFlow
 //
 // PARAMS:
-//   - request: the arguments to CreateWorkflowCreateFlow
+//   - request: the arguments to CreateFlow
 //
 // RETURNS:
-//   - CreateWorkflowCreateFlowResponse: The return type of the CreateWorkflowCreateFlow interface.
+//   - CreateFlowResponse: The return type of the CreateFlow interface.
 //   - error: nil if success otherwise the specific error
-func (c *Client) CreateWorkflowCreateFlow(request *CreateWorkflowCreateFlowRequest) (*CreateWorkflowCreateFlowResponse, error) {
-	result := &CreateWorkflowCreateFlowResponse{}
+func (c *Client) CreateFlow(request *CreateFlowRequest) (*CreateFlowResponse, error) {
+	result := &CreateFlowResponse{}
 	err := bce.NewRequestBuilder(c).
 		WithMethod(http.POST).
-		WithURL(getCreateWorkflowCreateFlowUri()).
+		WithURL(getCreateFlowUri()).
 		WithBody(request).
 		WithResult(result).
 		Do()
@@ -90,18 +97,18 @@ func (c *Client) CreateWorkflowCreateFlow(request *CreateWorkflowCreateFlowReque
 	return result, nil
 }
 
-// DeleteAliasInformation
+// DeleteAlias
 //
 // PARAMS:
-//   - request: the arguments to DeleteAliasInformation
+//   - request: the arguments to DeleteAlias
 //
 // RETURNS:
 
 // - error: nil if success otherwise the specific error
-func (c *Client) DeleteAliasInformation(request *DeleteAliasInformationRequest) error {
+func (c *Client) DeleteAlias(request *DeleteAliasRequest) error {
 	return bce.NewRequestBuilder(c).
 		WithMethod(http.DELETE).
-		WithURL(getDeleteAliasInformationUri(util.StringValue(request.FunctionName), util.StringValue(request.AliasName))).
+		WithURL(getDeleteAliasUri(util.StringValue(request.FunctionName), util.StringValue(request.AliasName))).
 		Do()
 }
 
@@ -215,37 +222,44 @@ func (c *Client) DescribeFlow(request *DescribeFlowRequest) (*DescribeFlowRespon
 	return result, nil
 }
 
-// FunctionCallInterface
+// Invocations
 //
 // PARAMS:
-//   - request: the arguments to FunctionCallInterface
+//   - request: the arguments to Invocations
 //
 // RETURNS:
-
-// - error: nil if success otherwise the specific error
-func (c *Client) FunctionCallInterface(request *FunctionCallInterfaceRequest) error {
-	return bce.NewRequestBuilder(c).
+//   - StreamResponse: The raw function result. The caller must close its Body.
+//   - error: nil if success otherwise the specific error
+func (c *Client) Invocations(request *InvocationsRequest) (*bce.StreamResponse, error) {
+	result := &bce.StreamResponse{}
+	err := bce.NewRequestBuilder(c).
 		WithMethod(http.POST).
-		WithURL(getFunctionCallInterfaceUri(util.StringValue(request.FunctionName))).
+		WithURL(getInvocationsUri(util.StringValue(request.FunctionName))).
 		WithQueryParamFilter("InvocationType", util.StringValue(request.InvocationType)).
 		WithQueryParamFilter("LogType", util.StringValue(request.LogType)).
 		WithQueryParamFilter("Qualifier", util.StringValue(request.Qualifier)).
+		WithBody(request.Payload).
+		WithStreamResult(result).
 		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
 }
 
-// GetAliasInformation
+// GetAlias
 //
 // PARAMS:
-//   - request: the arguments to GetAliasInformation
+//   - request: the arguments to GetAlias
 //
 // RETURNS:
-//   - GetAliasInformationResponse: The return type of the GetAliasInformation interface.
+//   - GetAliasResponse: The return type of the GetAlias interface.
 //   - error: nil if success otherwise the specific error
-func (c *Client) GetAliasInformation(request *GetAliasInformationRequest) (*GetAliasInformationResponse, error) {
-	result := &GetAliasInformationResponse{}
+func (c *Client) GetAlias(request *GetAliasRequest) (*GetAliasResponse, error) {
+	result := &GetAliasResponse{}
 	err := bce.NewRequestBuilder(c).
 		WithMethod(http.GET).
-		WithURL(getGetAliasInformationUri(util.StringValue(request.AliasName), util.StringValue(request.FunctionName))).
+		WithURL(getGetAliasUri(util.StringValue(request.AliasName), util.StringValue(request.FunctionName))).
 		WithResult(result).
 		Do()
 	if err != nil {
@@ -260,14 +274,20 @@ func (c *Client) GetAliasInformation(request *GetAliasInformationRequest) (*GetA
 //   - request: the arguments to GetFunction
 //
 // RETURNS:
-
-// - error: nil if success otherwise the specific error
-func (c *Client) GetFunction(request *GetFunctionRequest) error {
-	return bce.NewRequestBuilder(c).
+//   - GetFunctionResponse: The function code location and configuration.
+//   - error: nil if success otherwise the specific error
+func (c *Client) GetFunction(request *GetFunctionRequest) (*GetFunctionResponse, error) {
+	result := &GetFunctionResponse{}
+	err := bce.NewRequestBuilder(c).
 		WithMethod(http.GET).
 		WithURL(getGetFunctionUri(util.StringValue(request.FunctionName))).
 		WithQueryParamFilter("Qualifier", util.StringValue(request.Qualifier)).
+		WithResult(result).
 		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
 }
 
 // GetFunctionConfiguration
@@ -276,14 +296,20 @@ func (c *Client) GetFunction(request *GetFunctionRequest) error {
 //   - request: the arguments to GetFunctionConfiguration
 //
 // RETURNS:
-
-// - error: nil if success otherwise the specific error
-func (c *Client) GetFunctionConfiguration(request *GetFunctionConfigurationRequest) error {
-	return bce.NewRequestBuilder(c).
+//   - GetFunctionConfigurationResponse: The function configuration.
+//   - error: nil if success otherwise the specific error
+func (c *Client) GetFunctionConfiguration(request *GetFunctionConfigurationRequest) (*GetFunctionConfigurationResponse, error) {
+	result := &GetFunctionConfigurationResponse{}
+	err := bce.NewRequestBuilder(c).
 		WithMethod(http.GET).
 		WithURL(getGetFunctionConfigurationUri(util.StringValue(request.FunctionName))).
 		WithQueryParamFilter("Qualifier", util.StringValue(request.Qualifier)).
+		WithResult(result).
 		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
 }
 
 // ListAliases
@@ -423,19 +449,19 @@ func (c *Client) PublishVersion(request *PublishVersionRequest) (*PublishVersion
 	return result, nil
 }
 
-// RetrieveExecutionHistory
+// GetExecutionHistory
 //
 // PARAMS:
-//   - request: the arguments to RetrieveExecutionHistory
+//   - request: the arguments to GetExecutionHistory
 //
 // RETURNS:
-//   - RetrieveExecutionHistoryResponse: The return type of the RetrieveExecutionHistory interface.
+//   - GetExecutionHistoryResponse: The return type of the GetExecutionHistory interface.
 //   - error: nil if success otherwise the specific error
-func (c *Client) RetrieveExecutionHistory(request *RetrieveExecutionHistoryRequest) (*RetrieveExecutionHistoryResponse, error) {
-	result := &RetrieveExecutionHistoryResponse{}
+func (c *Client) GetExecutionHistory(request *GetExecutionHistoryRequest) (*GetExecutionHistoryResponse, error) {
+	result := &GetExecutionHistoryResponse{}
 	err := bce.NewRequestBuilder(c).
 		WithMethod(http.GET).
-		WithURL(getRetrieveExecutionHistoryUri()).
+		WithURL(getGetExecutionHistoryUri()).
 		WithQueryParamFilter("flowName", util.StringValue(request.FlowName)).
 		WithQueryParamFilter("executionName", util.StringValue(request.ExecutionName)).
 		WithQueryParamFilter("limit", util.Int32Value(request.Limit)).
@@ -507,19 +533,19 @@ func (c *Client) StopExecution(request *StopExecutionRequest) (*StopExecutionRes
 	return result, nil
 }
 
-// UpdateAliasInformation
+// UpdateAlias
 //
 // PARAMS:
-//   - request: the arguments to UpdateAliasInformation
+//   - request: the arguments to UpdateAlias
 //
 // RETURNS:
-//   - UpdateAliasInformationResponse: The return type of the UpdateAliasInformation interface.
+//   - UpdateAliasResponse: The return type of the UpdateAlias interface.
 //   - error: nil if success otherwise the specific error
-func (c *Client) UpdateAliasInformation(request *UpdateAliasInformationRequest) (*UpdateAliasInformationResponse, error) {
-	result := &UpdateAliasInformationResponse{}
+func (c *Client) UpdateAlias(request *UpdateAliasRequest) (*UpdateAliasResponse, error) {
+	result := &UpdateAliasResponse{}
 	err := bce.NewRequestBuilder(c).
 		WithMethod(http.PUT).
-		WithURL(getUpdateAliasInformationUri(util.StringValue(request.FunctionName), util.StringValue(request.AliasName))).
+		WithURL(getUpdateAliasUri(util.StringValue(request.FunctionName), util.StringValue(request.AliasName))).
 		WithBody(request).
 		WithResult(result).
 		Do()
@@ -535,14 +561,20 @@ func (c *Client) UpdateAliasInformation(request *UpdateAliasInformationRequest) 
 //   - request: the arguments to UpdateFunctionCode
 //
 // RETURNS:
-
-// - error: nil if success otherwise the specific error
-func (c *Client) UpdateFunctionCode(request *UpdateFunctionCodeRequest) error {
-	return bce.NewRequestBuilder(c).
+//   - UpdateFunctionCodeResponse: The updated function configuration.
+//   - error: nil if success otherwise the specific error
+func (c *Client) UpdateFunctionCode(request *UpdateFunctionCodeRequest) (*UpdateFunctionCodeResponse, error) {
+	result := &UpdateFunctionCodeResponse{}
+	err := bce.NewRequestBuilder(c).
 		WithMethod(http.PUT).
 		WithURL(getUpdateFunctionCodeUri(util.StringValue(request.FunctionName))).
 		WithBody(request).
+		WithResult(result).
 		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
 }
 
 // UpdateFunctionConfig
@@ -551,14 +583,20 @@ func (c *Client) UpdateFunctionCode(request *UpdateFunctionCodeRequest) error {
 //   - request: the arguments to UpdateFunctionConfig
 //
 // RETURNS:
-
-// - error: nil if success otherwise the specific error
-func (c *Client) UpdateFunctionConfig(request *UpdateFunctionConfigRequest) error {
-	return bce.NewRequestBuilder(c).
+//   - UpdateFunctionConfigResponse: The updated function configuration.
+//   - error: nil if success otherwise the specific error
+func (c *Client) UpdateFunctionConfig(request *UpdateFunctionConfigRequest) (*UpdateFunctionConfigResponse, error) {
+	result := &UpdateFunctionConfigResponse{}
+	err := bce.NewRequestBuilder(c).
 		WithMethod(http.PUT).
 		WithURL(getUpdateFunctionConfigUri(util.StringValue(request.FunctionName))).
 		WithBody(request).
+		WithResult(result).
 		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
 }
 
 // UpdateTrigger
@@ -583,19 +621,19 @@ func (c *Client) UpdateTrigger(request *UpdateTriggerRequest) (*UpdateTriggerRes
 	return result, nil
 }
 
-// UpdateWorkflow
+// UpdateFlow
 //
 // PARAMS:
-//   - request: the arguments to UpdateWorkflow
+//   - request: the arguments to UpdateFlow
 //
 // RETURNS:
-//   - UpdateWorkflowResponse: The return type of the UpdateWorkflow interface.
+//   - UpdateFlowResponse: The return type of the UpdateFlow interface.
 //   - error: nil if success otherwise the specific error
-func (c *Client) UpdateWorkflow(request *UpdateWorkflowRequest) (*UpdateWorkflowResponse, error) {
-	result := &UpdateWorkflowResponse{}
+func (c *Client) UpdateFlow(request *UpdateFlowRequest) (*UpdateFlowResponse, error) {
+	result := &UpdateFlowResponse{}
 	err := bce.NewRequestBuilder(c).
 		WithMethod(http.PUT).
-		WithURL(getUpdateWorkflowUri()).
+		WithURL(getUpdateFlowUri()).
 		WithBody(request).
 		WithResult(result).
 		Do()
@@ -605,23 +643,95 @@ func (c *Client) UpdateWorkflow(request *UpdateWorkflowRequest) (*UpdateWorkflow
 	return result, nil
 }
 
-// WorkflowListListflow
+// ListFlow
 //
 // PARAMS:
-//   - request: the arguments to WorkflowListListflow
+//   - request: the arguments to ListFlow
 //
 // RETURNS:
-//   - WorkflowListListflowResponse: The return type of the WorkflowListListflow interface.
+//   - ListFlowResponse: The return type of the ListFlow interface.
 //   - error: nil if success otherwise the specific error
-func (c *Client) WorkflowListListflow() (*WorkflowListListflowResponse, error) {
-	result := &WorkflowListListflowResponse{}
+func (c *Client) ListFlow() (*ListFlowResponse, error) {
+	result := &ListFlowResponse{}
 	err := bce.NewRequestBuilder(c).
 		WithMethod(http.GET).
-		WithURL(getWorkflowListListflowUri()).
+		WithURL(getListFlowUri()).
 		WithResult(result).
 		Do()
 	if err != nil {
 		return nil, err
 	}
 	return result, nil
+}
+
+// CreateEventSourceMapping creates a mapping from an event source to a CFC function.
+func (c *Client) CreateEventSourceMapping(request *CreateEventSourceMappingRequest) (*EventSourceMapping, error) {
+	result := &EventSourceMapping{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.POST).
+		WithURL(getEventSourceMappingsUri()).
+		WithBody(request).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// GetEventSourceMapping retrieves an event source mapping by UUID.
+func (c *Client) GetEventSourceMapping(request *GetEventSourceMappingRequest) (*EventSourceMapping, error) {
+	result := &EventSourceMapping{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.GET).
+		WithURL(getEventSourceMappingUri(util.StringValue(request.UUID))).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// ListEventSourceMappings lists event source mappings, optionally filtered by function.
+func (c *Client) ListEventSourceMappings(request *ListEventSourceMappingsRequest) (*ListEventSourceMappingsResponse, error) {
+	result := &ListEventSourceMappingsResponse{}
+	builder := bce.NewRequestBuilder(c).
+		WithMethod(http.GET).
+		WithURL(getEventSourceMappingsUri())
+	if request != nil {
+		builder.WithQueryParamFilter("FunctionName", util.StringValue(request.FunctionName)).
+			WithQueryParamFilter("Marker", util.StringValue(request.Marker))
+		if request.MaxItems != nil {
+			builder.WithQueryParam("MaxItems", fmt.Sprintf("%d", *request.MaxItems))
+		}
+	}
+	err := builder.WithResult(result).Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// UpdateEventSourceMapping updates an event source mapping by UUID.
+func (c *Client) UpdateEventSourceMapping(request *UpdateEventSourceMappingRequest) (*EventSourceMapping, error) {
+	result := &EventSourceMapping{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.PUT).
+		WithURL(getEventSourceMappingUri(util.StringValue(request.UUID))).
+		WithBody(request).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// DeleteEventSourceMapping deletes an event source mapping by UUID.
+func (c *Client) DeleteEventSourceMapping(request *DeleteEventSourceMappingRequest) error {
+	return bce.NewRequestBuilder(c).
+		WithMethod(http.DELETE).
+		WithURL(getEventSourceMappingUri(util.StringValue(request.UUID))).
+		Do()
 }

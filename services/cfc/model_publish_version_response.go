@@ -20,7 +20,7 @@ type PublishVersionResponse struct {
 	Version      *string            `json:"Version,omitempty"`
 	Runtime      *string            `json:"Runtime,omitempty"`
 	MemorySize   *int32             `json:"MemorySize,omitempty"`
-	Environment  *map[string]string `json:"Environment,omitempty"`
+	Environment  *Environment       `json:"Environment,omitempty"`
 	CommitId     *string            `json:"CommitId,omitempty"`
 	Role         *string            `json:"Role,omitempty"`
 	LogType      *string            `json:"LogType,omitempty"`

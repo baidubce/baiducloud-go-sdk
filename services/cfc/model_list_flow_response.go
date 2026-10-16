@@ -2,7 +2,7 @@ package cfc
 
 import "github.com/baidubce/baiducloud-go-sdk/bce"
 
-type WorkflowListListflowResponse struct {
+type ListFlowResponse struct {
 	bce.BaseResponse
 	Flows                 []*map[string]string `json:"flows,omitempty"`
 	FlowsCreatedTime      *string              `json:"flows[].createdTime,omitempty"`

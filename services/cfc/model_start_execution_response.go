@@ -6,8 +6,8 @@ type StartExecutionResponse struct {
 	bce.BaseResponse
 	Input          *string `json:"input,omitempty"`
 	Output         *string `json:"output,omitempty"`
-	StartedTime    *int32  `json:"startedTime,omitempty"`
-	StoppedTime    *int32  `json:"stoppedTime,omitempty"`
+	StartedTime    *int64  `json:"startedTime,omitempty"`
+	StoppedTime    *int64  `json:"stoppedTime,omitempty"`
 	FlowName       *string `json:"flowName,omitempty"`
 	Name           *string `json:"name,omitempty"`
 	Status         *string `json:"status,omitempty"`

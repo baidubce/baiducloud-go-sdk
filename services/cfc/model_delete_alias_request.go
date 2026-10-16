@@ -1,6 +1,6 @@
 package cfc
 
-type DeleteAliasInformationRequest struct {
+type DeleteAliasRequest struct {
 	FunctionName *string `json:"-"`
 	AliasName    *string `json:"-"`
 }

@@ -1,6 +1,6 @@
 package cfc
 
-type UpdateAliasInformationRequest struct {
+type UpdateAliasRequest struct {
 	FunctionName    *string `json:"-"`
 	AliasName       *string `json:"-"`
 	FunctionVersion *string `json:"FunctionVersion,omitempty"`
