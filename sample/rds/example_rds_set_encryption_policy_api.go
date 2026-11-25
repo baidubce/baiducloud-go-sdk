@@ -17,9 +17,17 @@ func SetEncryptionPolicyApi() {
 		fmt.Println("create client err:", err)
 		return
 	}
+	BackupPolicy := &rds.UpdateEncryptPolicyRequest{
+		EncryptStrategy: &rds.EncryptPolicyRequest{
+			EncryptEnable:            util.PtrBool(false),
+			KeyManagementType:        util.PtrString(""),
+			KeyManagementServiceName: util.PtrString(""),
+			SecretKeyID:              util.PtrString(""),
+		},
+	}
 	setEncryptionPolicyApiRequest := &rds.SetEncryptionPolicyApiRequest{
 		InstanceId:   util.PtrString(""),
-		BackupPolicy: []*rds.UpdateEncryptPolicyRequest{},
+		BackupPolicy: BackupPolicy,
 	}
 	err = client.SetEncryptionPolicyApi(setEncryptionPolicyApiRequest)
 	if err != nil {

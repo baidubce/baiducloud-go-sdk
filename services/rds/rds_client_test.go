@@ -70,8 +70,22 @@ func ExpectEqual(alert func(format string, args ...interface{}),
 }
 
 func TestClient_AddAccountApiAtTableGranularity(t *testing.T) {
+	Privilege := &TableLevelPrivilegeRequest{
+		RdsType:   util.PtrString(""),
+		Globals:   []*string{},
+		Databases: []*TableLevelDbPrivilege{},
+		Tables:    []*TableLevelTbPrivilege{},
+		Proxys:    []*ProxyWrFlagInfo{},
+	}
 	addAccountApiAtTableGranularityRequest := &AddAccountApiAtTableGranularityRequest{
-		InstanceId: util.PtrString(""),
+		InstanceId:    util.PtrString(""),
+		User:          util.PtrString(""),
+		Host:          util.PtrString(""),
+		Password:      util.PtrString(""),
+		RdsType:       util.PtrString(""),
+		SuperUserFlag: util.PtrString(""),
+		Remark:        util.PtrString(""),
+		Privilege:     Privilege,
 	}
 	err := RDS_CLIENT.AddAccountApiAtTableGranularity(addAccountApiAtTableGranularityRequest)
 	ExpectEqual(t.Errorf, nil, err)
@@ -109,6 +123,15 @@ func TestClient_BatchConfigurationOfInstances(t *testing.T) {
 	fmt.Println(string(data))
 	ExpectEqual(t.Errorf, nil, err)
 }
+func TestClient_BatchJoinTheHotActiveInstanceGroup(t *testing.T) {
+	batchJoinTheHotActiveInstanceGroupRequest := &BatchJoinTheHotActiveInstanceGroupRequest{
+		LeaderId:    util.PtrString(""),
+		FollowerIds: []*string{},
+		Name:        util.PtrString(""),
+	}
+	err := RDS_CLIENT.BatchJoinTheHotActiveInstanceGroup(batchJoinTheHotActiveInstanceGroupRequest)
+	ExpectEqual(t.Errorf, nil, err)
+}
 func TestClient_BindingTags(t *testing.T) {
 	bindingTagsRequest := &BindingTagsRequest{
 		Resources: []*Resource{},
@@ -123,6 +146,22 @@ func TestClient_ChangeAccountPassword(t *testing.T) {
 		Password:    util.PtrString(""),
 	}
 	err := RDS_CLIENT.ChangeAccountPassword(changeAccountPasswordRequest)
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_ChangeOfMainRole(t *testing.T) {
+	changeOfMainRoleRequest := &ChangeOfMainRoleRequest{
+		GroupId:  util.PtrString(""),
+		LeaderId: util.PtrString(""),
+	}
+	err := RDS_CLIENT.ChangeOfMainRole(changeOfMainRoleRequest)
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_ChangeTheNameOfTheHotActiveInstanceGroup(t *testing.T) {
+	changeTheNameOfTheHotActiveInstanceGroupRequest := &ChangeTheNameOfTheHotActiveInstanceGroupRequest{
+		GroupId: util.PtrString(""),
+		Name:    util.PtrString(""),
+	}
+	err := RDS_CLIENT.ChangeTheNameOfTheHotActiveInstanceGroup(changeTheNameOfTheHotActiveInstanceGroupRequest)
 	ExpectEqual(t.Errorf, nil, err)
 }
 func TestClient_CheckTheWhitelist(t *testing.T) {
@@ -295,6 +334,54 @@ func TestClient_CreateAccount(t *testing.T) {
 	err := RDS_CLIENT.CreateAccount(createAccountRequest)
 	ExpectEqual(t.Errorf, nil, err)
 }
+func TestClient_CreateInstanceGroup(t *testing.T) {
+	createInstanceGroupRequest := &CreateInstanceGroupRequest{
+		Name:     util.PtrString(""),
+		LeaderId: util.PtrString(""),
+	}
+	result := &CreateInstanceGroupResponse{}
+	result, err := RDS_CLIENT.CreateInstanceGroup(createInstanceGroupRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_CreateReadOnlyGroup(t *testing.T) {
+	createReadOnlyGroupRequest := &CreateReadOnlyGroupRequest{
+		SourceAppId:       util.PtrString(""),
+		VpcId:             util.PtrString(""),
+		SubnetId:          util.PtrString(""),
+		RoGroupName:       util.PtrString(""),
+		EnableDelayOff:    util.PtrBool(false),
+		LeastAppAmount:    util.PtrInt32(int32(0)),
+		BalanceReload:     util.PtrBool(false),
+		BgwGroupExclusive: util.PtrBool(false),
+		BgwGroupId:        util.PtrString(""),
+		EntryPort:         util.PtrInt32(int32(0)),
+		VnetIp:            util.PtrString(""),
+		DelayThreshold:    util.PtrInt32(int32(0)),
+	}
+	result := &CreateReadOnlyGroupResponse{}
+	result, err := RDS_CLIENT.CreateReadOnlyGroup(createReadOnlyGroupRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
 func TestClient_CreateReadOnlyInstance(t *testing.T) {
 	Billing := &Billing{
 		PaymentTiming: util.PtrString(""),
@@ -341,12 +428,34 @@ func TestClient_CreateReadOnlyInstance(t *testing.T) {
 	fmt.Println(string(data))
 	ExpectEqual(t.Errorf, nil, err)
 }
+func TestClient_DeleteASingleInstance(t *testing.T) {
+	deleteASingleInstanceRequest := &DeleteASingleInstanceRequest{
+		InstanceId: util.PtrString(""),
+	}
+	err := RDS_CLIENT.DeleteASingleInstance(deleteASingleInstanceRequest)
+	ExpectEqual(t.Errorf, nil, err)
+}
 func TestClient_DeleteAccount(t *testing.T) {
 	deleteAccountRequest := &DeleteAccountRequest{
 		InstanceId:  util.PtrString(""),
 		AccountName: util.PtrString(""),
 	}
 	err := RDS_CLIENT.DeleteAccount(deleteAccountRequest)
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_DeleteHotActiveInstanceGroup(t *testing.T) {
+	deleteHotActiveInstanceGroupRequest := &DeleteHotActiveInstanceGroupRequest{
+		GroupId: util.PtrString(""),
+	}
+	err := RDS_CLIENT.DeleteHotActiveInstanceGroup(deleteHotActiveInstanceGroupRequest)
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_DeleteReadOnlyGroup(t *testing.T) {
+	deleteReadOnlyGroupRequest := &DeleteReadOnlyGroupRequest{
+		SourceAppId: util.PtrString(""),
+		RoGroupId:   util.PtrString(""),
+	}
+	err := RDS_CLIENT.DeleteReadOnlyGroup(deleteReadOnlyGroupRequest)
 	ExpectEqual(t.Errorf, nil, err)
 }
 func TestClient_DeleteTheDatabase(t *testing.T) {
@@ -408,6 +517,95 @@ func TestClient_ErrorLogList(t *testing.T) {
 	}
 	result := &ErrorLogListResponse{}
 	result, err := RDS_CLIENT.ErrorLogList(errorLogListRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_ExampleGroupList(t *testing.T) {
+	exampleGroupListRequest := &ExampleGroupListRequest{
+		Manner:           util.PtrString(""),
+		Order:            util.PtrString(""),
+		OrderBy:          util.PtrString(""),
+		PageNo:           util.PtrInt32(int32(0)),
+		PageSize:         util.PtrInt32(int32(0)),
+		FilterMapStr:     util.PtrString(""),
+		DaysToExpiration: util.PtrString(""),
+	}
+	result := &ExampleGroupListResponse{}
+	result, err := RDS_CLIENT.ExampleGroupList(exampleGroupListRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_ExitTheHotActiveInstanceGroup(t *testing.T) {
+	exitTheHotActiveInstanceGroupRequest := &ExitTheHotActiveInstanceGroupRequest{
+		GroupId:    util.PtrString(""),
+		InstanceId: util.PtrString(""),
+	}
+	err := RDS_CLIENT.ExitTheHotActiveInstanceGroup(exitTheHotActiveInstanceGroupRequest)
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_ForceSwitchingOfHotActiveInstanceGroups(t *testing.T) {
+	forceSwitchingOfHotActiveInstanceGroupsRequest := &ForceSwitchingOfHotActiveInstanceGroupsRequest{
+		GroupId:   util.PtrString(""),
+		LeaderId:  util.PtrString(""),
+		Force:     util.PtrInt32(int32(0)),
+		MaxBehind: util.PtrInt32(int32(0)),
+	}
+	result := &ForceSwitchingOfHotActiveInstanceGroupsResponse{}
+	result, err := RDS_CLIENT.ForceSwitchingOfHotActiveInstanceGroups(forceSwitchingOfHotActiveInstanceGroupsRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_GetInstanceLargeVersionListApi(t *testing.T) {
+	getInstanceLargeVersionListApiRequest := &GetInstanceLargeVersionListApiRequest{
+		InstanceId: util.PtrString(""),
+	}
+	result := &GetInstanceLargeVersionListApiResponse{}
+	result, err := RDS_CLIENT.GetInstanceLargeVersionListApi(getInstanceLargeVersionListApiRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_GetOrderStatus(t *testing.T) {
+	getOrderStatusRequest := &GetOrderStatusRequest{
+		OrderId: util.PtrString(""),
+	}
+	result := &GetOrderStatusResponse{}
+	result, err := RDS_CLIENT.GetOrderStatus(getOrderStatusRequest)
 	if err != nil {
 		fmt.Println("request failed:", err)
 		return
@@ -499,6 +697,70 @@ func TestClient_GetPgLogList(t *testing.T) {
 	fmt.Println(string(data))
 	ExpectEqual(t.Errorf, nil, err)
 }
+func TestClient_GetSubnetList(t *testing.T) {
+	getSubnetListRequest := &GetSubnetListRequest{
+		VpcId:    util.PtrString(""),
+		ZoneName: util.PtrString(""),
+	}
+	result := &GetSubnetListResponse{}
+	result, err := RDS_CLIENT.GetSubnetList(getSubnetListRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_GetTheListOfAvailableZones(t *testing.T) {
+	result := &GetTheListOfAvailableZonesResponse{}
+	result, err := RDS_CLIENT.GetTheListOfAvailableZones()
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_HotActiveInstanceGroupStrongCutting(t *testing.T) {
+	hotActiveInstanceGroupStrongCuttingRequest := &HotActiveInstanceGroupStrongCuttingRequest{
+		GroupId:   util.PtrString(""),
+		LeaderId:  util.PtrString(""),
+		Force:     util.PtrInt32(int32(0)),
+		MaxBehind: util.PtrInt32(int32(0)),
+	}
+	result := &HotActiveInstanceGroupStrongCuttingResponse{}
+	result, err := RDS_CLIENT.HotActiveInstanceGroupStrongCutting(hotActiveInstanceGroupStrongCuttingRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_InitiateAMajorVersionUpgradeApi(t *testing.T) {
+	initiateAMajorVersionUpgradeApiRequest := &InitiateAMajorVersionUpgradeApiRequest{
+		InstanceId:         util.PtrString(""),
+		TargetMajorVersion: util.PtrString(""),
+		EffectiveTime:      util.PtrString(""),
+	}
+	err := RDS_CLIENT.InitiateAMajorVersionUpgradeApi(initiateAMajorVersionUpgradeApiRequest)
+	ExpectEqual(t.Errorf, nil, err)
+}
 func TestClient_InstanceEnablesAutomaticRenewal(t *testing.T) {
 	instanceEnablesAutomaticRenewalRequest := &InstanceEnablesAutomaticRenewalRequest{
 		InstanceIds:       []*string{},
@@ -508,6 +770,132 @@ func TestClient_InstanceEnablesAutomaticRenewal(t *testing.T) {
 	err := RDS_CLIENT.InstanceEnablesAutomaticRenewal(instanceEnablesAutomaticRenewalRequest)
 	ExpectEqual(t.Errorf, nil, err)
 }
+func TestClient_InstanceGroupDetails(t *testing.T) {
+	instanceGroupDetailsRequest := &InstanceGroupDetailsRequest{
+		GroupId: util.PtrString(""),
+	}
+	result := &InstanceGroupDetailsResponse{}
+	result, err := RDS_CLIENT.InstanceGroupDetails(instanceGroupDetailsRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_InstanceGroupPreCheckDataCheck(t *testing.T) {
+	instanceGroupPreCheckDataCheckRequest := &InstanceGroupPreCheckDataCheckRequest{
+		InstanceId: util.PtrString(""),
+	}
+	result := &InstanceGroupPreCheckDataCheckResponse{}
+	result, err := RDS_CLIENT.InstanceGroupPreCheckDataCheck(instanceGroupPreCheckDataCheckRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_InstanceGroupPreCheckGtidCheck(t *testing.T) {
+	instanceGroupPreCheckGtidCheckRequest := &InstanceGroupPreCheckGtidCheckRequest{
+		InstanceId: util.PtrString(""),
+	}
+	result := &InstanceGroupPreCheckGtidCheckResponse{}
+	result, err := RDS_CLIENT.InstanceGroupPreCheckGtidCheck(instanceGroupPreCheckGtidCheckRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_InstanceGroupPreCheckInstanceConnectivityCheck(t *testing.T) {
+	instanceGroupPreCheckInstanceConnectivityCheckRequest := &InstanceGroupPreCheckInstanceConnectivityCheckRequest{
+		SourceId: util.PtrString(""),
+		TargetId: util.PtrString(""),
+	}
+	result := &InstanceGroupPreCheckInstanceConnectivityCheckResponse{}
+	result, err := RDS_CLIENT.InstanceGroupPreCheckInstanceConnectivityCheck(instanceGroupPreCheckInstanceConnectivityCheckRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_InstanceStartup(t *testing.T) {
+	instanceStartupRequest := &InstanceStartupRequest{
+		InstanceIds: []*string{},
+	}
+	err := RDS_CLIENT.InstanceStartup(instanceStartupRequest)
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_InstanceUpgradeMiniVersion(t *testing.T) {
+	instanceUpgradeMiniVersionRequest := &InstanceUpgradeMiniVersionRequest{
+		InstanceId:         util.PtrString(""),
+		TargetMinorVersion: util.PtrString(""),
+		EffectiveTime:      util.PtrString(""),
+	}
+	err := RDS_CLIENT.InstanceUpgradeMiniVersion(instanceUpgradeMiniVersionRequest)
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_JoinAnInstanceGroup(t *testing.T) {
+	joinAnInstanceGroupRequest := &JoinAnInstanceGroupRequest{
+		GroupId:    util.PtrString(""),
+		FollowerId: util.PtrString(""),
+	}
+	result := &JoinAnInstanceGroupResponse{}
+	result, err := RDS_CLIENT.JoinAnInstanceGroup(joinAnInstanceGroupRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_ListAssociatedReadOnlyGroups(t *testing.T) {
+	listAssociatedReadOnlyGroupsRequest := &ListAssociatedReadOnlyGroupsRequest{
+		SourceAppId: util.PtrString(""),
+	}
+	result := &ListAssociatedReadOnlyGroupsResponse{}
+	result, err := RDS_CLIENT.ListAssociatedReadOnlyGroups(listAssociatedReadOnlyGroupsRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
 func TestClient_ManuallyInitiateFullPhysicalBackup(t *testing.T) {
 	manuallyInitiateFullPhysicalBackupRequest := &ManuallyInitiateFullPhysicalBackupRequest{
 		InstanceId:     util.PtrString(""),
@@ -515,6 +903,25 @@ func TestClient_ManuallyInitiateFullPhysicalBackup(t *testing.T) {
 		DataBackupType: util.PtrString(""),
 	}
 	err := RDS_CLIENT.ManuallyInitiateFullPhysicalBackup(manuallyInitiateFullPhysicalBackupRequest)
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_MinorVersionPreCheck(t *testing.T) {
+	minorVersionPreCheckRequest := &MinorVersionPreCheckRequest{
+		LeaderId:   util.PtrString(""),
+		FollowerId: util.PtrString(""),
+	}
+	result := &MinorVersionPreCheckResponse{}
+	result, err := RDS_CLIENT.MinorVersionPreCheck(minorVersionPreCheckRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
 	ExpectEqual(t.Errorf, nil, err)
 }
 func TestClient_ModifyAccountNotes(t *testing.T) {
@@ -563,6 +970,28 @@ func TestClient_ModifyConfigurationParameters(t *testing.T) {
 		Parameters:    []*Parameter{},
 	}
 	err := RDS_CLIENT.ModifyConfigurationParameters(modifyConfigurationParametersRequest)
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_ModifyConnectionInformation(t *testing.T) {
+	Endpoint := &InstanceDict{
+		Port:    util.PtrInt32(int32(0)),
+		VnetIp:  util.PtrString(""),
+		InetIp:  util.PtrString(""),
+		Address: util.PtrString(""),
+	}
+	modifyConnectionInformationRequest := &ModifyConnectionInformationRequest{
+		SourceAppId:    util.PtrString(""),
+		RoGroupId:      util.PtrString(""),
+		RoGroupName:    util.PtrString(""),
+		Endpoint:       Endpoint,
+		LeastAppAmount: util.PtrInt32(int32(0)),
+		DelayThreshold: util.PtrInt32(int32(0)),
+		Port:           util.PtrInt32(int32(0)),
+		VnetIp:         util.PtrString(""),
+		InetIp:         util.PtrString(""),
+		Address:        util.PtrString(""),
+	}
+	err := RDS_CLIENT.ModifyConnectionInformation(modifyConnectionInformationRequest)
 	ExpectEqual(t.Errorf, nil, err)
 }
 func TestClient_ModifyDatabasePort(t *testing.T) {
@@ -623,6 +1052,25 @@ func TestClient_ObtainSslEncryptionInformation(t *testing.T) {
 	}
 	result := &ObtainSslEncryptionInformationResponse{}
 	result, err := RDS_CLIENT.ObtainSslEncryptionInformation(obtainSslEncryptionInformationRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_PreCheckApiForMajorVersionUpgrade(t *testing.T) {
+	preCheckApiForMajorVersionUpgradeRequest := &PreCheckApiForMajorVersionUpgradeRequest{
+		InstanceId: util.PtrString(""),
+		CheckType:  util.PtrString(""),
+	}
+	result := &PreCheckApiForMajorVersionUpgradeResponse{}
+	result, err := RDS_CLIENT.PreCheckApiForMajorVersionUpgrade(preCheckApiForMajorVersionUpgradeRequest)
 	if err != nil {
 		fmt.Println("request failed:", err)
 		return
@@ -768,6 +1216,25 @@ func TestClient_QueryParameterList(t *testing.T) {
 	fmt.Println(string(data))
 	ExpectEqual(t.Errorf, nil, err)
 }
+func TestClient_QueryReadOnlyGroupDetails(t *testing.T) {
+	queryReadOnlyGroupDetailsRequest := &QueryReadOnlyGroupDetailsRequest{
+		SourceAppId: util.PtrString(""),
+		RoGroupId:   util.PtrString(""),
+	}
+	result := &QueryReadOnlyGroupDetailsResponse{}
+	result, err := RDS_CLIENT.QueryReadOnlyGroupDetails(queryReadOnlyGroupDetailsRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
 func TestClient_QuerySubnetList(t *testing.T) {
 	querySubnetListRequest := &QuerySubnetListRequest{
 		ZoneName: util.PtrString(""),
@@ -844,6 +1311,51 @@ func TestClient_QueryTheListOfAvailableZones(t *testing.T) {
 		return
 	}
 	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_QueryTheListOfRecycleBinInstances(t *testing.T) {
+	queryTheListOfRecycleBinInstancesRequest := &QueryTheListOfRecycleBinInstancesRequest{
+		Marker:  util.PtrString(""),
+		MaxKeys: util.PtrInt32(int32(0)),
+	}
+	result := &QueryTheListOfRecycleBinInstancesResponse{}
+	result, err := RDS_CLIENT.QueryTheListOfRecycleBinInstances(queryTheListOfRecycleBinInstancesRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_ReadOnlyGroupReLoadBalancing(t *testing.T) {
+	readOnlyGroupReLoadBalancingRequest := &ReadOnlyGroupReLoadBalancingRequest{
+		SourceAppId: util.PtrString(""),
+		RoGroupId:   util.PtrString(""),
+	}
+	err := RDS_CLIENT.ReadOnlyGroupReLoadBalancing(readOnlyGroupReLoadBalancingRequest)
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_ReadOnlyInstanceAddedToReadOnlyGroup(t *testing.T) {
+	readOnlyInstanceAddedToReadOnlyGroupRequest := &ReadOnlyInstanceAddedToReadOnlyGroupRequest{
+		SourceAppId:     util.PtrString(""),
+		RoGroupId:       util.PtrString(""),
+		ReadReplicaList: []*AppList{},
+	}
+	err := RDS_CLIENT.ReadOnlyInstanceAddedToReadOnlyGroup(readOnlyInstanceAddedToReadOnlyGroupRequest)
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_ReadOnlyInstanceLeavesReadOnlyGroup(t *testing.T) {
+	readOnlyInstanceLeavesReadOnlyGroupRequest := &ReadOnlyInstanceLeavesReadOnlyGroupRequest{
+		SourceAppId:     util.PtrString(""),
+		RoGroupId:       util.PtrString(""),
+		ReadReplicaList: []*string{},
+	}
+	err := RDS_CLIENT.ReadOnlyInstanceLeavesReadOnlyGroup(readOnlyInstanceLeavesReadOnlyGroupRequest)
 	ExpectEqual(t.Errorf, nil, err)
 }
 func TestClient_ReleaseInstance(t *testing.T) {
@@ -981,9 +1493,17 @@ func TestClient_RetrieveTheBinlogList(t *testing.T) {
 	ExpectEqual(t.Errorf, nil, err)
 }
 func TestClient_SetEncryptionPolicyApi(t *testing.T) {
+	BackupPolicy := &UpdateEncryptPolicyRequest{
+		EncryptStrategy: &EncryptPolicyRequest{
+			EncryptEnable:            util.PtrBool(false),
+			KeyManagementType:        util.PtrString(""),
+			KeyManagementServiceName: util.PtrString(""),
+			SecretKeyID:              util.PtrString(""),
+		},
+	}
 	setEncryptionPolicyApiRequest := &SetEncryptionPolicyApiRequest{
 		InstanceId:   util.PtrString(""),
-		BackupPolicy: []*UpdateEncryptPolicyRequest{},
+		BackupPolicy: BackupPolicy,
 	}
 	err := RDS_CLIENT.SetEncryptionPolicyApi(setEncryptionPolicyApiRequest)
 	ExpectEqual(t.Errorf, nil, err)
@@ -1105,6 +1625,15 @@ func TestClient_TransformationExample(t *testing.T) {
 	fmt.Println(string(data))
 	ExpectEqual(t.Errorf, nil, err)
 }
+func TestClient_TurnOnOrOffThePublicNetwork(t *testing.T) {
+	turnOnOrOffThePublicNetworkRequest := &TurnOnOrOffThePublicNetworkRequest{
+		SourceAppId:        util.PtrString(""),
+		RoGroupId:          util.PtrString(""),
+		PubliclyAccessible: util.PtrBool(false),
+	}
+	err := RDS_CLIENT.TurnOnOrOffThePublicNetwork(turnOnOrOffThePublicNetworkRequest)
+	ExpectEqual(t.Errorf, nil, err)
+}
 func TestClient_UpdateAutomaticStorageExpansionConfiguration(t *testing.T) {
 	updateAutomaticStorageExpansionConfigurationRequest := &UpdateAutomaticStorageExpansionConfigurationRequest{
 		InstanceId:         util.PtrString(""),
@@ -1164,5 +1693,42 @@ func TestClient_UpdateWhitelist(t *testing.T) {
 		Tag:         util.PtrString(""),
 	}
 	err := RDS_CLIENT.UpdateWhitelist(updateWhitelistRequest)
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_VersionUpgradeMigrationEvaluationApi(t *testing.T) {
+	versionUpgradeMigrationEvaluationApiRequest := &VersionUpgradeMigrationEvaluationApiRequest{
+		InstanceId: util.PtrString(""),
+	}
+	result := &VersionUpgradeMigrationEvaluationApiResponse{}
+	result, err := RDS_CLIENT.VersionUpgradeMigrationEvaluationApi(versionUpgradeMigrationEvaluationApiRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_ViewInstanceUpgradableMinorVersions(t *testing.T) {
+	viewInstanceUpgradableMinorVersionsRequest := &ViewInstanceUpgradableMinorVersionsRequest{
+		InstanceId: util.PtrString(""),
+		Locale:     util.PtrString(""),
+	}
+	result := &ViewInstanceUpgradableMinorVersionsResponse{}
+	result, err := RDS_CLIENT.ViewInstanceUpgradableMinorVersions(viewInstanceUpgradableMinorVersionsRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
 	ExpectEqual(t.Errorf, nil, err)
 }

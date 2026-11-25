@@ -114,4 +114,6 @@ type Instance struct {
 	ResourceGroupName     *string                   `json:"resourceGroupName,omitempty"`
 	IsChargeProxy         *bool                     `json:"isChargeProxy,omitempty"`
 	Single                *bool                     `json:"single,omitempty"`
+	InstanceIdShort       *string                   `json:"instanceIdShort,omitempty"`
+	Status                *string                   `json:"status,omitempty"`
 }
