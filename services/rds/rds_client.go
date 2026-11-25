@@ -22,6 +22,7 @@ func (c *Client) AddAccountApiAtTableGranularity(request *AddAccountApiAtTableGr
 	return bce.NewRequestBuilder(c).
 		WithMethod(http.POST).
 		WithURL(getAddAccountApiAtTableGranularityUri(util.StringValue(request.InstanceId))).
+		WithBody(request).
 		Do()
 }
 
@@ -46,6 +47,22 @@ func (c *Client) BatchConfigurationOfInstances(request *BatchConfigurationOfInst
 		return nil, err
 	}
 	return result, nil
+}
+
+// BatchJoinTheHotActiveInstanceGroup
+//
+// PARAMS:
+//   - request: the arguments to BatchJoinTheHotActiveInstanceGroup
+//
+// RETURNS:
+
+// - error: nil if success otherwise the specific error
+func (c *Client) BatchJoinTheHotActiveInstanceGroup(request *BatchJoinTheHotActiveInstanceGroupRequest) error {
+	return bce.NewRequestBuilder(c).
+		WithMethod(http.POST).
+		WithURL(getBatchJoinTheHotActiveInstanceGroupUri()).
+		WithBody(request).
+		Do()
 }
 
 // BindingTags
@@ -76,6 +93,38 @@ func (c *Client) ChangeAccountPassword(request *ChangeAccountPasswordRequest) er
 	return bce.NewRequestBuilder(c).
 		WithMethod(http.PUT).
 		WithURL(getChangeAccountPasswordUri(VERSION_V1, util.StringValue(request.InstanceId), util.StringValue(request.AccountName))).
+		WithBody(request).
+		Do()
+}
+
+// ChangeOfMainRole
+//
+// PARAMS:
+//   - request: the arguments to ChangeOfMainRole
+//
+// RETURNS:
+
+// - error: nil if success otherwise the specific error
+func (c *Client) ChangeOfMainRole(request *ChangeOfMainRoleRequest) error {
+	return bce.NewRequestBuilder(c).
+		WithMethod(http.PUT).
+		WithURL(getChangeOfMainRoleUri(VERSION_V1, util.StringValue(request.GroupId))).
+		WithBody(request).
+		Do()
+}
+
+// ChangeTheNameOfTheHotActiveInstanceGroup
+//
+// PARAMS:
+//   - request: the arguments to ChangeTheNameOfTheHotActiveInstanceGroup
+//
+// RETURNS:
+
+// - error: nil if success otherwise the specific error
+func (c *Client) ChangeTheNameOfTheHotActiveInstanceGroup(request *ChangeTheNameOfTheHotActiveInstanceGroupRequest) error {
+	return bce.NewRequestBuilder(c).
+		WithMethod(http.POST).
+		WithURL(getChangeTheNameOfTheHotActiveInstanceGroupUri(VERSION_V1, util.StringValue(request.GroupId))).
 		WithBody(request).
 		Do()
 }
@@ -217,6 +266,50 @@ func (c *Client) CreateAccount(request *CreateAccountRequest) error {
 		Do()
 }
 
+// CreateInstanceGroup
+//
+// PARAMS:
+//   - request: the arguments to CreateInstanceGroup
+//
+// RETURNS:
+//   - CreateInstanceGroupResponse: The return type of the CreateInstanceGroup interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) CreateInstanceGroup(request *CreateInstanceGroupRequest) (*CreateInstanceGroupResponse, error) {
+	result := &CreateInstanceGroupResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.POST).
+		WithURL(getCreateInstanceGroupUri(VERSION_V1)).
+		WithBody(request).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// CreateReadOnlyGroup
+//
+// PARAMS:
+//   - request: the arguments to CreateReadOnlyGroup
+//
+// RETURNS:
+//   - CreateReadOnlyGroupResponse: The return type of the CreateReadOnlyGroup interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) CreateReadOnlyGroup(request *CreateReadOnlyGroupRequest) (*CreateReadOnlyGroupResponse, error) {
+	result := &CreateReadOnlyGroupResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.POST).
+		WithURL(getCreateReadOnlyGroupUri(VERSION_V1, util.StringValue(request.SourceAppId))).
+		WithBody(request).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
 // CreateReadOnlyInstance
 //
 // PARAMS:
@@ -241,6 +334,21 @@ func (c *Client) CreateReadOnlyInstance(request *CreateReadOnlyInstanceRequest) 
 	return result, nil
 }
 
+// DeleteASingleInstance
+//
+// PARAMS:
+//   - request: the arguments to DeleteASingleInstance
+//
+// RETURNS:
+
+// - error: nil if success otherwise the specific error
+func (c *Client) DeleteASingleInstance(request *DeleteASingleInstanceRequest) error {
+	return bce.NewRequestBuilder(c).
+		WithMethod(http.DELETE).
+		WithURL(getDeleteASingleInstanceUri(VERSION_V1, util.StringValue(request.InstanceId))).
+		Do()
+}
+
 // DeleteAccount
 //
 // PARAMS:
@@ -253,6 +361,36 @@ func (c *Client) DeleteAccount(request *DeleteAccountRequest) error {
 	return bce.NewRequestBuilder(c).
 		WithMethod(http.DELETE).
 		WithURL(getDeleteAccountUri(VERSION_V1, util.StringValue(request.InstanceId), util.StringValue(request.AccountName))).
+		Do()
+}
+
+// DeleteHotActiveInstanceGroup
+//
+// PARAMS:
+//   - request: the arguments to DeleteHotActiveInstanceGroup
+//
+// RETURNS:
+
+// - error: nil if success otherwise the specific error
+func (c *Client) DeleteHotActiveInstanceGroup(request *DeleteHotActiveInstanceGroupRequest) error {
+	return bce.NewRequestBuilder(c).
+		WithMethod(http.DELETE).
+		WithURL(getDeleteHotActiveInstanceGroupUri(VERSION_V1, util.StringValue(request.GroupId))).
+		Do()
+}
+
+// DeleteReadOnlyGroup
+//
+// PARAMS:
+//   - request: the arguments to DeleteReadOnlyGroup
+//
+// RETURNS:
+
+// - error: nil if success otherwise the specific error
+func (c *Client) DeleteReadOnlyGroup(request *DeleteReadOnlyGroupRequest) error {
+	return bce.NewRequestBuilder(c).
+		WithMethod(http.DELETE).
+		WithURL(getDeleteReadOnlyGroupUri(VERSION_V1, util.StringValue(request.SourceAppId), util.StringValue(request.RoGroupId))).
 		Do()
 }
 
@@ -349,6 +487,113 @@ func (c *Client) ErrorLogList(request *ErrorLogListRequest) (*ErrorLogListRespon
 	return result, nil
 }
 
+// ExampleGroupList
+//
+// PARAMS:
+//   - request: the arguments to ExampleGroupList
+//
+// RETURNS:
+//   - ExampleGroupListResponse: The return type of the ExampleGroupList interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) ExampleGroupList(request *ExampleGroupListRequest) (*ExampleGroupListResponse, error) {
+	result := &ExampleGroupListResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.GET).
+		WithURL(getExampleGroupListUri(VERSION_V1)).
+		WithQueryParamFilter("manner", util.StringValue(request.Manner)).
+		WithQueryParamFilter("order", util.StringValue(request.Order)).
+		WithQueryParamFilter("orderBy", util.StringValue(request.OrderBy)).
+		WithQueryParamFilter("pageNo", util.Int32Value(request.PageNo)).
+		WithQueryParamFilter("pageSize", util.Int32Value(request.PageSize)).
+		WithQueryParamFilter("filterMapStr", util.StringValue(request.FilterMapStr)).
+		WithQueryParamFilter("daysToExpiration", util.StringValue(request.DaysToExpiration)).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// ExitTheHotActiveInstanceGroup
+//
+// PARAMS:
+//   - request: the arguments to ExitTheHotActiveInstanceGroup
+//
+// RETURNS:
+
+// - error: nil if success otherwise the specific error
+func (c *Client) ExitTheHotActiveInstanceGroup(request *ExitTheHotActiveInstanceGroupRequest) error {
+	return bce.NewRequestBuilder(c).
+		WithMethod(http.DELETE).
+		WithURL(getExitTheHotActiveInstanceGroupUri(VERSION_V1, util.StringValue(request.GroupId), util.StringValue(request.InstanceId))).
+		Do()
+}
+
+// ForceSwitchingOfHotActiveInstanceGroups
+//
+// PARAMS:
+//   - request: the arguments to ForceSwitchingOfHotActiveInstanceGroups
+//
+// RETURNS:
+//   - ForceSwitchingOfHotActiveInstanceGroupsResponse: The return type of the ForceSwitchingOfHotActiveInstanceGroups interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) ForceSwitchingOfHotActiveInstanceGroups(request *ForceSwitchingOfHotActiveInstanceGroupsRequest) (*ForceSwitchingOfHotActiveInstanceGroupsResponse, error) {
+	result := &ForceSwitchingOfHotActiveInstanceGroupsResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.PUT).
+		WithURL(getForceSwitchingOfHotActiveInstanceGroupsUri(VERSION_V1, util.StringValue(request.GroupId))).
+		WithBody(request).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// GetInstanceLargeVersionListApi
+//
+// PARAMS:
+//   - request: the arguments to GetInstanceLargeVersionListApi
+//
+// RETURNS:
+//   - GetInstanceLargeVersionListApiResponse: The return type of the GetInstanceLargeVersionListApi interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) GetInstanceLargeVersionListApi(request *GetInstanceLargeVersionListApiRequest) (*GetInstanceLargeVersionListApiResponse, error) {
+	result := &GetInstanceLargeVersionListApiResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.GET).
+		WithURL(getGetInstanceLargeVersionListApiUri(VERSION_V1, util.StringValue(request.InstanceId))).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// GetOrderStatus
+//
+// PARAMS:
+//   - request: the arguments to GetOrderStatus
+//
+// RETURNS:
+//   - GetOrderStatusResponse: The return type of the GetOrderStatus interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) GetOrderStatus(request *GetOrderStatusRequest) (*GetOrderStatusResponse, error) {
+	result := &GetOrderStatusResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.GET).
+		WithURL(getGetOrderStatusUri(VERSION_V1, util.StringValue(request.OrderId))).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
 // GetParameterTemplateDetails
 //
 // PARAMS:
@@ -383,9 +628,6 @@ func (c *Client) GetParameterTemplateList(request *GetParameterTemplateListReque
 	err := bce.NewRequestBuilder(c).
 		WithMethod(http.GET).
 		WithURL(getGetParameterTemplateListUri(VERSION_V1)).
-		WithQueryParamFilter("pageNo", "1").
-		WithQueryParamFilter("pageSize", "10").
-		WithQueryParamFilter("type", "system").
 		WithQueryParamFilter("pageNo", util.Int32Value(request.PageNo)).
 		WithQueryParamFilter("pageSize", util.Int32Value(request.PageSize)).
 		WithQueryParamFilter("type", util.StringValue(request.Type)).
@@ -444,6 +686,89 @@ func (c *Client) GetPgLogList(request *GetPgLogListRequest) (*GetPgLogListRespon
 	return result, nil
 }
 
+// GetSubnetList
+//
+// PARAMS:
+//   - request: the arguments to GetSubnetList
+//
+// RETURNS:
+//   - GetSubnetListResponse: The return type of the GetSubnetList interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) GetSubnetList(request *GetSubnetListRequest) (*GetSubnetListResponse, error) {
+	result := &GetSubnetListResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.GET).
+		WithURL(getGetSubnetListUri(VERSION_V1)).
+		WithQueryParamFilter("vpcId", util.StringValue(request.VpcId)).
+		WithQueryParamFilter("zoneName", util.StringValue(request.ZoneName)).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// GetTheListOfAvailableZones
+//
+// PARAMS:
+//   - request: the arguments to GetTheListOfAvailableZones
+//
+// RETURNS:
+//   - GetTheListOfAvailableZonesResponse: The return type of the GetTheListOfAvailableZones interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) GetTheListOfAvailableZones() (*GetTheListOfAvailableZonesResponse, error) {
+	result := &GetTheListOfAvailableZonesResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.GET).
+		WithURL(getGetTheListOfAvailableZonesUri(VERSION_V1)).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// HotActiveInstanceGroupStrongCutting
+//
+// PARAMS:
+//   - request: the arguments to HotActiveInstanceGroupStrongCutting
+//
+// RETURNS:
+//   - HotActiveInstanceGroupStrongCuttingResponse: The return type of the HotActiveInstanceGroupStrongCutting interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) HotActiveInstanceGroupStrongCutting(request *HotActiveInstanceGroupStrongCuttingRequest) (*HotActiveInstanceGroupStrongCuttingResponse, error) {
+	result := &HotActiveInstanceGroupStrongCuttingResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.PUT).
+		WithURL(getHotActiveInstanceGroupStrongCuttingUri(VERSION_V1, util.StringValue(request.GroupId))).
+		WithBody(request).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// InitiateAMajorVersionUpgradeApi
+//
+// PARAMS:
+//   - request: the arguments to InitiateAMajorVersionUpgradeApi
+//
+// RETURNS:
+
+// - error: nil if success otherwise the specific error
+func (c *Client) InitiateAMajorVersionUpgradeApi(request *InitiateAMajorVersionUpgradeApiRequest) error {
+	return bce.NewRequestBuilder(c).
+		WithMethod(http.PUT).
+		WithURL(getInitiateAMajorVersionUpgradeApiUri(VERSION_V1, util.StringValue(request.InstanceId))).
+		WithQueryParam("upgradeMajorVersion", "").
+		WithBody(request).
+		Do()
+}
+
 // InstanceEnablesAutomaticRenewal
 //
 // PARAMS:
@@ -461,6 +786,169 @@ func (c *Client) InstanceEnablesAutomaticRenewal(request *InstanceEnablesAutomat
 		Do()
 }
 
+// InstanceGroupDetails
+//
+// PARAMS:
+//   - request: the arguments to InstanceGroupDetails
+//
+// RETURNS:
+//   - InstanceGroupDetailsResponse: The return type of the InstanceGroupDetails interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) InstanceGroupDetails(request *InstanceGroupDetailsRequest) (*InstanceGroupDetailsResponse, error) {
+	result := &InstanceGroupDetailsResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.GET).
+		WithURL(getInstanceGroupDetailsUri(VERSION_V1, util.StringValue(request.GroupId))).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// InstanceGroupPreCheckDataCheck
+//
+// PARAMS:
+//   - request: the arguments to InstanceGroupPreCheckDataCheck
+//
+// RETURNS:
+//   - InstanceGroupPreCheckDataCheckResponse: The return type of the InstanceGroupPreCheckDataCheck interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) InstanceGroupPreCheckDataCheck(request *InstanceGroupPreCheckDataCheckRequest) (*InstanceGroupPreCheckDataCheckResponse, error) {
+	result := &InstanceGroupPreCheckDataCheckResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.POST).
+		WithURL(getInstanceGroupPreCheckDataCheckUri(VERSION_V1)).
+		WithBody(request).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// InstanceGroupPreCheckGtidCheck
+//
+// PARAMS:
+//   - request: the arguments to InstanceGroupPreCheckGtidCheck
+//
+// RETURNS:
+//   - InstanceGroupPreCheckGtidCheckResponse: The return type of the InstanceGroupPreCheckGtidCheck interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) InstanceGroupPreCheckGtidCheck(request *InstanceGroupPreCheckGtidCheckRequest) (*InstanceGroupPreCheckGtidCheckResponse, error) {
+	result := &InstanceGroupPreCheckGtidCheckResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.POST).
+		WithURL(getInstanceGroupPreCheckGtidCheckUri(VERSION_V1)).
+		WithBody(request).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// InstanceGroupPreCheckInstanceConnectivityCheck
+//
+// PARAMS:
+//   - request: the arguments to InstanceGroupPreCheckInstanceConnectivityCheck
+//
+// RETURNS:
+//   - InstanceGroupPreCheckInstanceConnectivityCheckResponse: The return type of the InstanceGroupPreCheckInstanceConnectivityCheck interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) InstanceGroupPreCheckInstanceConnectivityCheck(request *InstanceGroupPreCheckInstanceConnectivityCheckRequest) (*InstanceGroupPreCheckInstanceConnectivityCheckResponse, error) {
+	result := &InstanceGroupPreCheckInstanceConnectivityCheckResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.POST).
+		WithURL(getInstanceGroupPreCheckInstanceConnectivityCheckUri(VERSION_V1)).
+		WithBody(request).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// InstanceStartup
+//
+// PARAMS:
+//   - request: the arguments to InstanceStartup
+//
+// RETURNS:
+
+// - error: nil if success otherwise the specific error
+func (c *Client) InstanceStartup(request *InstanceStartupRequest) error {
+	return bce.NewRequestBuilder(c).
+		WithMethod(http.PUT).
+		WithURL(getInstanceStartupUri(VERSION_V1)).
+		WithBody(request).
+		Do()
+}
+
+// InstanceUpgradeMiniVersion
+//
+// PARAMS:
+//   - request: the arguments to InstanceUpgradeMiniVersion
+//
+// RETURNS:
+
+// - error: nil if success otherwise the specific error
+func (c *Client) InstanceUpgradeMiniVersion(request *InstanceUpgradeMiniVersionRequest) error {
+	return bce.NewRequestBuilder(c).
+		WithMethod(http.PUT).
+		WithURL(getInstanceUpgradeMiniVersionUri(VERSION_V1, util.StringValue(request.InstanceId))).
+		WithQueryParam("upgradeMinorVersion", "").
+		WithBody(request).
+		Do()
+}
+
+// JoinAnInstanceGroup
+//
+// PARAMS:
+//   - request: the arguments to JoinAnInstanceGroup
+//
+// RETURNS:
+//   - JoinAnInstanceGroupResponse: The return type of the JoinAnInstanceGroup interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) JoinAnInstanceGroup(request *JoinAnInstanceGroupRequest) (*JoinAnInstanceGroupResponse, error) {
+	result := &JoinAnInstanceGroupResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.POST).
+		WithURL(getJoinAnInstanceGroupUri(VERSION_V1, util.StringValue(request.GroupId))).
+		WithBody(request).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// ListAssociatedReadOnlyGroups
+//
+// PARAMS:
+//   - request: the arguments to ListAssociatedReadOnlyGroups
+//
+// RETURNS:
+//   - ListAssociatedReadOnlyGroupsResponse: The return type of the ListAssociatedReadOnlyGroups interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) ListAssociatedReadOnlyGroups(request *ListAssociatedReadOnlyGroupsRequest) (*ListAssociatedReadOnlyGroupsResponse, error) {
+	result := &ListAssociatedReadOnlyGroupsResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.GET).
+		WithURL(getListAssociatedReadOnlyGroupsUri(VERSION_V1, util.StringValue(request.SourceAppId))).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
 // ManuallyInitiateFullPhysicalBackup
 //
 // PARAMS:
@@ -475,6 +963,28 @@ func (c *Client) ManuallyInitiateFullPhysicalBackup(request *ManuallyInitiateFul
 		WithURL(getManuallyInitiateFullPhysicalBackupUri(VERSION_V1, util.StringValue(request.InstanceId))).
 		WithBody(request).
 		Do()
+}
+
+// MinorVersionPreCheck
+//
+// PARAMS:
+//   - request: the arguments to MinorVersionPreCheck
+//
+// RETURNS:
+//   - MinorVersionPreCheckResponse: The return type of the MinorVersionPreCheck interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) MinorVersionPreCheck(request *MinorVersionPreCheckRequest) (*MinorVersionPreCheckResponse, error) {
+	result := &MinorVersionPreCheckResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.POST).
+		WithURL(getMinorVersionPreCheckUri(VERSION_V1)).
+		WithBody(request).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
 }
 
 // ModifyAccountNotes
@@ -538,6 +1048,22 @@ func (c *Client) ModifyConfigurationParameters(request *ModifyConfigurationParam
 	return bce.NewRequestBuilder(c).
 		WithMethod(http.PUT).
 		WithURL(getModifyConfigurationParametersUri(VERSION_V1, util.StringValue(request.InstanceId))).
+		WithBody(request).
+		Do()
+}
+
+// ModifyConnectionInformation
+//
+// PARAMS:
+//   - request: the arguments to ModifyConnectionInformation
+//
+// RETURNS:
+
+// - error: nil if success otherwise the specific error
+func (c *Client) ModifyConnectionInformation(request *ModifyConnectionInformationRequest) error {
+	return bce.NewRequestBuilder(c).
+		WithMethod(http.PUT).
+		WithURL(getModifyConnectionInformationUri(VERSION_V1, util.StringValue(request.SourceAppId), util.StringValue(request.RoGroupId))).
 		WithBody(request).
 		Do()
 }
@@ -629,6 +1155,28 @@ func (c *Client) ObtainSslEncryptionInformation(request *ObtainSslEncryptionInfo
 	err := bce.NewRequestBuilder(c).
 		WithMethod(http.GET).
 		WithURL(getObtainSslEncryptionInformationUri(VERSION_V1, util.StringValue(request.InstanceId))).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// PreCheckApiForMajorVersionUpgrade
+//
+// PARAMS:
+//   - request: the arguments to PreCheckApiForMajorVersionUpgrade
+//
+// RETURNS:
+//   - PreCheckApiForMajorVersionUpgradeResponse: The return type of the PreCheckApiForMajorVersionUpgrade interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) PreCheckApiForMajorVersionUpgrade(request *PreCheckApiForMajorVersionUpgradeRequest) (*PreCheckApiForMajorVersionUpgradeResponse, error) {
+	result := &PreCheckApiForMajorVersionUpgradeResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.GET).
+		WithURL(getPreCheckApiForMajorVersionUpgradeUri(VERSION_V1, util.StringValue(request.InstanceId))).
+		WithQueryParamFilter("checkType", util.StringValue(request.CheckType)).
 		WithResult(result).
 		Do()
 	if err != nil {
@@ -781,8 +1329,28 @@ func (c *Client) QueryParameterList(request *QueryParameterListRequest) (*QueryP
 	err := bce.NewRequestBuilder(c).
 		WithMethod(http.GET).
 		WithURL(getQueryParameterListUri(VERSION_V1, util.StringValue(request.InstanceId))).
-		WithQueryParamFilter("keyword", "keyword").
 		WithQueryParamFilter("keyword", util.StringValue(request.Keyword)).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// QueryReadOnlyGroupDetails
+//
+// PARAMS:
+//   - request: the arguments to QueryReadOnlyGroupDetails
+//
+// RETURNS:
+//   - QueryReadOnlyGroupDetailsResponse: The return type of the QueryReadOnlyGroupDetails interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) QueryReadOnlyGroupDetails(request *QueryReadOnlyGroupDetailsRequest) (*QueryReadOnlyGroupDetailsResponse, error) {
+	result := &QueryReadOnlyGroupDetailsResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.GET).
+		WithURL(getQueryReadOnlyGroupDetailsUri(VERSION_V1, util.StringValue(request.SourceAppId), util.StringValue(request.RoGroupId))).
 		WithResult(result).
 		Do()
 	if err != nil {
@@ -876,6 +1444,76 @@ func (c *Client) QueryTheListOfAvailableZones() (*QueryTheListOfAvailableZonesRe
 		return nil, err
 	}
 	return result, nil
+}
+
+// QueryTheListOfRecycleBinInstances
+//
+// PARAMS:
+//   - request: the arguments to QueryTheListOfRecycleBinInstances
+//
+// RETURNS:
+//   - QueryTheListOfRecycleBinInstancesResponse: The return type of the QueryTheListOfRecycleBinInstances interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) QueryTheListOfRecycleBinInstances(request *QueryTheListOfRecycleBinInstancesRequest) (*QueryTheListOfRecycleBinInstancesResponse, error) {
+	result := &QueryTheListOfRecycleBinInstancesResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.GET).
+		WithURL(getQueryTheListOfRecycleBinInstancesUri(VERSION_V1)).
+		WithQueryParamFilter("marker", util.StringValue(request.Marker)).
+		WithQueryParamFilter("maxKeys", util.Int32Value(request.MaxKeys)).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// ReadOnlyGroupReLoadBalancing
+//
+// PARAMS:
+//   - request: the arguments to ReadOnlyGroupReLoadBalancing
+//
+// RETURNS:
+
+// - error: nil if success otherwise the specific error
+func (c *Client) ReadOnlyGroupReLoadBalancing(request *ReadOnlyGroupReLoadBalancingRequest) error {
+	return bce.NewRequestBuilder(c).
+		WithMethod(http.PUT).
+		WithURL(getReadOnlyGroupReLoadBalancingUri(VERSION_V1, util.StringValue(request.SourceAppId), util.StringValue(request.RoGroupId))).
+		Do()
+}
+
+// ReadOnlyInstanceAddedToReadOnlyGroup
+//
+// PARAMS:
+//   - request: the arguments to ReadOnlyInstanceAddedToReadOnlyGroup
+//
+// RETURNS:
+
+// - error: nil if success otherwise the specific error
+func (c *Client) ReadOnlyInstanceAddedToReadOnlyGroup(request *ReadOnlyInstanceAddedToReadOnlyGroupRequest) error {
+	return bce.NewRequestBuilder(c).
+		WithMethod(http.PUT).
+		WithURL(getReadOnlyInstanceAddedToReadOnlyGroupUri(VERSION_V1, util.StringValue(request.SourceAppId), util.StringValue(request.RoGroupId))).
+		WithBody(request).
+		Do()
+}
+
+// ReadOnlyInstanceLeavesReadOnlyGroup
+//
+// PARAMS:
+//   - request: the arguments to ReadOnlyInstanceLeavesReadOnlyGroup
+//
+// RETURNS:
+
+// - error: nil if success otherwise the specific error
+func (c *Client) ReadOnlyInstanceLeavesReadOnlyGroup(request *ReadOnlyInstanceLeavesReadOnlyGroupRequest) error {
+	return bce.NewRequestBuilder(c).
+		WithMethod(http.PUT).
+		WithURL(getReadOnlyInstanceLeavesReadOnlyGroupUri(VERSION_V1, util.StringValue(request.SourceAppId), util.StringValue(request.RoGroupId))).
+		WithBody(request).
+		Do()
 }
 
 // ReleaseInstance
@@ -1175,6 +1813,22 @@ func (c *Client) TransformationExample(request *TransformationExampleRequest) (*
 	return result, nil
 }
 
+// TurnOnOrOffThePublicNetwork
+//
+// PARAMS:
+//   - request: the arguments to TurnOnOrOffThePublicNetwork
+//
+// RETURNS:
+
+// - error: nil if success otherwise the specific error
+func (c *Client) TurnOnOrOffThePublicNetwork(request *TurnOnOrOffThePublicNetworkRequest) error {
+	return bce.NewRequestBuilder(c).
+		WithMethod(http.PUT).
+		WithURL(getTurnOnOrOffThePublicNetworkUri(VERSION_V1, util.StringValue(request.SourceAppId), util.StringValue(request.RoGroupId))).
+		WithBody(request).
+		Do()
+}
+
 // UpdateAutomaticStorageExpansionConfiguration
 //
 // PARAMS:
@@ -1290,4 +1944,47 @@ func (c *Client) UpdateWhitelist(request *UpdateWhitelistRequest) error {
 		WithQueryParamFilter("action", util.StringValue(request.Action)).
 		WithBody(request).
 		Do()
+}
+
+// VersionUpgradeMigrationEvaluationApi
+//
+// PARAMS:
+//   - request: the arguments to VersionUpgradeMigrationEvaluationApi
+//
+// RETURNS:
+//   - VersionUpgradeMigrationEvaluationApiResponse: The return type of the VersionUpgradeMigrationEvaluationApi interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) VersionUpgradeMigrationEvaluationApi(request *VersionUpgradeMigrationEvaluationApiRequest) (*VersionUpgradeMigrationEvaluationApiResponse, error) {
+	result := &VersionUpgradeMigrationEvaluationApiResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.GET).
+		WithURL(getVersionUpgradeMigrationEvaluationApiUri(VERSION_V1, util.StringValue(request.InstanceId))).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// ViewInstanceUpgradableMinorVersions
+//
+// PARAMS:
+//   - request: the arguments to ViewInstanceUpgradableMinorVersions
+//
+// RETURNS:
+//   - ViewInstanceUpgradableMinorVersionsResponse: The return type of the ViewInstanceUpgradableMinorVersions interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) ViewInstanceUpgradableMinorVersions(request *ViewInstanceUpgradableMinorVersionsRequest) (*ViewInstanceUpgradableMinorVersionsResponse, error) {
+	result := &ViewInstanceUpgradableMinorVersionsResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.GET).
+		WithURL(getViewInstanceUpgradableMinorVersionsUri(VERSION_V1, util.StringValue(request.InstanceId), util.StringValue(request.Locale))).
+		WithQueryParamFilter("locale", "en-us").
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
 }

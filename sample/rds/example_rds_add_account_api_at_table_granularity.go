@@ -17,8 +17,22 @@ func AddAccountApiAtTableGranularity() {
 		fmt.Println("create client err:", err)
 		return
 	}
+	Privilege := &rds.TableLevelPrivilegeRequest{
+		RdsType:   util.PtrString(""),
+		Globals:   []*string{},
+		Databases: []*rds.TableLevelDbPrivilege{},
+		Tables:    []*rds.TableLevelTbPrivilege{},
+		Proxys:    []*rds.ProxyWrFlagInfo{},
+	}
 	addAccountApiAtTableGranularityRequest := &rds.AddAccountApiAtTableGranularityRequest{
-		InstanceId: util.PtrString(""),
+		InstanceId:    util.PtrString(""),
+		User:          util.PtrString(""),
+		Host:          util.PtrString(""),
+		Password:      util.PtrString(""),
+		RdsType:       util.PtrString(""),
+		SuperUserFlag: util.PtrString(""),
+		Remark:        util.PtrString(""),
+		Privilege:     Privilege,
 	}
 	err = client.AddAccountApiAtTableGranularity(addAccountApiAtTableGranularityRequest)
 	if err != nil {
