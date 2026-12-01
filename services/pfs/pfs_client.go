@@ -532,7 +532,7 @@ func (c *Client) InstanceAvailableVersions(request *InstanceAvailableVersionsReq
 		WithURL(getInstanceAvailableVersionsUri()).
 		WithQueryParamFilter("action", "InstanceAvailableVersions").
 		WithQueryParamFilter("action", util.StringValue(request.Action)).
-		WithHeader("Version", "v2").
+		WithHeader("Version", "v1").
 		WithBody(request).
 		WithResult(result).
 		Do()
