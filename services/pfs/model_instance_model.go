@@ -15,4 +15,5 @@ type InstanceModel struct {
 	VpcId             *string       `json:"vpcId,omitempty"`
 	ResourceGroupId   *string       `json:"resourceGroupId,omitempty"`
 	ResourceGroupName *string       `json:"resourceGroupName,omitempty"`
+	VersionNumber     *string       `json:"versionNumber,omitempty"`
 }
