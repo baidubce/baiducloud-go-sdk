@@ -1,3 +1,6 @@
+2026-12-02 Version: v0.0.179
+- BLS SDK 更新
+
 2026-12-01 Version: v0.0.178
 - PFS SDK 更新
 

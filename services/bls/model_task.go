@@ -21,4 +21,5 @@ type Task struct {
 	ExecEndTime    *string `json:"execEndTime,omitempty"`
 	CreatedTime    *string `json:"createdTime,omitempty"`
 	UpdatedTime    *string `json:"updatedTime,omitempty"`
+	TaskId         *string `json:"taskId,omitempty"`
 }

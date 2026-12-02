@@ -1,7 +1,8 @@
 package bls
 
 type Statistics struct {
-	ExecutionTimeInMs *int32 `json:"executionTimeInMs,omitempty"`
-	ScanCount         *int32 `json:"scanCount,omitempty"`
-	ScanBytes         *int32 `json:"scanBytes,omitempty"`
+	ExecutionTimeInMs *int64       `json:"executionTimeInMs,omitempty"`
+	ScanCount         *int64       `json:"scanCount,omitempty"`
+	ScanBytes         *int64       `json:"scanBytes,omitempty"`
+	Histogram         *interface{} `json:"histogram,omitempty"`
 }

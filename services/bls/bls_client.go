@@ -14,6 +14,28 @@ const (
 	VERSION_V3 = "v3"
 )
 
+// AnalyzeTimestampV3
+//
+// PARAMS:
+//   - request: the arguments to AnalyzeTimestampV3
+//
+// RETURNS:
+//   - AnalyzeTimestampV3Response: The return type of the AnalyzeTimestampV3 interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) AnalyzeTimestampV3(request *AnalyzeTimestampV3Request) (*AnalyzeTimestampV3Response, error) {
+	result := &AnalyzeTimestampV3Response{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.POST).
+		WithURL(getAnalyzeTimestampV3Uri(VERSION_V3)).
+		WithBody(request).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
 // AsyncSearch
 //
 // PARAMS:
@@ -36,6 +58,54 @@ func (c *Client) AsyncSearch(request *AsyncSearchRequest) (*AsyncSearchResponse,
 	return result, nil
 }
 
+// BatchAddTaskHostsV3
+//
+// PARAMS:
+//   - request: the arguments to BatchAddTaskHostsV3
+//
+// RETURNS:
+
+// - error: nil if success otherwise the specific error
+func (c *Client) BatchAddTaskHostsV3(request *BatchAddTaskHostsV3Request) error {
+	return bce.NewRequestBuilder(c).
+		WithMethod(http.POST).
+		WithURL(getBatchAddTaskHostsV3Uri(VERSION_V3, util.StringValue(request.TaskID))).
+		WithBody(request).
+		Do()
+}
+
+// BatchDeleteTaskHostV3
+//
+// PARAMS:
+//   - request: the arguments to BatchDeleteTaskHostV3
+//
+// RETURNS:
+
+// - error: nil if success otherwise the specific error
+func (c *Client) BatchDeleteTaskHostV3(request *BatchDeleteTaskHostV3Request) error {
+	return bce.NewRequestBuilder(c).
+		WithMethod(http.DELETE).
+		WithURL(getBatchDeleteTaskHostV3Uri(VERSION_V3, util.StringValue(request.TaskID))).
+		WithBody(request).
+		Do()
+}
+
+// BatchDeleteTasksV2
+//
+// PARAMS:
+//   - request: the arguments to BatchDeleteTasksV2
+//
+// RETURNS:
+
+// - error: nil if success otherwise the specific error
+func (c *Client) BatchDeleteTasksV2(request *BatchDeleteTasksV2Request) error {
+	return bce.NewRequestBuilder(c).
+		WithMethod(http.POST).
+		WithURL(getBatchDeleteTasksV2Uri()).
+		WithBody(request).
+		Do()
+}
+
 // BatchGetLogStore
 //
 // PARAMS:
@@ -56,6 +126,38 @@ func (c *Client) BatchGetLogStore(request *BatchGetLogStoreRequest) (*BatchGetLo
 		return nil, err
 	}
 	return result, nil
+}
+
+// BatchPauseTasksV2
+//
+// PARAMS:
+//   - request: the arguments to BatchPauseTasksV2
+//
+// RETURNS:
+
+// - error: nil if success otherwise the specific error
+func (c *Client) BatchPauseTasksV2(request *BatchPauseTasksV2Request) error {
+	return bce.NewRequestBuilder(c).
+		WithMethod(http.POST).
+		WithURL(getBatchPauseTasksV2Uri()).
+		WithBody(request).
+		Do()
+}
+
+// BatchStartTasksV2
+//
+// PARAMS:
+//   - request: the arguments to BatchStartTasksV2
+//
+// RETURNS:
+
+// - error: nil if success otherwise the specific error
+func (c *Client) BatchStartTasksV2(request *BatchStartTasksV2Request) error {
+	return bce.NewRequestBuilder(c).
+		WithMethod(http.POST).
+		WithURL(getBatchStartTasksV2Uri()).
+		WithBody(request).
+		Do()
 }
 
 // BulkDeleteLogShipper
@@ -93,6 +195,28 @@ func (c *Client) BulkSetLogShipperStatus(request *BulkSetLogShipperStatusRequest
 	err := bce.NewRequestBuilder(c).
 		WithMethod(http.PUT).
 		WithURL(getBulkSetLogShipperStatusUri(VERSION_V1)).
+		WithBody(request).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// CheckPipelineDSL
+//
+// PARAMS:
+//   - request: the arguments to CheckPipelineDSL
+//
+// RETURNS:
+//   - CheckPipelineDSLResponse: The return type of the CheckPipelineDSL interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) CheckPipelineDSL(request *CheckPipelineDSLRequest) (*CheckPipelineDSLResponse, error) {
+	result := &CheckPipelineDSLResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.POST).
+		WithURL(getCheckPipelineDSLUri()).
 		WithBody(request).
 		WithResult(result).
 		Do()
@@ -191,6 +315,30 @@ func (c *Client) CreateIndex(request *CreateIndexRequest) (*CreateIndexResponse,
 	return result, nil
 }
 
+// CreateLogReduce
+//
+// PARAMS:
+//   - request: the arguments to CreateLogReduce
+//
+// RETURNS:
+//   - CreateLogReduceResponse: The return type of the CreateLogReduce interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) CreateLogReduce(request *CreateLogReduceRequest) (*CreateLogReduceResponse, error) {
+	result := &CreateLogReduceResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.POST).
+		WithURL(getCreateLogReduceUri(VERSION_V3)).
+		WithQueryParamFilter("action", "CreateLogReduce").
+		WithQueryParamFilter("action", util.StringValue(request.Action)).
+		WithBody(request).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
 // CreateLogShipper
 //
 // PARAMS:
@@ -275,6 +423,28 @@ func (c *Client) CreateLogStoreView(request *CreateLogStoreViewRequest) error {
 		Do()
 }
 
+// CreatePipelineTask
+//
+// PARAMS:
+//   - request: the arguments to CreatePipelineTask
+//
+// RETURNS:
+//   - CreatePipelineTaskResponse: The return type of the CreatePipelineTask interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) CreatePipelineTask(request *CreatePipelineTaskRequest) (*CreatePipelineTaskResponse, error) {
+	result := &CreatePipelineTaskResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.POST).
+		WithURL(getCreatePipelineTaskUri(VERSION_V1)).
+		WithBody(request).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
 // CreateProject
 //
 // PARAMS:
@@ -310,6 +480,28 @@ func (c *Client) CreateTask(request *CreateTaskRequest) (*CreateTaskResponse, er
 	err := bce.NewRequestBuilder(c).
 		WithMethod(http.POST).
 		WithURL(getCreateTaskUri()).
+		WithBody(request).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// DebugPipelineDSL
+//
+// PARAMS:
+//   - request: the arguments to DebugPipelineDSL
+//
+// RETURNS:
+//   - DebugPipelineDSLResponse: The return type of the DebugPipelineDSL interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) DebugPipelineDSL(request *DebugPipelineDSLRequest) (*DebugPipelineDSLResponse, error) {
+	result := &DebugPipelineDSLResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.POST).
+		WithURL(getDebugPipelineDSLUri()).
 		WithBody(request).
 		WithResult(result).
 		Do()
@@ -473,6 +665,27 @@ func (c *Client) DeleteLogStoreView(request *DeleteLogStoreViewRequest) (*Delete
 	return result, nil
 }
 
+// DeletePipelineTask
+//
+// PARAMS:
+//   - request: the arguments to DeletePipelineTask
+//
+// RETURNS:
+//   - DeletePipelineTaskResponse: The return type of the DeletePipelineTask interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) DeletePipelineTask(request *DeletePipelineTaskRequest) (*DeletePipelineTaskResponse, error) {
+	result := &DeletePipelineTaskResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.DELETE).
+		WithURL(getDeletePipelineTaskUri(VERSION_V1, util.StringValue(request.PipelineId))).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
 // DeleteProject
 //
 // PARAMS:
@@ -623,6 +836,54 @@ func (c *Client) DescribeIndex(request *DescribeIndexRequest) (*DescribeIndexRes
 	return result, nil
 }
 
+// DescribeLogReduceResult
+//
+// PARAMS:
+//   - request: the arguments to DescribeLogReduceResult
+//
+// RETURNS:
+//   - DescribeLogReduceResultResponse: The return type of the DescribeLogReduceResult interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) DescribeLogReduceResult(request *DescribeLogReduceResultRequest) (*DescribeLogReduceResultResponse, error) {
+	result := &DescribeLogReduceResultResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.POST).
+		WithURL(getDescribeLogReduceResultUri(VERSION_V3)).
+		WithQueryParamFilter("action", "DescribeLogReduceResult").
+		WithQueryParamFilter("action", util.StringValue(request.Action)).
+		WithBody(request).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// DescribeLogReduceSample
+//
+// PARAMS:
+//   - request: the arguments to DescribeLogReduceSample
+//
+// RETURNS:
+//   - DescribeLogReduceSampleResponse: The return type of the DescribeLogReduceSample interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) DescribeLogReduceSample(request *DescribeLogReduceSampleRequest) (*DescribeLogReduceSampleResponse, error) {
+	result := &DescribeLogReduceSampleResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.POST).
+		WithURL(getDescribeLogReduceSampleUri(VERSION_V3)).
+		WithQueryParamFilter("action", "DescribeLogReduceSample").
+		WithQueryParamFilter("action", util.StringValue(request.Action)).
+		WithBody(request).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
 // DescribeLogStore
 //
 // PARAMS:
@@ -714,6 +975,27 @@ func (c *Client) DescribeLogStoreView(request *DescribeLogStoreViewRequest) (*De
 	return result, nil
 }
 
+// DescribePipelineTask
+//
+// PARAMS:
+//   - request: the arguments to DescribePipelineTask
+//
+// RETURNS:
+//   - DescribePipelineTaskResponse: The return type of the DescribePipelineTask interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) DescribePipelineTask(request *DescribePipelineTaskRequest) (*DescribePipelineTaskResponse, error) {
+	result := &DescribePipelineTaskResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.GET).
+		WithURL(getDescribePipelineTaskUri(VERSION_V1, util.StringValue(request.PipelineId))).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
 // DescribeProject
 //
 // PARAMS:
@@ -727,6 +1009,27 @@ func (c *Client) DescribeProject(request *DescribeProjectRequest) (*DescribeProj
 	err := bce.NewRequestBuilder(c).
 		WithMethod(http.GET).
 		WithURL(getDescribeProjectUri(VERSION_V1, util.StringValue(request.Uuid))).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// DescribeTask
+//
+// PARAMS:
+//   - request: the arguments to DescribeTask
+//
+// RETURNS:
+//   - DescribeTaskResponse: The return type of the DescribeTask interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) DescribeTask(request *DescribeTaskRequest) (*DescribeTaskResponse, error) {
+	result := &DescribeTaskResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.GET).
+		WithURL(getDescribeTaskUri(VERSION_V3, util.StringValue(request.TaskID))).
 		WithResult(result).
 		Do()
 	if err != nil {
@@ -835,6 +1138,27 @@ func (c *Client) GetLogShipper(request *GetLogShipperRequest) (*GetLogShipperRes
 	err := bce.NewRequestBuilder(c).
 		WithMethod(http.GET).
 		WithURL(getGetLogShipperUri(VERSION_V1, util.StringValue(request.LogShipperID))).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// GetTimeFormats
+//
+// PARAMS:
+//   - request: the arguments to GetTimeFormats
+//
+// RETURNS:
+//   - GetTimeFormatsResponse: The return type of the GetTimeFormats interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) GetTimeFormats() (*GetTimeFormatsResponse, error) {
+	result := &GetTimeFormatsResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.GET).
+		WithURL(getGetTimeFormatsUri(VERSION_V3)).
 		WithResult(result).
 		Do()
 	if err != nil {
@@ -1110,6 +1434,49 @@ func (c *Client) ListLogStream(request *ListLogStreamRequest) (*ListLogStreamRes
 	return result, nil
 }
 
+// ListPipelineDSL
+//
+// PARAMS:
+//   - request: the arguments to ListPipelineDSL
+//
+// RETURNS:
+//   - ListPipelineDSLResponse: The return type of the ListPipelineDSL interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) ListPipelineDSL() (*ListPipelineDSLResponse, error) {
+	result := &ListPipelineDSLResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.GET).
+		WithURL(getListPipelineDSLUri()).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// ListPipelineTask
+//
+// PARAMS:
+//   - request: the arguments to ListPipelineTask
+//
+// RETURNS:
+//   - ListPipelineTaskResponse: The return type of the ListPipelineTask interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) ListPipelineTask(request *ListPipelineTaskRequest) (*ListPipelineTaskResponse, error) {
+	result := &ListPipelineTaskResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.POST).
+		WithURL(getListPipelineTaskUri(VERSION_V1)).
+		WithBody(request).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
 // ListProject
 //
 // PARAMS:
@@ -1123,6 +1490,112 @@ func (c *Client) ListProject(request *ListProjectRequest) (*ListProjectResponse,
 	err := bce.NewRequestBuilder(c).
 		WithMethod(http.POST).
 		WithURL(getListProjectUri(VERSION_V1)).
+		WithBody(request).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// ListTask
+//
+// PARAMS:
+//   - request: the arguments to ListTask
+//
+// RETURNS:
+//   - ListTaskResponse: The return type of the ListTask interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) ListTask(request *ListTaskRequest) (*ListTaskResponse, error) {
+	result := &ListTaskResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.GET).
+		WithURL(getListTaskUri(VERSION_V3)).
+		WithQueryParamFilter("taskIDPattern", util.StringValue(request.TaskIDPattern)).
+		WithQueryParamFilter("taskNamePattern", util.StringValue(request.TaskNamePattern)).
+		WithQueryParamFilter("logStoreNamePattern", util.StringValue(request.LogStoreNamePattern)).
+		WithQueryParamFilter("logStoreName", util.StringValue(request.LogStoreName)).
+		WithQueryParamFilter("project", util.StringValue(request.Project)).
+		WithQueryParamFilter("taskStatus", util.StringValue(request.TaskStatus)).
+		WithQueryParamFilter("onlyTaskStatus", util.BoolValue(request.OnlyTaskStatus)).
+		WithQueryParamFilter("orderBy", util.StringValue(request.OrderBy)).
+		WithQueryParamFilter("orderDir", util.StringValue(request.OrderDir)).
+		WithQueryParamFilter("offset", util.Int32Value(request.Offset)).
+		WithQueryParamFilter("size", util.Int32Value(request.Size)).
+		WithQueryParamFilter("tagKey", util.StringValue(request.TagKey)).
+		WithQueryParamFilter("tagValue", util.StringValue(request.TagValue)).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// ListTaskHost
+//
+// PARAMS:
+//   - request: the arguments to ListTaskHost
+//
+// RETURNS:
+//   - ListTaskHostResponse: The return type of the ListTaskHost interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) ListTaskHost(request *ListTaskHostRequest) (*ListTaskHostResponse, error) {
+	result := &ListTaskHostResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.GET).
+		WithURL(getListTaskHostUri(VERSION_V3, util.StringValue(request.TaskID))).
+		WithQueryParamFilter("instanceIDPattern", util.StringValue(request.InstanceIDPattern)).
+		WithQueryParamFilter("instanceNamePattern", util.StringValue(request.InstanceNamePattern)).
+		WithQueryParamFilter("instanceIPPattern", util.StringValue(request.InstanceIPPattern)).
+		WithQueryParamFilter("statusPattern", util.StringValue(request.StatusPattern)).
+		WithQueryParamFilter("groupID", util.StringValue(request.GroupID)).
+		WithQueryParamFilter("offset", util.Int32Value(request.Offset)).
+		WithQueryParamFilter("size", util.Int32Value(request.Size)).
+		WithQueryParamFilter("locale", util.StringValue(request.Locale)).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// ModifyTaskV3
+//
+// PARAMS:
+//   - request: the arguments to ModifyTaskV3
+//
+// RETURNS:
+
+// - error: nil if success otherwise the specific error
+func (c *Client) ModifyTaskV3(request *ModifyTaskV3Request) error {
+	return bce.NewRequestBuilder(c).
+		WithMethod(http.POST).
+		WithURL(getModifyTaskV3Uri(VERSION_V3, util.StringValue(request.TaskID))).
+		WithQueryParam("start", "").
+		WithQueryParamFilter("start", util.StringValue(request.Start)).
+		WithQueryParamFilter("pause", util.StringValue(request.Pause)).
+		WithQueryParamFilter("delete", util.StringValue(request.Delete)).
+		Do()
+}
+
+// ParseSampleLogV3
+//
+// PARAMS:
+//   - request: the arguments to ParseSampleLogV3
+//
+// RETURNS:
+//   - ParseSampleLogV3Response: The return type of the ParseSampleLogV3 interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) ParseSampleLogV3(request *ParseSampleLogV3Request) (*ParseSampleLogV3Response, error) {
+	result := &ParseSampleLogV3Response{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.POST).
+		WithURL(getParseSampleLogV3Uri(VERSION_V3)).
+		WithQueryParam("parse", "").
+		WithQueryParamFilter("parse", util.StringValue(request.Parse)).
 		WithBody(request).
 		WithResult(result).
 		Do()
@@ -1263,6 +1736,28 @@ func (c *Client) ResolveIndex(request *ResolveIndexRequest) (*ResolveIndexRespon
 	return result, nil
 }
 
+// RestartPipeline
+//
+// PARAMS:
+//   - request: the arguments to RestartPipeline
+//
+// RETURNS:
+//   - RestartPipelineResponse: The return type of the RestartPipeline interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) RestartPipeline(request *RestartPipelineRequest) (*RestartPipelineResponse, error) {
+	result := &RestartPipelineResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.PUT).
+		WithURL(getRestartPipelineUri(VERSION_V1)).
+		WithBody(request).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
 // SetSingleLogShipperStatus
 //
 // PARAMS:
@@ -1276,6 +1771,28 @@ func (c *Client) SetSingleLogShipperStatus(request *SetSingleLogShipperStatusReq
 	err := bce.NewRequestBuilder(c).
 		WithMethod(http.PUT).
 		WithURL(getSetSingleLogShipperStatusUri(VERSION_V1, util.StringValue(request.LogShipperID))).
+		WithBody(request).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// StopPipeline
+//
+// PARAMS:
+//   - request: the arguments to StopPipeline
+//
+// RETURNS:
+//   - StopPipelineResponse: The return type of the StopPipeline interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) StopPipeline(request *StopPipelineRequest) (*StopPipelineResponse, error) {
+	result := &StopPipelineResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.PUT).
+		WithURL(getStopPipelineUri(VERSION_V1)).
 		WithBody(request).
 		WithResult(result).
 		Do()
@@ -1457,6 +1974,28 @@ func (c *Client) UpdateLogStoreView(request *UpdateLogStoreViewRequest) error {
 		WithQueryParamFilter("action", "UpdateLogStoreView").
 		WithBody(request).
 		Do()
+}
+
+// UpdatePipelineTask
+//
+// PARAMS:
+//   - request: the arguments to UpdatePipelineTask
+//
+// RETURNS:
+//   - UpdatePipelineTaskResponse: The return type of the UpdatePipelineTask interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) UpdatePipelineTask(request *UpdatePipelineTaskRequest) (*UpdatePipelineTaskResponse, error) {
+	result := &UpdatePipelineTaskResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.PUT).
+		WithURL(getUpdatePipelineTaskUri(VERSION_V1, util.StringValue(request.PipelineId))).
+		WithBody(request).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
 }
 
 // UpdateProject
