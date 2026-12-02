@@ -36,7 +36,9 @@ func init() {
 	confObj := &Conf{}
 	decoder.Decode(confObj)
 
+	// ==== AK/SK 鉴权 ====
 	BLS_CLIENT, _ = NewClient(confObj.AK, confObj.SK, confObj.Endpoint)
+
 	log.SetLogLevel(log.WARN)
 }
 
@@ -67,6 +69,26 @@ func ExpectEqual(alert func(format string, args ...interface{}),
 	return true
 }
 
+func TestClient_AnalyzeTimestampV3(t *testing.T) {
+	analyzeTimestampV3Request := &AnalyzeTimestampV3Request{
+		TimestampKey: util.PtrString(""),
+		DateFormat:   util.PtrString(""),
+		SampleLog:    util.PtrString(""),
+	}
+	result := &AnalyzeTimestampV3Response{}
+	result, err := BLS_CLIENT.AnalyzeTimestampV3(analyzeTimestampV3Request)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
 func TestClient_AsyncSearch(t *testing.T) {
 	Highlight := &Highlight{
 		PreTags:  []*string{},
@@ -97,6 +119,29 @@ func TestClient_AsyncSearch(t *testing.T) {
 	fmt.Println(string(data))
 	ExpectEqual(t.Errorf, nil, err)
 }
+func TestClient_BatchAddTaskHostsV3(t *testing.T) {
+	batchAddTaskHostsV3Request := &BatchAddTaskHostsV3Request{
+		TaskID:    util.PtrString(""),
+		Instances: []*InstanceV3{},
+	}
+	err := BLS_CLIENT.BatchAddTaskHostsV3(batchAddTaskHostsV3Request)
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_BatchDeleteTaskHostV3(t *testing.T) {
+	batchDeleteTaskHostV3Request := &BatchDeleteTaskHostV3Request{
+		TaskID:    util.PtrString(""),
+		Instances: []*InstanceV3{},
+	}
+	err := BLS_CLIENT.BatchDeleteTaskHostV3(batchDeleteTaskHostV3Request)
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_BatchDeleteTasksV2(t *testing.T) {
+	batchDeleteTasksV2Request := &BatchDeleteTasksV2Request{
+		Tasks: []*Task{},
+	}
+	err := BLS_CLIENT.BatchDeleteTasksV2(batchDeleteTasksV2Request)
+	ExpectEqual(t.Errorf, nil, err)
+}
 func TestClient_BatchGetLogStore(t *testing.T) {
 	batchGetLogStoreRequest := &BatchGetLogStoreRequest{
 		LogStores: []*LogStoreBatchRequest{},
@@ -113,6 +158,20 @@ func TestClient_BatchGetLogStore(t *testing.T) {
 		return
 	}
 	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_BatchPauseTasksV2(t *testing.T) {
+	batchPauseTasksV2Request := &BatchPauseTasksV2Request{
+		Tasks: []*Task{},
+	}
+	err := BLS_CLIENT.BatchPauseTasksV2(batchPauseTasksV2Request)
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_BatchStartTasksV2(t *testing.T) {
+	batchStartTasksV2Request := &BatchStartTasksV2Request{
+		Tasks: []*Task{},
+	}
+	err := BLS_CLIENT.BatchStartTasksV2(batchStartTasksV2Request)
 	ExpectEqual(t.Errorf, nil, err)
 }
 func TestClient_BulkDeleteLogShipper(t *testing.T) {
@@ -140,6 +199,26 @@ func TestClient_BulkSetLogShipperStatus(t *testing.T) {
 	}
 	result := &BulkSetLogShipperStatusResponse{}
 	result, err := BLS_CLIENT.BulkSetLogShipperStatus(bulkSetLogShipperStatusRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_CheckPipelineDSL(t *testing.T) {
+	checkPipelineDSLRequest := &CheckPipelineDSLRequest{
+		Dsl:  util.PtrString(""),
+		Dest: []*PipelineObject{},
+		Src:  []*PipelineObject{},
+	}
+	result := &CheckPipelineDSLResponse{}
+	result, err := BLS_CLIENT.CheckPipelineDSL(checkPipelineDSLRequest)
 	if err != nil {
 		fmt.Println("request failed:", err)
 		return
@@ -252,6 +331,33 @@ func TestClient_CreateIndex(t *testing.T) {
 	}
 	result := &CreateIndexResponse{}
 	result, err := BLS_CLIENT.CreateIndex(createIndexRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_CreateLogReduce(t *testing.T) {
+	createLogReduceRequest := &CreateLogReduceRequest{
+		Action:        util.PtrString(""),
+		Project:       util.PtrString(""),
+		LogstoreName:  util.PtrString(""),
+		LogStreamName: util.PtrString(""),
+		Query:         util.PtrString(""),
+		SourceFields:  []*string{},
+		AggFields:     []*string{},
+		From:          util.PtrString(""),
+		To:            util.PtrString(""),
+		Params:        nil,
+	}
+	result := &CreateLogReduceResponse{}
+	result, err := BLS_CLIENT.CreateLogReduce(createLogReduceRequest)
 	if err != nil {
 		fmt.Println("request failed:", err)
 		return
@@ -397,6 +503,31 @@ func TestClient_CreateLogStoreView(t *testing.T) {
 	err := BLS_CLIENT.CreateLogStoreView(createLogStoreViewRequest)
 	ExpectEqual(t.Errorf, nil, err)
 }
+func TestClient_CreatePipelineTask(t *testing.T) {
+	createPipelineTaskRequest := &CreatePipelineTaskRequest{
+		Name:           util.PtrString(""),
+		Src:            []*PipelineSrc{},
+		Dsl:            util.PtrString(""),
+		Dest:           []*PipelineDest{},
+		IsPreprocessor: util.PtrBool(false),
+		PostMode:       util.PtrInt32(int32(0)),
+		KeepFailureLog: util.PtrBool(false),
+		FailureLogKey:  util.PtrString(""),
+	}
+	result := &CreatePipelineTaskResponse{}
+	result, err := BLS_CLIENT.CreatePipelineTask(createPipelineTaskRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
 func TestClient_CreateProject(t *testing.T) {
 	createProjectRequest := &CreateProjectRequest{
 		Name:        util.PtrString(""),
@@ -431,13 +562,26 @@ func TestClient_CreateTask(t *testing.T) {
 			RecursiveDir:   util.PtrBool(false),
 			ProcessType:    util.PtrString(""),
 			ProcessConfig: &ProcessConfig{
+				SampleLog:        util.PtrString(""),
 				Regex:            util.PtrString(""),
 				Separator:        util.PtrString(""),
-				CustomSeparator:  util.PtrString(""),
 				Quote:            util.PtrString(""),
 				KvKeyIndex:       util.PtrInt32(int32(0)),
 				KvValueIndex:     util.PtrInt32(int32(0)),
-				SampleLog:        util.PtrString(""),
+				Renames:          []*RenamePair{},
+				Collect:          []*FieldRegexRule{},
+				Drop:             []*FieldRegexRule{},
+				Field:            util.PtrString(""),
+				Mode:             util.PtrString(""),
+				Match:            util.PtrString(""),
+				Replacement:      util.PtrString(""),
+				Result:           util.PtrString(""),
+				Key:              util.PtrString(""),
+				Iv:               util.PtrString(""),
+				PadStyle:         util.PtrString(""),
+				InputFormat:      util.PtrString(""),
+				OutputFormat:     util.PtrString(""),
+				CustomSeparator:  util.PtrString(""),
 				Keys:             util.PtrString(""),
 				DataType:         util.PtrString(""),
 				DiscardOnFailure: util.PtrBool(false),
@@ -486,6 +630,25 @@ func TestClient_CreateTask(t *testing.T) {
 	}
 	result := &CreateTaskResponse{}
 	result, err := BLS_CLIENT.CreateTask(createTaskRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_DebugPipelineDSL(t *testing.T) {
+	debugPipelineDSLRequest := &DebugPipelineDSLRequest{
+		Dsl:        util.PtrString(""),
+		SampleLogs: []*string{},
+	}
+	result := &DebugPipelineDSLResponse{}
+	result, err := BLS_CLIENT.DebugPipelineDSL(debugPipelineDSLRequest)
 	if err != nil {
 		fmt.Println("request failed:", err)
 		return
@@ -627,6 +790,24 @@ func TestClient_DeleteLogStoreView(t *testing.T) {
 	fmt.Println(string(data))
 	ExpectEqual(t.Errorf, nil, err)
 }
+func TestClient_DeletePipelineTask(t *testing.T) {
+	deletePipelineTaskRequest := &DeletePipelineTaskRequest{
+		PipelineId: util.PtrString(""),
+	}
+	result := &DeletePipelineTaskResponse{}
+	result, err := BLS_CLIENT.DeletePipelineTask(deletePipelineTaskRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
 func TestClient_DeleteProject(t *testing.T) {
 	deleteProjectRequest := &DeleteProjectRequest{
 		Uuid: util.PtrString(""),
@@ -754,6 +935,49 @@ func TestClient_DescribeIndex(t *testing.T) {
 	fmt.Println(string(data))
 	ExpectEqual(t.Errorf, nil, err)
 }
+func TestClient_DescribeLogReduceResult(t *testing.T) {
+	describeLogReduceResultRequest := &DescribeLogReduceResultRequest{
+		Action: util.PtrString(""),
+		Id:     util.PtrString(""),
+	}
+	result := &DescribeLogReduceResultResponse{}
+	result, err := BLS_CLIENT.DescribeLogReduceResult(describeLogReduceResultRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_DescribeLogReduceSample(t *testing.T) {
+	describeLogReduceSampleRequest := &DescribeLogReduceSampleRequest{
+		Action:        util.PtrString(""),
+		Id:            util.PtrString(""),
+		Pattern:       util.PtrString(""),
+		PatternRegexp: util.PtrString(""),
+		StartDateTime: util.PtrString(""),
+		EndDateTime:   util.PtrString(""),
+		Limit:         util.PtrInt32(int32(0)),
+	}
+	result := &DescribeLogReduceSampleResponse{}
+	result, err := BLS_CLIENT.DescribeLogReduceSample(describeLogReduceSampleRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
 func TestClient_DescribeLogStore(t *testing.T) {
 	describeLogStoreRequest := &DescribeLogStoreRequest{
 		LogStoreName: util.PtrString(""),
@@ -832,12 +1056,48 @@ func TestClient_DescribeLogStoreView(t *testing.T) {
 	fmt.Println(string(data))
 	ExpectEqual(t.Errorf, nil, err)
 }
+func TestClient_DescribePipelineTask(t *testing.T) {
+	describePipelineTaskRequest := &DescribePipelineTaskRequest{
+		PipelineId: util.PtrString(""),
+	}
+	result := &DescribePipelineTaskResponse{}
+	result, err := BLS_CLIENT.DescribePipelineTask(describePipelineTaskRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
 func TestClient_DescribeProject(t *testing.T) {
 	describeProjectRequest := &DescribeProjectRequest{
 		Uuid: util.PtrString(""),
 	}
 	result := &DescribeProjectResponse{}
 	result, err := BLS_CLIENT.DescribeProject(describeProjectRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_DescribeTask(t *testing.T) {
+	describeTaskRequest := &DescribeTaskRequest{
+		TaskID: util.PtrString(""),
+	}
+	result := &DescribeTaskResponse{}
+	result, err := BLS_CLIENT.DescribeTask(describeTaskRequest)
 	if err != nil {
 		fmt.Println("request failed:", err)
 		return
@@ -929,6 +1189,21 @@ func TestClient_GetLogShipper(t *testing.T) {
 	}
 	result := &GetLogShipperResponse{}
 	result, err := BLS_CLIENT.GetLogShipper(getLogShipperRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_GetTimeFormats(t *testing.T) {
+	result := &GetTimeFormatsResponse{}
+	result, err := BLS_CLIENT.GetTimeFormats()
 	if err != nil {
 		fmt.Println("request failed:", err)
 		return
@@ -1215,6 +1490,47 @@ func TestClient_ListLogStream(t *testing.T) {
 	fmt.Println(string(data))
 	ExpectEqual(t.Errorf, nil, err)
 }
+func TestClient_ListPipelineDSL(t *testing.T) {
+	result := &ListPipelineDSLResponse{}
+	result, err := BLS_CLIENT.ListPipelineDSL()
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_ListPipelineTask(t *testing.T) {
+	listPipelineTaskRequest := &ListPipelineTaskRequest{
+		Project:             util.PtrString(""),
+		PipelineNamePattern: util.PtrString(""),
+		PipelineIdPattern:   util.PtrString(""),
+		LogStoreNamePattern: util.PtrString(""),
+		State:               util.PtrString(""),
+		Order:               util.PtrString(""),
+		OrderBy:             util.PtrString(""),
+		PageNo:              util.PtrInt32(int32(0)),
+		PageSize:            util.PtrInt32(int32(0)),
+	}
+	result := &ListPipelineTaskResponse{}
+	result, err := BLS_CLIENT.ListPipelineTask(listPipelineTaskRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
 func TestClient_ListProject(t *testing.T) {
 	listProjectRequest := &ListProjectRequest{
 		Name:        util.PtrString(""),
@@ -1226,6 +1542,118 @@ func TestClient_ListProject(t *testing.T) {
 	}
 	result := &ListProjectResponse{}
 	result, err := BLS_CLIENT.ListProject(listProjectRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_ListTask(t *testing.T) {
+	listTaskRequest := &ListTaskRequest{
+		TaskIDPattern:       util.PtrString(""),
+		TaskNamePattern:     util.PtrString(""),
+		LogStoreNamePattern: util.PtrString(""),
+		LogStoreName:        util.PtrString(""),
+		Project:             util.PtrString(""),
+		TaskStatus:          util.PtrString(""),
+		OnlyTaskStatus:      util.PtrBool(false),
+		OrderBy:             util.PtrString(""),
+		OrderDir:            util.PtrString(""),
+		Offset:              util.PtrInt32(int32(0)),
+		Size:                util.PtrInt32(int32(0)),
+		TagKey:              util.PtrString(""),
+		TagValue:            util.PtrString(""),
+	}
+	result := &ListTaskResponse{}
+	result, err := BLS_CLIENT.ListTask(listTaskRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_ListTaskHost(t *testing.T) {
+	listTaskHostRequest := &ListTaskHostRequest{
+		TaskID:              util.PtrString(""),
+		InstanceIDPattern:   util.PtrString(""),
+		InstanceNamePattern: util.PtrString(""),
+		InstanceIPPattern:   util.PtrString(""),
+		StatusPattern:       util.PtrString(""),
+		GroupID:             util.PtrString(""),
+		Offset:              util.PtrInt32(int32(0)),
+		Size:                util.PtrInt32(int32(0)),
+		Locale:              util.PtrString(""),
+	}
+	result := &ListTaskHostResponse{}
+	result, err := BLS_CLIENT.ListTaskHost(listTaskHostRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_ModifyTaskV3(t *testing.T) {
+	modifyTaskV3Request := &ModifyTaskV3Request{
+		TaskID: util.PtrString(""),
+		Start:  util.PtrString(""),
+		Pause:  util.PtrString(""),
+		Delete: util.PtrString(""),
+	}
+	err := BLS_CLIENT.ModifyTaskV3(modifyTaskV3Request)
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_ParseSampleLogV3(t *testing.T) {
+	ProcessConfig := &ProcessConfig{
+		SampleLog:        util.PtrString(""),
+		Regex:            util.PtrString(""),
+		Separator:        util.PtrString(""),
+		Quote:            util.PtrString(""),
+		KvKeyIndex:       util.PtrInt32(int32(0)),
+		KvValueIndex:     util.PtrInt32(int32(0)),
+		Renames:          []*RenamePair{},
+		Collect:          []*FieldRegexRule{},
+		Drop:             []*FieldRegexRule{},
+		Field:            util.PtrString(""),
+		Mode:             util.PtrString(""),
+		Match:            util.PtrString(""),
+		Replacement:      util.PtrString(""),
+		Result:           util.PtrString(""),
+		Key:              util.PtrString(""),
+		Iv:               util.PtrString(""),
+		PadStyle:         util.PtrString(""),
+		InputFormat:      util.PtrString(""),
+		OutputFormat:     util.PtrString(""),
+		CustomSeparator:  util.PtrString(""),
+		Keys:             util.PtrString(""),
+		DataType:         util.PtrString(""),
+		DiscardOnFailure: util.PtrBool(false),
+		KeepOriginal:     util.PtrBool(false),
+	}
+	parseSampleLogV3Request := &ParseSampleLogV3Request{
+		Parse:         util.PtrString(""),
+		ProcessType:   util.PtrString(""),
+		ProcessConfig: ProcessConfig,
+	}
+	result := &ParseSampleLogV3Response{}
+	result, err := BLS_CLIENT.ParseSampleLogV3(parseSampleLogV3Request)
 	if err != nil {
 		fmt.Println("request failed:", err)
 		return
@@ -1357,6 +1785,24 @@ func TestClient_ResolveIndex(t *testing.T) {
 	fmt.Println(string(data))
 	ExpectEqual(t.Errorf, nil, err)
 }
+func TestClient_RestartPipeline(t *testing.T) {
+	restartPipelineRequest := &RestartPipelineRequest{
+		Ids: []*string{},
+	}
+	result := &RestartPipelineResponse{}
+	result, err := BLS_CLIENT.RestartPipeline(restartPipelineRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
 func TestClient_SetSingleLogShipperStatus(t *testing.T) {
 	setSingleLogShipperStatusRequest := &SetSingleLogShipperStatusRequest{
 		LogShipperID: util.PtrString(""),
@@ -1364,6 +1810,24 @@ func TestClient_SetSingleLogShipperStatus(t *testing.T) {
 	}
 	result := &SetSingleLogShipperStatusResponse{}
 	result, err := BLS_CLIENT.SetSingleLogShipperStatus(setSingleLogShipperStatusRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_StopPipeline(t *testing.T) {
+	stopPipelineRequest := &StopPipelineRequest{
+		Ids: []*string{},
+	}
+	result := &StopPipelineResponse{}
+	result, err := BLS_CLIENT.StopPipeline(stopPipelineRequest)
 	if err != nil {
 		fmt.Println("request failed:", err)
 		return
@@ -1604,6 +2068,31 @@ func TestClient_UpdateLogStoreView(t *testing.T) {
 	err := BLS_CLIENT.UpdateLogStoreView(updateLogStoreViewRequest)
 	ExpectEqual(t.Errorf, nil, err)
 }
+func TestClient_UpdatePipelineTask(t *testing.T) {
+	updatePipelineTaskRequest := &UpdatePipelineTaskRequest{
+		PipelineId:     util.PtrString(""),
+		Name:           util.PtrString(""),
+		Src:            []*PipelineSrc{},
+		Dsl:            util.PtrString(""),
+		Dest:           []*PipelineDest{},
+		PostMode:       util.PtrInt32(int32(0)),
+		KeepFailureLog: util.PtrBool(false),
+		FailureLogKey:  util.PtrString(""),
+	}
+	result := &UpdatePipelineTaskResponse{}
+	result, err := BLS_CLIENT.UpdatePipelineTask(updatePipelineTaskRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
 func TestClient_UpdateProject(t *testing.T) {
 	updateProjectRequest := &UpdateProjectRequest{
 		Uuid:        util.PtrString(""),
@@ -1639,13 +2128,26 @@ func TestClient_UpdateTask(t *testing.T) {
 			RecursiveDir:   util.PtrBool(false),
 			ProcessType:    util.PtrString(""),
 			ProcessConfig: &ProcessConfig{
+				SampleLog:        util.PtrString(""),
 				Regex:            util.PtrString(""),
 				Separator:        util.PtrString(""),
-				CustomSeparator:  util.PtrString(""),
 				Quote:            util.PtrString(""),
 				KvKeyIndex:       util.PtrInt32(int32(0)),
 				KvValueIndex:     util.PtrInt32(int32(0)),
-				SampleLog:        util.PtrString(""),
+				Renames:          []*RenamePair{},
+				Collect:          []*FieldRegexRule{},
+				Drop:             []*FieldRegexRule{},
+				Field:            util.PtrString(""),
+				Mode:             util.PtrString(""),
+				Match:            util.PtrString(""),
+				Replacement:      util.PtrString(""),
+				Result:           util.PtrString(""),
+				Key:              util.PtrString(""),
+				Iv:               util.PtrString(""),
+				PadStyle:         util.PtrString(""),
+				InputFormat:      util.PtrString(""),
+				OutputFormat:     util.PtrString(""),
+				CustomSeparator:  util.PtrString(""),
 				Keys:             util.PtrString(""),
 				DataType:         util.PtrString(""),
 				DiscardOnFailure: util.PtrBool(false),

@@ -17,15 +17,29 @@ const (
 
 	CONSTANT_LIST = "list"
 
+	CONSTANT_PIPELINE = "pipeline"
+
 	CONSTANT_BLS = "bls"
 
 	CONSTANT_LOGSHIPPER = "logshipper"
 
 	CONSTANT_PROJECT = "project"
 
+	CONSTANT_TASK = "task"
+
+	CONSTANT_INSTANCE = "instance"
+
+	CONSTANT_LOG = "log"
+
+	CONSTANT_SAMPLE = "sample"
+
 	CONSTANT_INDEX = "index"
 
 	CONSTANT_EXECUTION = "execution"
+
+	CONSTANT_V2 = "v2"
+
+	CONSTANT_PAUSE = "pause"
 
 	CONSTANT_LOGSTREAM = "logstream"
 
@@ -37,9 +51,13 @@ const (
 
 	CONSTANT_FIELD_CAPS = "_field_caps"
 
+	CONSTANT_START = "start"
+
 	CONSTANT_FASTQUERY = "fastquery"
 
-	CONSTANT_TASK = "task"
+	CONSTANT_STOP = "stop"
+
+	CONSTANT_TIMESTAMP = "timestamp"
 
 	CONSTANT_LOGHISTOGRAM = "loghistogram"
 
@@ -47,9 +65,17 @@ const (
 
 	CONSTANT_STATS = "stats"
 
+	CONSTANT_RESTART = "restart"
+
 	CONSTANT_ENABLE = "enable"
 
 	CONSTANT_LINK = "link"
+
+	CONSTANT_V1 = "v1"
+
+	CONSTANT_DSL = "dsl"
+
+	CONSTANT_DEBUG = "debug"
 
 	CONSTANT_CONDITION = "condition"
 
@@ -58,6 +84,12 @@ const (
 	CONSTANT_ASYNC_SEARCH = "_async_search"
 
 	CONSTANT_DISABLE = "disable"
+
+	CONSTANT_FUNCTION = "function"
+
+	CONSTANT_TIME_FORMAT = "timeFormat"
+
+	CONSTANT_CHECK = "check"
 
 	CONSTANT_RESOLVE = "_resolve"
 
@@ -80,17 +112,38 @@ func NewClient(ak, sk, endPoint string) (*Client, error) {
 	return &Client{client}, nil
 }
 
+func getAnalyzeTimestampV3Uri(version string) string {
+	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_LOG + bce.URI_PREFIX + CONSTANT_TIMESTAMP
+}
 func getAsyncSearchUri(Name string) string {
 	return bce.URI_PREFIX + Name + bce.URI_PREFIX + CONSTANT_ASYNC_SEARCH
 }
+func getBatchAddTaskHostsV3Uri(version string, TaskID string) string {
+	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_TASK + bce.URI_PREFIX + TaskID + bce.URI_PREFIX + CONSTANT_INSTANCE
+}
+func getBatchDeleteTaskHostV3Uri(version string, TaskID string) string {
+	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_TASK + bce.URI_PREFIX + TaskID + bce.URI_PREFIX + CONSTANT_INSTANCE
+}
+func getBatchDeleteTasksV2Uri() string {
+	return bce.URI_PREFIX + CONSTANT_V2 + bce.URI_PREFIX + CONSTANT_TASK + bce.URI_PREFIX + CONSTANT_STOP
+}
 func getBatchGetLogStoreUri(version string) string {
 	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_LOGSTORE + bce.URI_PREFIX + CONSTANT_BATCH
+}
+func getBatchPauseTasksV2Uri() string {
+	return bce.URI_PREFIX + CONSTANT_V2 + bce.URI_PREFIX + CONSTANT_TASK + bce.URI_PREFIX + CONSTANT_PAUSE
+}
+func getBatchStartTasksV2Uri() string {
+	return bce.URI_PREFIX + CONSTANT_V2 + bce.URI_PREFIX + CONSTANT_TASK + bce.URI_PREFIX + CONSTANT_START
 }
 func getBulkDeleteLogShipperUri(version string) string {
 	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_LOGSHIPPER
 }
 func getBulkSetLogShipperStatusUri(version string) string {
 	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_LOGSHIPPER + bce.URI_PREFIX + CONSTANT_STATUS + bce.URI_PREFIX + CONSTANT_BATCH
+}
+func getCheckPipelineDSLUri() string {
+	return bce.URI_PREFIX + CONSTANT_V1 + bce.URI_PREFIX + CONSTANT_PIPELINE + bce.URI_PREFIX + CONSTANT_DSL + bce.URI_PREFIX + CONSTANT_CHECK
 }
 func getCreateAlarmPolicyUri(version string) string {
 	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_ALARM + bce.URI_PREFIX + CONSTANT_POLICY
@@ -104,6 +157,9 @@ func getCreateFastQueryUri(version string) string {
 func getCreateIndexUri(version string, LogStoreName string) string {
 	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_LOGSTORE + bce.URI_PREFIX + LogStoreName + bce.URI_PREFIX + CONSTANT_INDEX
 }
+func getCreateLogReduceUri(version string) string {
+	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_BLS
+}
 func getCreateLogShipperUri(version string) string {
 	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_LOGSHIPPER
 }
@@ -116,11 +172,17 @@ func getCreateLogStoreTemplateUri(version string) string {
 func getCreateLogStoreViewUri(version string) string {
 	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_BLS
 }
+func getCreatePipelineTaskUri(version string) string {
+	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_PIPELINE
+}
 func getCreateProjectUri(version string) string {
 	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_PROJECT
 }
 func getCreateTaskUri() string {
 	return bce.URI_PREFIX + CONSTANT_TASK
+}
+func getDebugPipelineDSLUri() string {
+	return bce.URI_PREFIX + CONSTANT_V1 + bce.URI_PREFIX + CONSTANT_PIPELINE + bce.URI_PREFIX + CONSTANT_DSL + bce.URI_PREFIX + CONSTANT_DEBUG
 }
 func getDeleteAlarmPolicyUri(version string) string {
 	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_ALARM + bce.URI_PREFIX + CONSTANT_POLICY
@@ -143,6 +205,9 @@ func getDeleteLogStoreTemplatesUri(version string) string {
 func getDeleteLogStoreViewUri(version string) string {
 	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_BLS
 }
+func getDeletePipelineTaskUri(version string, PipelineId string) string {
+	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_PIPELINE + bce.URI_PREFIX + PipelineId
+}
 func getDeleteProjectUri(version string, Uuid string) string {
 	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_PROJECT + bce.URI_PREFIX + Uuid
 }
@@ -164,6 +229,12 @@ func getDescribeFastQueryUri(version string, FastQueryName string) string {
 func getDescribeIndexUri(version string, LogStoreName string) string {
 	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_LOGSTORE + bce.URI_PREFIX + LogStoreName + bce.URI_PREFIX + CONSTANT_INDEX
 }
+func getDescribeLogReduceResultUri(version string) string {
+	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_BLS
+}
+func getDescribeLogReduceSampleUri(version string) string {
+	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_BLS
+}
 func getDescribeLogStoreUri(version string, LogStoreName string) string {
 	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_LOGSTORE + bce.URI_PREFIX + LogStoreName
 }
@@ -176,8 +247,14 @@ func getDescribeLogStoreTemplatesUri(version string) string {
 func getDescribeLogStoreViewUri(version string) string {
 	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_BLS
 }
+func getDescribePipelineTaskUri(version string, PipelineId string) string {
+	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_PIPELINE + bce.URI_PREFIX + PipelineId
+}
 func getDescribeProjectUri(version string, Uuid string) string {
 	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_PROJECT + bce.URI_PREFIX + Uuid
+}
+func getDescribeTaskUri(version string, TaskID string) string {
+	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_TASK + bce.URI_PREFIX + TaskID
 }
 func getDisableAlarmPolicyUri(version string) string {
 	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_ALARM + bce.URI_PREFIX + CONSTANT_POLICY + bce.URI_PREFIX + CONSTANT_DISABLE
@@ -193,6 +270,9 @@ func getGetDownloadTaskLinkUri(version string, Uuid string) string {
 }
 func getGetLogShipperUri(version string, LogShipperID string) string {
 	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_LOGSHIPPER + bce.URI_PREFIX + LogShipperID
+}
+func getGetTimeFormatsUri(version string) string {
+	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_TIME_FORMAT
 }
 func getListAlarmExecutionStatsUri(version string) string {
 	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_ALARM + bce.URI_PREFIX + CONSTANT_EXECUTION + bce.URI_PREFIX + CONSTANT_STATS
@@ -227,8 +307,26 @@ func getListLogStoreViewUri(version string) string {
 func getListLogStreamUri(version string, LogStoreName string) string {
 	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_LOGSTORE + bce.URI_PREFIX + LogStoreName + bce.URI_PREFIX + CONSTANT_LOGSTREAM
 }
+func getListPipelineDSLUri() string {
+	return bce.URI_PREFIX + CONSTANT_V1 + bce.URI_PREFIX + CONSTANT_PIPELINE + bce.URI_PREFIX + CONSTANT_FUNCTION + bce.URI_PREFIX + CONSTANT_LIST
+}
+func getListPipelineTaskUri(version string) string {
+	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_PIPELINE + bce.URI_PREFIX + CONSTANT_LIST
+}
 func getListProjectUri(version string) string {
 	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_PROJECT + bce.URI_PREFIX + CONSTANT_LIST
+}
+func getListTaskUri(version string) string {
+	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_TASK
+}
+func getListTaskHostUri(version string, TaskID string) string {
+	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_TASK + bce.URI_PREFIX + TaskID + bce.URI_PREFIX + CONSTANT_INSTANCE
+}
+func getModifyTaskV3Uri(version string, TaskID string) string {
+	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_TASK + bce.URI_PREFIX + TaskID
+}
+func getParseSampleLogV3Uri(version string) string {
+	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_LOG + bce.URI_PREFIX + CONSTANT_SAMPLE
 }
 func getPullLogRecordUri(version string, LogStoreName string) string {
 	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_LOGSTORE + bce.URI_PREFIX + LogStoreName + bce.URI_PREFIX + CONSTANT_LOGRECORD
@@ -245,8 +343,14 @@ func getQueryLogRecordUri(version string, LogStoreName string) string {
 func getResolveIndexUri(Name string) string {
 	return bce.URI_PREFIX + CONSTANT_RESOLVE + bce.URI_PREFIX + CONSTANT_INDEX + bce.URI_PREFIX + Name
 }
+func getRestartPipelineUri(version string) string {
+	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_PIPELINE + bce.URI_PREFIX + CONSTANT_RESTART
+}
 func getSetSingleLogShipperStatusUri(version string, LogShipperID string) string {
 	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_LOGSHIPPER + bce.URI_PREFIX + LogShipperID + bce.URI_PREFIX + CONSTANT_STATUS
+}
+func getStopPipelineUri(version string) string {
+	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_PIPELINE + bce.URI_PREFIX + CONSTANT_STOP
 }
 func getTermsEnumUri(Name string) string {
 	return bce.URI_PREFIX + Name + bce.URI_PREFIX + CONSTANT_TERMS_ENUM
@@ -271,6 +375,9 @@ func getUpdateLogStoreTemplateUri(version string) string {
 }
 func getUpdateLogStoreViewUri(version string) string {
 	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_BLS
+}
+func getUpdatePipelineTaskUri(version string, PipelineId string) string {
+	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_PIPELINE + bce.URI_PREFIX + PipelineId
 }
 func getUpdateProjectUri(version string) string {
 	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_PROJECT

@@ -7,9 +7,12 @@ import (
 )
 
 func UpdateTask() {
-	// 设置Client的Access Key ID和Secret Access Key，获取AKSK详见:https://cloud.baidu.com/doc/Reference/s/9jwvz2egb
-	ak, sk, endpoint := "Your Ak", "Your Sk", "Your endpoint"
+	endpoint := "Your Endpoint"
+
+	// ==== AK/SK 鉴权 ====
+	ak, sk := "Your Ak", "Your Sk"
 	client, err := bls.NewClient(ak, sk, endpoint)
+
 	if err != nil {
 		fmt.Println("create client err:", err)
 		return
@@ -28,13 +31,26 @@ func UpdateTask() {
 			RecursiveDir:   util.PtrBool(false),
 			ProcessType:    util.PtrString(""),
 			ProcessConfig: &bls.ProcessConfig{
+				SampleLog:        util.PtrString(""),
 				Regex:            util.PtrString(""),
 				Separator:        util.PtrString(""),
-				CustomSeparator:  util.PtrString(""),
 				Quote:            util.PtrString(""),
 				KvKeyIndex:       util.PtrInt32(int32(0)),
 				KvValueIndex:     util.PtrInt32(int32(0)),
-				SampleLog:        util.PtrString(""),
+				Renames:          []*bls.RenamePair{},
+				Collect:          []*bls.FieldRegexRule{},
+				Drop:             []*bls.FieldRegexRule{},
+				Field:            util.PtrString(""),
+				Mode:             util.PtrString(""),
+				Match:            util.PtrString(""),
+				Replacement:      util.PtrString(""),
+				Result:           util.PtrString(""),
+				Key:              util.PtrString(""),
+				Iv:               util.PtrString(""),
+				PadStyle:         util.PtrString(""),
+				InputFormat:      util.PtrString(""),
+				OutputFormat:     util.PtrString(""),
+				CustomSeparator:  util.PtrString(""),
 				Keys:             util.PtrString(""),
 				DataType:         util.PtrString(""),
 				DiscardOnFailure: util.PtrBool(false),
