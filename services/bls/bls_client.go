@@ -1574,7 +1574,6 @@ func (c *Client) ModifyTaskV3(request *ModifyTaskV3Request) error {
 	return bce.NewRequestBuilder(c).
 		WithMethod(http.POST).
 		WithURL(getModifyTaskV3Uri(VERSION_V3, util.StringValue(request.TaskID))).
-		WithQueryParam("start", "").
 		WithQueryParamFilter("start", util.StringValue(request.Start)).
 		WithQueryParamFilter("pause", util.StringValue(request.Pause)).
 		WithQueryParamFilter("delete", util.StringValue(request.Delete)).
