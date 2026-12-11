@@ -56,6 +56,75 @@ func (c *Client) CreateDiagnose(request *CreateDiagnoseRequest) (*CreateDiagnose
 	return result, nil
 }
 
+// CreateMirrorSession
+//
+// PARAMS:
+//   - request: the arguments to CreateMirrorSession
+//
+// RETURNS:
+//   - CreateMirrorSessionResponse: The return type of the CreateMirrorSession interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) CreateMirrorSession(request *CreateMirrorSessionRequest) (*CreateMirrorSessionResponse, error) {
+	result := &CreateMirrorSessionResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.POST).
+		WithURL(getCreateMirrorSessionUri(VERSION_V1)).
+		WithQueryParamFilter("clientToken", util.StringValue(request.ClientToken)).
+		WithBody(request).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// CreateRule
+//
+// PARAMS:
+//   - request: the arguments to CreateRule
+//
+// RETURNS:
+//   - CreateRuleResponse: The return type of the CreateRule interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) CreateRule(request *CreateRuleRequest) (*CreateRuleResponse, error) {
+	result := &CreateRuleResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.POST).
+		WithURL(getCreateRuleUri(VERSION_V1, util.StringValue(request.TrafficMirrorRuleGroupId))).
+		WithQueryParamFilter("clientToken", util.StringValue(request.ClientToken)).
+		WithBody(request).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// CreateRuleGroup
+//
+// PARAMS:
+//   - request: the arguments to CreateRuleGroup
+//
+// RETURNS:
+//   - CreateRuleGroupResponse: The return type of the CreateRuleGroup interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) CreateRuleGroup(request *CreateRuleGroupRequest) (*CreateRuleGroupResponse, error) {
+	result := &CreateRuleGroupResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.POST).
+		WithURL(getCreateRuleGroupUri(VERSION_V1)).
+		WithQueryParamFilter("clientToken", util.StringValue(request.ClientToken)).
+		WithBody(request).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
 // DeleteAnalysisPath
 //
 // PARAMS:
@@ -84,6 +153,54 @@ func (c *Client) DeleteAnalysisReport(request *DeleteAnalysisReportRequest) erro
 	return bce.NewRequestBuilder(c).
 		WithMethod(http.DELETE).
 		WithURL(getDeleteAnalysisReportUri(VERSION_V1, util.StringValue(request.ReportId))).
+		WithQueryParamFilter("clientToken", util.StringValue(request.ClientToken)).
+		Do()
+}
+
+// DeleteRule
+//
+// PARAMS:
+//   - request: the arguments to DeleteRule
+//
+// RETURNS:
+
+// - error: nil if success otherwise the specific error
+func (c *Client) DeleteRule(request *DeleteRuleRequest) error {
+	return bce.NewRequestBuilder(c).
+		WithMethod(http.DELETE).
+		WithURL(getDeleteRuleUri(VERSION_V1, util.StringValue(request.TrafficMirrorRuleId))).
+		WithQueryParamFilter("clientToken", util.StringValue(request.ClientToken)).
+		Do()
+}
+
+// DeleteRuleGroup
+//
+// PARAMS:
+//   - request: the arguments to DeleteRuleGroup
+//
+// RETURNS:
+
+// - error: nil if success otherwise the specific error
+func (c *Client) DeleteRuleGroup(request *DeleteRuleGroupRequest) error {
+	return bce.NewRequestBuilder(c).
+		WithMethod(http.DELETE).
+		WithURL(getDeleteRuleGroupUri(VERSION_V1, util.StringValue(request.TrafficMirrorRuleGroupId))).
+		WithQueryParamFilter("clientToken", util.StringValue(request.ClientToken)).
+		Do()
+}
+
+// DeleteTrafficImageSession
+//
+// PARAMS:
+//   - request: the arguments to DeleteTrafficImageSession
+//
+// RETURNS:
+
+// - error: nil if success otherwise the specific error
+func (c *Client) DeleteTrafficImageSession(request *DeleteTrafficImageSessionRequest) error {
+	return bce.NewRequestBuilder(c).
+		WithMethod(http.DELETE).
+		WithURL(getDeleteTrafficImageSessionUri(VERSION_V1, util.StringValue(request.TrafficMirrorSessionId))).
 		WithQueryParamFilter("clientToken", util.StringValue(request.ClientToken)).
 		Do()
 }
@@ -178,6 +295,53 @@ func (c *Client) ListHistoryDiagnosis(request *ListHistoryDiagnosisRequest) (*Li
 	return result, nil
 }
 
+// ListMirrorSessions
+//
+// PARAMS:
+//   - request: the arguments to ListMirrorSessions
+//
+// RETURNS:
+//   - ListMirrorSessionsResponse: The return type of the ListMirrorSessions interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) ListMirrorSessions(request *ListMirrorSessionsRequest) (*ListMirrorSessionsResponse, error) {
+	result := &ListMirrorSessionsResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.GET).
+		WithURL(getListMirrorSessionsUri(VERSION_V1)).
+		WithQueryParamFilter("sourceType", util.StringValue(request.SourceType)).
+		WithQueryParamFilter("marker", util.StringValue(request.Marker)).
+		WithQueryParamFilter("maxKeys", util.Int32Value(request.MaxKeys)).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// ListRuleGroups
+//
+// PARAMS:
+//   - request: the arguments to ListRuleGroups
+//
+// RETURNS:
+//   - ListRuleGroupsResponse: The return type of the ListRuleGroups interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) ListRuleGroups(request *ListRuleGroupsRequest) (*ListRuleGroupsResponse, error) {
+	result := &ListRuleGroupsResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.GET).
+		WithURL(getListRuleGroupsUri(VERSION_V1)).
+		WithQueryParamFilter("marker", util.StringValue(request.Marker)).
+		WithQueryParamFilter("maxKeys", util.Int32Value(request.MaxKeys)).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
 // StartAnalysis
 //
 // PARAMS:
@@ -198,4 +362,92 @@ func (c *Client) StartAnalysis(request *StartAnalysisRequest) (*StartAnalysisRes
 		return nil, err
 	}
 	return result, nil
+}
+
+// StartMirrorSession
+//
+// PARAMS:
+//   - request: the arguments to StartMirrorSession
+//
+// RETURNS:
+
+// - error: nil if success otherwise the specific error
+func (c *Client) StartMirrorSession(request *StartMirrorSessionRequest) error {
+	return bce.NewRequestBuilder(c).
+		WithMethod(http.PUT).
+		WithURL(getStartMirrorSessionUri(VERSION_V1, util.StringValue(request.TrafficMirrorSessionId))).
+		WithQueryParamFilter("clientToken", util.StringValue(request.ClientToken)).
+		WithQueryParamFilter("action", util.StringValue(request.Action)).
+		Do()
+}
+
+// StopMirrorSession
+//
+// PARAMS:
+//   - request: the arguments to StopMirrorSession
+//
+// RETURNS:
+
+// - error: nil if success otherwise the specific error
+func (c *Client) StopMirrorSession(request *StopMirrorSessionRequest) error {
+	return bce.NewRequestBuilder(c).
+		WithMethod(http.PUT).
+		WithURL(getStopMirrorSessionUri(VERSION_V1, util.StringValue(request.TrafficMirrorSessionId))).
+		WithQueryParamFilter("clientToken", util.StringValue(request.ClientToken)).
+		WithQueryParamFilter("action", util.StringValue(request.Action)).
+		Do()
+}
+
+// UpdateRule
+//
+// PARAMS:
+//   - request: the arguments to UpdateRule
+//
+// RETURNS:
+
+// - error: nil if success otherwise the specific error
+func (c *Client) UpdateRule(request *UpdateRuleRequest) error {
+	return bce.NewRequestBuilder(c).
+		WithMethod(http.PUT).
+		WithURL(getUpdateRuleUri(VERSION_V1, util.StringValue(request.TrafficMirrorRuleId))).
+		WithQueryParamFilter("clientToken", util.StringValue(request.ClientToken)).
+		WithQueryParamFilter("action", util.StringValue(request.Action)).
+		WithBody(request).
+		Do()
+}
+
+// UpdateRuleGroup
+//
+// PARAMS:
+//   - request: the arguments to UpdateRuleGroup
+//
+// RETURNS:
+
+// - error: nil if success otherwise the specific error
+func (c *Client) UpdateRuleGroup(request *UpdateRuleGroupRequest) error {
+	return bce.NewRequestBuilder(c).
+		WithMethod(http.PUT).
+		WithURL(getUpdateRuleGroupUri(VERSION_V1, util.StringValue(request.TrafficMirrorRuleGroupId))).
+		WithQueryParamFilter("clientToken", util.StringValue(request.ClientToken)).
+		WithQueryParamFilter("action", util.StringValue(request.Action)).
+		WithBody(request).
+		Do()
+}
+
+// UpdateTrafficImageSession
+//
+// PARAMS:
+//   - request: the arguments to UpdateTrafficImageSession
+//
+// RETURNS:
+
+// - error: nil if success otherwise the specific error
+func (c *Client) UpdateTrafficImageSession(request *UpdateTrafficImageSessionRequest) error {
+	return bce.NewRequestBuilder(c).
+		WithMethod(http.PUT).
+		WithURL(getUpdateTrafficImageSessionUri(VERSION_V1, util.StringValue(request.TrafficMirrorSessionId))).
+		WithQueryParamFilter("clientToken", util.StringValue(request.ClientToken)).
+		WithQueryParamFilter("action", util.StringValue(request.Action)).
+		WithBody(request).
+		Do()
 }
