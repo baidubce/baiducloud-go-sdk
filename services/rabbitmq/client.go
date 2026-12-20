@@ -11,8 +11,6 @@ const (
 
 	CONSTANT_EXPAND_BROKER_DISK_CAPACITY = "expand-broker-disk-capacity"
 
-	CONSTANT_PRICES = "prices"
-
 	CONSTANT_ACCESS_ENDPOINTS = "access-endpoints"
 
 	CONSTANT_SECURITY_GROUPS = "security-groups"
@@ -72,9 +70,6 @@ func NewClientWithAccessToken(apiKey, secretKey, endPoint string) (*Client, erro
 
 func getCreateClusterUri(version string) string {
 	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_CLUSTERS
-}
-func getCreateClusterGetPriceUri(version string) string {
-	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_CLUSTERS + bce.URI_PREFIX + CONSTANT_PRICES
 }
 func getDeleteClusterUri(version string, ClusterId string) string {
 	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_CLUSTERS + bce.URI_PREFIX + ClusterId
