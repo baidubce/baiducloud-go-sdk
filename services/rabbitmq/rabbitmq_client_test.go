@@ -102,30 +102,6 @@ func TestClient_CreateCluster(t *testing.T) {
 	fmt.Println(string(data))
 	ExpectEqual(t.Errorf, nil, err)
 }
-func TestClient_CreateClusterGetPrice(t *testing.T) {
-	createClusterGetPriceRequest := &CreateClusterGetPriceRequest{
-		Payment:             util.PtrString(""),
-		TimeLength:          util.PtrInt32(int32(0)),
-		TimeUnit:            util.PtrString(""),
-		NodeType:            util.PtrString(""),
-		NumberOfBrokerNodes: util.PtrInt32(int32(0)),
-		StorageType:         util.PtrString(""),
-		StorageSize:         util.PtrInt32(int32(0)),
-	}
-	result := &CreateClusterGetPriceResponse{}
-	result, err := RABBITMQ_CLIENT.CreateClusterGetPrice(createClusterGetPriceRequest)
-	if err != nil {
-		fmt.Println("request failed:", err)
-		return
-	}
-	data, err := json.MarshalIndent(result, "", "    ")
-	if err != nil {
-		fmt.Println("json marshalIndent failed:", err)
-		return
-	}
-	fmt.Println(string(data))
-	ExpectEqual(t.Errorf, nil, err)
-}
 func TestClient_DeleteCluster(t *testing.T) {
 	deleteClusterRequest := &DeleteClusterRequest{
 		ClusterId: util.PtrString(""),

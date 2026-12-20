@@ -32,28 +32,6 @@ func (c *Client) CreateCluster(request *CreateClusterRequest) (*CreateClusterRes
 	return result, nil
 }
 
-// CreateClusterGetPrice
-//
-// PARAMS:
-//   - request: the arguments to CreateClusterGetPrice
-//
-// RETURNS:
-//   - CreateClusterGetPriceResponse: The return type of the CreateClusterGetPrice interface.
-//   - error: nil if success otherwise the specific error
-func (c *Client) CreateClusterGetPrice(request *CreateClusterGetPriceRequest) (*CreateClusterGetPriceResponse, error) {
-	result := &CreateClusterGetPriceResponse{}
-	err := bce.NewRequestBuilder(c).
-		WithMethod(http.POST).
-		WithURL(getCreateClusterGetPriceUri(VERSION_V1)).
-		WithBody(request).
-		WithResult(result).
-		Do()
-	if err != nil {
-		return nil, err
-	}
-	return result, nil
-}
-
 // DeleteCluster
 //
 // PARAMS:
