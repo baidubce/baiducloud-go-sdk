@@ -7,7 +7,7 @@ import (
 )
 
 const (
-	VERSION_V1 = "v1"
+	VERSION_V2 = "v2"
 )
 
 // CreateCluster
@@ -22,7 +22,7 @@ func (c *Client) CreateCluster(request *CreateClusterRequest) (*CreateClusterRes
 	result := &CreateClusterResponse{}
 	err := bce.NewRequestBuilder(c).
 		WithMethod(http.POST).
-		WithURL(getCreateClusterUri(VERSION_V1)).
+		WithURL(getCreateClusterUri(VERSION_V2)).
 		WithBody(request).
 		WithResult(result).
 		Do()
@@ -44,7 +44,7 @@ func (c *Client) DeleteCluster(request *DeleteClusterRequest) (*DeleteClusterRes
 	result := &DeleteClusterResponse{}
 	err := bce.NewRequestBuilder(c).
 		WithMethod(http.DELETE).
-		WithURL(getDeleteClusterUri(VERSION_V1, util.StringValue(request.ClusterId))).
+		WithURL(getDeleteClusterUri(VERSION_V2, util.StringValue(request.ClusterId))).
 		WithResult(result).
 		Do()
 	if err != nil {
@@ -65,7 +65,7 @@ func (c *Client) GetAccessEndpointsByClusterId(request *GetAccessEndpointsByClus
 	result := &GetAccessEndpointsByClusterIdResponse{}
 	err := bce.NewRequestBuilder(c).
 		WithMethod(http.GET).
-		WithURL(getGetAccessEndpointsByClusterIdUri(VERSION_V1, util.StringValue(request.ClusterId))).
+		WithURL(getGetAccessEndpointsByClusterIdUri(VERSION_V2, util.StringValue(request.ClusterId))).
 		WithResult(result).
 		Do()
 	if err != nil {
@@ -86,7 +86,7 @@ func (c *Client) GetClusterDetail(request *GetClusterDetailRequest) (*GetCluster
 	result := &GetClusterDetailResponse{}
 	err := bce.NewRequestBuilder(c).
 		WithMethod(http.GET).
-		WithURL(getGetClusterDetailUri(VERSION_V1, util.StringValue(request.ClusterId))).
+		WithURL(getGetClusterDetailUri(VERSION_V2, util.StringValue(request.ClusterId))).
 		WithResult(result).
 		Do()
 	if err != nil {
@@ -107,10 +107,31 @@ func (c *Client) GetNodesByCluster(request *GetNodesByClusterRequest) (*GetNodes
 	result := &GetNodesByClusterResponse{}
 	err := bce.NewRequestBuilder(c).
 		WithMethod(http.GET).
-		WithURL(getGetNodesByClusterUri(VERSION_V1, util.StringValue(request.ClusterId))).
+		WithURL(getGetNodesByClusterUri(VERSION_V2, util.StringValue(request.ClusterId))).
 		WithQueryParamFilter("marker", util.StringValue(request.Marker)).
 		WithQueryParamFilter("maxKeys", util.Int32Value(request.MaxKeys)).
 		WithQueryParamFilter("state", util.StringValue(request.State)).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// GetOperationsDetail
+//
+// PARAMS:
+//   - request: the arguments to GetOperationsDetail
+//
+// RETURNS:
+//   - GetOperationsDetailResponse: The return type of the GetOperationsDetail interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) GetOperationsDetail(request *GetOperationsDetailRequest) (*GetOperationsDetailResponse, error) {
+	result := &GetOperationsDetailResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.GET).
+		WithURL(getGetOperationsDetailUri(VERSION_V2, util.StringValue(request.ClusterId), util.StringValue(request.ActionId), util.StringValue(request.OperationId))).
 		WithResult(result).
 		Do()
 	if err != nil {
@@ -131,7 +152,7 @@ func (c *Client) QueryClusterList(request *QueryClusterListRequest) (*QueryClust
 	result := &QueryClusterListResponse{}
 	err := bce.NewRequestBuilder(c).
 		WithMethod(http.GET).
-		WithURL(getQueryClusterListUri(VERSION_V1)).
+		WithURL(getQueryClusterListUri(VERSION_V2)).
 		WithQueryParamFilter("marker", util.StringValue(request.Marker)).
 		WithQueryParamFilter("maxKeys", util.Int32Value(request.MaxKeys)).
 		WithQueryParamFilter("clusterName", util.StringValue(request.ClusterName)).
@@ -141,6 +162,51 @@ func (c *Client) QueryClusterList(request *QueryClusterListRequest) (*QueryClust
 		WithQueryParamFilter("payment", util.StringValue(request.Payment)).
 		WithQueryParamFilter("tagKey", util.StringValue(request.TagKey)).
 		WithQueryParamFilter("tagValue", util.StringValue(request.TagValue)).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// QueryTaskDetail
+//
+// PARAMS:
+//   - request: the arguments to QueryTaskDetail
+//
+// RETURNS:
+//   - QueryTaskDetailResponse: The return type of the QueryTaskDetail interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) QueryTaskDetail(request *QueryTaskDetailRequest) (*QueryTaskDetailResponse, error) {
+	result := &QueryTaskDetailResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.GET).
+		WithURL(getQueryTaskDetailUri(VERSION_V2, util.StringValue(request.ClusterId), util.StringValue(request.ActionId))).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// QueryTaskList
+//
+// PARAMS:
+//   - request: the arguments to QueryTaskList
+//
+// RETURNS:
+//   - QueryTaskListResponse: The return type of the QueryTaskList interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) QueryTaskList(request *QueryTaskListRequest) (*QueryTaskListResponse, error) {
+	result := &QueryTaskListResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.GET).
+		WithURL(getQueryTaskListUri(VERSION_V2, util.StringValue(request.ClusterId))).
+		WithQueryParamFilter("marker", util.StringValue(request.Marker)).
+		WithQueryParamFilter("maxKeys", util.Int32Value(request.MaxKeys)).
+		WithQueryParamFilter("name", util.StringValue(request.Name)).
 		WithResult(result).
 		Do()
 	if err != nil {
@@ -161,7 +227,7 @@ func (c *Client) StartCluster(request *StartClusterRequest) (*StartClusterRespon
 	result := &StartClusterResponse{}
 	err := bce.NewRequestBuilder(c).
 		WithMethod(http.PUT).
-		WithURL(getStartClusterUri(VERSION_V1, util.StringValue(request.ClusterId))).
+		WithURL(getStartClusterUri(VERSION_V2, util.StringValue(request.ClusterId))).
 		WithResult(result).
 		Do()
 	if err != nil {
@@ -182,7 +248,7 @@ func (c *Client) StopCluster(request *StopClusterRequest) (*StopClusterResponse,
 	result := &StopClusterResponse{}
 	err := bce.NewRequestBuilder(c).
 		WithMethod(http.PUT).
-		WithURL(getStopClusterUri(VERSION_V1, util.StringValue(request.ClusterId))).
+		WithURL(getStopClusterUri(VERSION_V2, util.StringValue(request.ClusterId))).
 		WithResult(result).
 		Do()
 	if err != nil {
@@ -203,7 +269,7 @@ func (c *Client) SwitchEip(request *SwitchEipRequest) (*SwitchEipResponse, error
 	result := &SwitchEipResponse{}
 	err := bce.NewRequestBuilder(c).
 		WithMethod(http.PUT).
-		WithURL(getSwitchEipUri(VERSION_V1, util.StringValue(request.ClusterId))).
+		WithURL(getSwitchEipUri(VERSION_V2, util.StringValue(request.ClusterId))).
 		WithBody(request).
 		WithResult(result).
 		Do()
@@ -225,7 +291,7 @@ func (c *Client) UpdateBrokerCount(request *UpdateBrokerCountRequest) (*UpdateBr
 	result := &UpdateBrokerCountResponse{}
 	err := bce.NewRequestBuilder(c).
 		WithMethod(http.PUT).
-		WithURL(getUpdateBrokerCountUri(VERSION_V1, util.StringValue(request.ClusterId))).
+		WithURL(getUpdateBrokerCountUri(VERSION_V2, util.StringValue(request.ClusterId))).
 		WithBody(request).
 		WithResult(result).
 		Do()
@@ -247,7 +313,7 @@ func (c *Client) UpdateBrokerNodeType(request *UpdateBrokerNodeTypeRequest) (*Up
 	result := &UpdateBrokerNodeTypeResponse{}
 	err := bce.NewRequestBuilder(c).
 		WithMethod(http.PUT).
-		WithURL(getUpdateBrokerNodeTypeUri(VERSION_V1, util.StringValue(request.ClusterId))).
+		WithURL(getUpdateBrokerNodeTypeUri(VERSION_V2, util.StringValue(request.ClusterId))).
 		WithBody(request).
 		WithResult(result).
 		Do()
@@ -269,7 +335,7 @@ func (c *Client) UpdateSecurityGroups(request *UpdateSecurityGroupsRequest) (*Up
 	result := &UpdateSecurityGroupsResponse{}
 	err := bce.NewRequestBuilder(c).
 		WithMethod(http.PUT).
-		WithURL(getUpdateSecurityGroupsUri(VERSION_V1, util.StringValue(request.ClusterId))).
+		WithURL(getUpdateSecurityGroupsUri(VERSION_V2, util.StringValue(request.ClusterId))).
 		WithBody(request).
 		WithResult(result).
 		Do()
@@ -291,7 +357,7 @@ func (c *Client) UpdatebrokerDiskCapacity(request *UpdatebrokerDiskCapacityReque
 	result := &UpdatebrokerDiskCapacityResponse{}
 	err := bce.NewRequestBuilder(c).
 		WithMethod(http.PUT).
-		WithURL(getUpdatebrokerDiskCapacityUri(VERSION_V1, util.StringValue(request.ClusterId))).
+		WithURL(getUpdatebrokerDiskCapacityUri(VERSION_V2, util.StringValue(request.ClusterId))).
 		WithBody(request).
 		WithResult(result).
 		Do()
