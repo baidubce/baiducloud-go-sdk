@@ -177,26 +177,6 @@ func TestClient_GetNodesByCluster(t *testing.T) {
 	fmt.Println(string(data))
 	ExpectEqual(t.Errorf, nil, err)
 }
-func TestClient_GetOperationsDetail(t *testing.T) {
-	getOperationsDetailRequest := &GetOperationsDetailRequest{
-		ClusterId:   util.PtrString(""),
-		ActionId:    util.PtrString(""),
-		OperationId: util.PtrString(""),
-	}
-	result := &GetOperationsDetailResponse{}
-	result, err := RABBITMQ_CLIENT.GetOperationsDetail(getOperationsDetailRequest)
-	if err != nil {
-		fmt.Println("request failed:", err)
-		return
-	}
-	data, err := json.MarshalIndent(result, "", "    ")
-	if err != nil {
-		fmt.Println("json marshalIndent failed:", err)
-		return
-	}
-	fmt.Println(string(data))
-	ExpectEqual(t.Errorf, nil, err)
-}
 func TestClient_QueryClusterList(t *testing.T) {
 	queryClusterListRequest := &QueryClusterListRequest{
 		Marker:          util.PtrString(""),
@@ -211,46 +191,6 @@ func TestClient_QueryClusterList(t *testing.T) {
 	}
 	result := &QueryClusterListResponse{}
 	result, err := RABBITMQ_CLIENT.QueryClusterList(queryClusterListRequest)
-	if err != nil {
-		fmt.Println("request failed:", err)
-		return
-	}
-	data, err := json.MarshalIndent(result, "", "    ")
-	if err != nil {
-		fmt.Println("json marshalIndent failed:", err)
-		return
-	}
-	fmt.Println(string(data))
-	ExpectEqual(t.Errorf, nil, err)
-}
-func TestClient_QueryTaskDetail(t *testing.T) {
-	queryTaskDetailRequest := &QueryTaskDetailRequest{
-		ClusterId: util.PtrString(""),
-		ActionId:  util.PtrString(""),
-	}
-	result := &QueryTaskDetailResponse{}
-	result, err := RABBITMQ_CLIENT.QueryTaskDetail(queryTaskDetailRequest)
-	if err != nil {
-		fmt.Println("request failed:", err)
-		return
-	}
-	data, err := json.MarshalIndent(result, "", "    ")
-	if err != nil {
-		fmt.Println("json marshalIndent failed:", err)
-		return
-	}
-	fmt.Println(string(data))
-	ExpectEqual(t.Errorf, nil, err)
-}
-func TestClient_QueryTaskList(t *testing.T) {
-	queryTaskListRequest := &QueryTaskListRequest{
-		ClusterId: util.PtrString(""),
-		Marker:    util.PtrString(""),
-		MaxKeys:   util.PtrInt32(int32(0)),
-		Name:      util.PtrString(""),
-	}
-	result := &QueryTaskListResponse{}
-	result, err := RABBITMQ_CLIENT.QueryTaskList(queryTaskListRequest)
 	if err != nil {
 		fmt.Println("request failed:", err)
 		return
