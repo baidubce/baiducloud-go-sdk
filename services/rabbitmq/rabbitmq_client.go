@@ -119,27 +119,6 @@ func (c *Client) GetNodesByCluster(request *GetNodesByClusterRequest) (*GetNodes
 	return result, nil
 }
 
-// GetOperationsDetail
-//
-// PARAMS:
-//   - request: the arguments to GetOperationsDetail
-//
-// RETURNS:
-//   - GetOperationsDetailResponse: The return type of the GetOperationsDetail interface.
-//   - error: nil if success otherwise the specific error
-func (c *Client) GetOperationsDetail(request *GetOperationsDetailRequest) (*GetOperationsDetailResponse, error) {
-	result := &GetOperationsDetailResponse{}
-	err := bce.NewRequestBuilder(c).
-		WithMethod(http.GET).
-		WithURL(getGetOperationsDetailUri(VERSION_V2, util.StringValue(request.ClusterId), util.StringValue(request.ActionId), util.StringValue(request.OperationId))).
-		WithResult(result).
-		Do()
-	if err != nil {
-		return nil, err
-	}
-	return result, nil
-}
-
 // QueryClusterList
 //
 // PARAMS:
@@ -162,51 +141,6 @@ func (c *Client) QueryClusterList(request *QueryClusterListRequest) (*QueryClust
 		WithQueryParamFilter("payment", util.StringValue(request.Payment)).
 		WithQueryParamFilter("tagKey", util.StringValue(request.TagKey)).
 		WithQueryParamFilter("tagValue", util.StringValue(request.TagValue)).
-		WithResult(result).
-		Do()
-	if err != nil {
-		return nil, err
-	}
-	return result, nil
-}
-
-// QueryTaskDetail
-//
-// PARAMS:
-//   - request: the arguments to QueryTaskDetail
-//
-// RETURNS:
-//   - QueryTaskDetailResponse: The return type of the QueryTaskDetail interface.
-//   - error: nil if success otherwise the specific error
-func (c *Client) QueryTaskDetail(request *QueryTaskDetailRequest) (*QueryTaskDetailResponse, error) {
-	result := &QueryTaskDetailResponse{}
-	err := bce.NewRequestBuilder(c).
-		WithMethod(http.GET).
-		WithURL(getQueryTaskDetailUri(VERSION_V2, util.StringValue(request.ClusterId), util.StringValue(request.ActionId))).
-		WithResult(result).
-		Do()
-	if err != nil {
-		return nil, err
-	}
-	return result, nil
-}
-
-// QueryTaskList
-//
-// PARAMS:
-//   - request: the arguments to QueryTaskList
-//
-// RETURNS:
-//   - QueryTaskListResponse: The return type of the QueryTaskList interface.
-//   - error: nil if success otherwise the specific error
-func (c *Client) QueryTaskList(request *QueryTaskListRequest) (*QueryTaskListResponse, error) {
-	result := &QueryTaskListResponse{}
-	err := bce.NewRequestBuilder(c).
-		WithMethod(http.GET).
-		WithURL(getQueryTaskListUri(VERSION_V2, util.StringValue(request.ClusterId))).
-		WithQueryParamFilter("marker", util.StringValue(request.Marker)).
-		WithQueryParamFilter("maxKeys", util.Int32Value(request.MaxKeys)).
-		WithQueryParamFilter("name", util.StringValue(request.Name)).
 		WithResult(result).
 		Do()
 	if err != nil {

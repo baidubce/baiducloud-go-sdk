@@ -15,8 +15,6 @@ const (
 
 	CONSTANT_SECURITY_GROUPS = "security-groups"
 
-	CONSTANT_ACTIONS = "actions"
-
 	CONSTANT_START = "start"
 
 	CONSTANT_INCREASE_BROKER_COUNT = "increase-broker-count"
@@ -26,8 +24,6 @@ const (
 	CONSTANT_SWITCH = "switch"
 
 	CONSTANT_UPDATE_BROKER_NODE_TYPE = "update-broker-node-type"
-
-	CONSTANT_OPERATIONS = "operations"
 
 	CONSTANT_STOP = "stop"
 
@@ -87,17 +83,8 @@ func getGetClusterDetailUri(version string, ClusterId string) string {
 func getGetNodesByClusterUri(version string, ClusterId string) string {
 	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_CLUSTERS + bce.URI_PREFIX + ClusterId + bce.URI_PREFIX + CONSTANT_NODES
 }
-func getGetOperationsDetailUri(version string, ClusterId string, ActionId string, OperationId string) string {
-	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_CLUSTERS + bce.URI_PREFIX + ClusterId + bce.URI_PREFIX + CONSTANT_ACTIONS + bce.URI_PREFIX + ActionId + bce.URI_PREFIX + CONSTANT_OPERATIONS + bce.URI_PREFIX + OperationId
-}
 func getQueryClusterListUri(version string) string {
 	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_CLUSTERS
-}
-func getQueryTaskDetailUri(version string, ClusterId string, ActionId string) string {
-	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_CLUSTERS + bce.URI_PREFIX + ClusterId + bce.URI_PREFIX + CONSTANT_ACTIONS + bce.URI_PREFIX + ActionId
-}
-func getQueryTaskListUri(version string, ClusterId string) string {
-	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_CLUSTERS + bce.URI_PREFIX + ClusterId + bce.URI_PREFIX + CONSTANT_ACTIONS
 }
 func getStartClusterUri(version string, ClusterId string) string {
 	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_CLUSTERS + bce.URI_PREFIX + ClusterId + bce.URI_PREFIX + CONSTANT_START
