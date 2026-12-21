@@ -1,3 +1,9 @@
+2026-12-22 Version: v0.0.190
+- 涉及产品: AGENTWORKS，新增Agent与模型管理接口
+- 涉及产品: AGENTWORKS，新增MCP接入点管理接口
+- 涉及产品: AGENTWORKS，新增会话消息与文件接口
+- 涉及产品: AGENTWORKS，新增模型服务接入点接口
+
 2026-12-22 Version: v0.0.189
 - 涉及产品: RABBITMQ，新增任务列表与详情查询
 - 涉及产品: RABBITMQ，新增集群列表与节点查询
