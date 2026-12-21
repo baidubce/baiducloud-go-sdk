@@ -8,5 +8,5 @@ type QueryTaskListResponse struct {
 	IsTruncated *bool          `json:"isTruncated,omitempty"`
 	NextMarker  *string        `json:"nextMarker,omitempty"`
 	MaxKeys     *int32         `json:"maxKeys,omitempty"`
-	Jobs        []*interface{} `json:"jobs,omitempty"`
+	Actions     []*interface{} `json:"actions,omitempty"`
 }

@@ -15,7 +15,7 @@ const (
 
 	CONSTANT_SECURITY_GROUPS = "security-groups"
 
-	CONSTANT_JOBS = "jobs"
+	CONSTANT_ACTIONS = "actions"
 
 	CONSTANT_START = "start"
 
@@ -88,16 +88,16 @@ func getGetNodesByClusterUri(version string, ClusterId string) string {
 	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_CLUSTERS + bce.URI_PREFIX + ClusterId + bce.URI_PREFIX + CONSTANT_NODES
 }
 func getGetOperationsDetailUri(version string, ClusterId string, ActionId string, OperationId string) string {
-	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_CLUSTERS + bce.URI_PREFIX + ClusterId + bce.URI_PREFIX + CONSTANT_JOBS + bce.URI_PREFIX + ActionId + bce.URI_PREFIX + CONSTANT_OPERATIONS + bce.URI_PREFIX + OperationId
+	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_CLUSTERS + bce.URI_PREFIX + ClusterId + bce.URI_PREFIX + CONSTANT_ACTIONS + bce.URI_PREFIX + ActionId + bce.URI_PREFIX + CONSTANT_OPERATIONS + bce.URI_PREFIX + OperationId
 }
 func getQueryClusterListUri(version string) string {
 	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_CLUSTERS
 }
 func getQueryTaskDetailUri(version string, ClusterId string, ActionId string) string {
-	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_CLUSTERS + bce.URI_PREFIX + ClusterId + bce.URI_PREFIX + CONSTANT_JOBS + bce.URI_PREFIX + ActionId
+	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_CLUSTERS + bce.URI_PREFIX + ClusterId + bce.URI_PREFIX + CONSTANT_ACTIONS + bce.URI_PREFIX + ActionId
 }
 func getQueryTaskListUri(version string, ClusterId string) string {
-	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_CLUSTERS + bce.URI_PREFIX + ClusterId + bce.URI_PREFIX + CONSTANT_JOBS
+	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_CLUSTERS + bce.URI_PREFIX + ClusterId + bce.URI_PREFIX + CONSTANT_ACTIONS
 }
 func getStartClusterUri(version string, ClusterId string) string {
 	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_CLUSTERS + bce.URI_PREFIX + ClusterId + bce.URI_PREFIX + CONSTANT_START
