@@ -7,7 +7,7 @@ import (
 	"github.com/baidubce/baiducloud-go-sdk/services/rabbitmq"
 )
 
-func SwitchEip() {
+func GetOperation() {
 	endpoint := "Your Endpoint"
 
 	// ==== AK/SK 鉴权 ====
@@ -26,11 +26,12 @@ func SwitchEip() {
 		fmt.Println("create client err:", err)
 		return
 	}
-	switchEipRequest := &rabbitmq.SwitchEipRequest{
-		ClusterId:       util.PtrString(""),
-		PublicIpEnabled: util.PtrBool(false),
+	getOperationRequest := &rabbitmq.GetOperationRequest{
+		ClusterId:   util.PtrString(""),
+		ActionId:    util.PtrString(""),
+		OperationId: util.PtrString(""),
 	}
-	result, err := client.SwitchEip(switchEipRequest)
+	result, err := client.GetOperation(getOperationRequest)
 	if err != nil {
 		// 此处仅做打印展示，请谨慎对待异常处理，在工程项目中切勿直接忽略异常。
 		fmt.Println("request failed:", err)

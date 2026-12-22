@@ -53,19 +53,62 @@ func (c *Client) DeleteCluster(request *DeleteClusterRequest) (*DeleteClusterRes
 	return result, nil
 }
 
-// GetAccessEndpointsByClusterId
+// ExpandBrokerDiskCapacity
 //
 // PARAMS:
-//   - request: the arguments to GetAccessEndpointsByClusterId
+//   - request: the arguments to ExpandBrokerDiskCapacity
 //
 // RETURNS:
-//   - GetAccessEndpointsByClusterIdResponse: The return type of the GetAccessEndpointsByClusterId interface.
+//   - ExpandBrokerDiskCapacityResponse: The return type of the ExpandBrokerDiskCapacity interface.
 //   - error: nil if success otherwise the specific error
-func (c *Client) GetAccessEndpointsByClusterId(request *GetAccessEndpointsByClusterIdRequest) (*GetAccessEndpointsByClusterIdResponse, error) {
-	result := &GetAccessEndpointsByClusterIdResponse{}
+func (c *Client) ExpandBrokerDiskCapacity(request *ExpandBrokerDiskCapacityRequest) (*ExpandBrokerDiskCapacityResponse, error) {
+	result := &ExpandBrokerDiskCapacityResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.PUT).
+		WithURL(getExpandBrokerDiskCapacityUri(VERSION_V2, util.StringValue(request.ClusterId))).
+		WithBody(request).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// GetAction
+//
+// PARAMS:
+//   - request: the arguments to GetAction
+//
+// RETURNS:
+//   - GetActionResponse: The return type of the GetAction interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) GetAction(request *GetActionRequest) (*GetActionResponse, error) {
+	result := &GetActionResponse{}
 	err := bce.NewRequestBuilder(c).
 		WithMethod(http.GET).
-		WithURL(getGetAccessEndpointsByClusterIdUri(VERSION_V2, util.StringValue(request.ClusterId))).
+		WithURL(getGetActionUri(VERSION_V2, util.StringValue(request.ClusterId), util.StringValue(request.ActionId))).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// GetClusterAccessEndpoints
+//
+// PARAMS:
+//   - request: the arguments to GetClusterAccessEndpoints
+//
+// RETURNS:
+//   - GetClusterAccessEndpointsResponse: The return type of the GetClusterAccessEndpoints interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) GetClusterAccessEndpoints(request *GetClusterAccessEndpointsRequest) (*GetClusterAccessEndpointsResponse, error) {
+	result := &GetClusterAccessEndpointsResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.GET).
+		WithURL(getGetClusterAccessEndpointsUri(VERSION_V2, util.StringValue(request.ClusterId))).
 		WithResult(result).
 		Do()
 	if err != nil {
@@ -95,19 +138,19 @@ func (c *Client) GetClusterDetail(request *GetClusterDetailRequest) (*GetCluster
 	return result, nil
 }
 
-// GetNodesByCluster
+// GetClusterNodes
 //
 // PARAMS:
-//   - request: the arguments to GetNodesByCluster
+//   - request: the arguments to GetClusterNodes
 //
 // RETURNS:
-//   - GetNodesByClusterResponse: The return type of the GetNodesByCluster interface.
+//   - GetClusterNodesResponse: The return type of the GetClusterNodes interface.
 //   - error: nil if success otherwise the specific error
-func (c *Client) GetNodesByCluster(request *GetNodesByClusterRequest) (*GetNodesByClusterResponse, error) {
-	result := &GetNodesByClusterResponse{}
+func (c *Client) GetClusterNodes(request *GetClusterNodesRequest) (*GetClusterNodesResponse, error) {
+	result := &GetClusterNodesResponse{}
 	err := bce.NewRequestBuilder(c).
 		WithMethod(http.GET).
-		WithURL(getGetNodesByClusterUri(VERSION_V2, util.StringValue(request.ClusterId))).
+		WithURL(getGetClusterNodesUri(VERSION_V2, util.StringValue(request.ClusterId))).
 		WithQueryParamFilter("marker", util.StringValue(request.Marker)).
 		WithQueryParamFilter("maxKeys", util.Int32Value(request.MaxKeys)).
 		WithQueryParamFilter("state", util.StringValue(request.State)).
@@ -119,19 +162,86 @@ func (c *Client) GetNodesByCluster(request *GetNodesByClusterRequest) (*GetNodes
 	return result, nil
 }
 
-// QueryClusterList
+// GetOperation
 //
 // PARAMS:
-//   - request: the arguments to QueryClusterList
+//   - request: the arguments to GetOperation
 //
 // RETURNS:
-//   - QueryClusterListResponse: The return type of the QueryClusterList interface.
+//   - GetOperationResponse: The return type of the GetOperation interface.
 //   - error: nil if success otherwise the specific error
-func (c *Client) QueryClusterList(request *QueryClusterListRequest) (*QueryClusterListResponse, error) {
-	result := &QueryClusterListResponse{}
+func (c *Client) GetOperation(request *GetOperationRequest) (*GetOperationResponse, error) {
+	result := &GetOperationResponse{}
 	err := bce.NewRequestBuilder(c).
 		WithMethod(http.GET).
-		WithURL(getQueryClusterListUri(VERSION_V2)).
+		WithURL(getGetOperationUri(VERSION_V2, util.StringValue(request.ClusterId), util.StringValue(request.ActionId), util.StringValue(request.OperationId))).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// IncreaseBrokerCount
+//
+// PARAMS:
+//   - request: the arguments to IncreaseBrokerCount
+//
+// RETURNS:
+//   - IncreaseBrokerCountResponse: The return type of the IncreaseBrokerCount interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) IncreaseBrokerCount(request *IncreaseBrokerCountRequest) (*IncreaseBrokerCountResponse, error) {
+	result := &IncreaseBrokerCountResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.PUT).
+		WithURL(getIncreaseBrokerCountUri(VERSION_V2, util.StringValue(request.ClusterId))).
+		WithBody(request).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// ListActions
+//
+// PARAMS:
+//   - request: the arguments to ListActions
+//
+// RETURNS:
+//   - ListActionsResponse: The return type of the ListActions interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) ListActions(request *ListActionsRequest) (*ListActionsResponse, error) {
+	result := &ListActionsResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.GET).
+		WithURL(getListActionsUri(VERSION_V2, util.StringValue(request.ClusterId))).
+		WithQueryParamFilter("marker", util.StringValue(request.Marker)).
+		WithQueryParamFilter("maxKeys", util.Int32Value(request.MaxKeys)).
+		WithQueryParamFilter("name", util.StringValue(request.Name)).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// ListClusters
+//
+// PARAMS:
+//   - request: the arguments to ListClusters
+//
+// RETURNS:
+//   - ListClustersResponse: The return type of the ListClusters interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) ListClusters(request *ListClustersRequest) (*ListClustersResponse, error) {
+	result := &ListClustersResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.GET).
+		WithURL(getListClustersUri(VERSION_V2)).
 		WithQueryParamFilter("marker", util.StringValue(request.Marker)).
 		WithQueryParamFilter("maxKeys", util.Int32Value(request.MaxKeys)).
 		WithQueryParamFilter("clusterName", util.StringValue(request.ClusterName)).
@@ -191,41 +301,19 @@ func (c *Client) StopCluster(request *StopClusterRequest) (*StopClusterResponse,
 	return result, nil
 }
 
-// SwitchEip
+// SwitchClusterPublicAccess
 //
 // PARAMS:
-//   - request: the arguments to SwitchEip
+//   - request: the arguments to SwitchClusterPublicAccess
 //
 // RETURNS:
-//   - SwitchEipResponse: The return type of the SwitchEip interface.
+//   - SwitchClusterPublicAccessResponse: The return type of the SwitchClusterPublicAccess interface.
 //   - error: nil if success otherwise the specific error
-func (c *Client) SwitchEip(request *SwitchEipRequest) (*SwitchEipResponse, error) {
-	result := &SwitchEipResponse{}
+func (c *Client) SwitchClusterPublicAccess(request *SwitchClusterPublicAccessRequest) (*SwitchClusterPublicAccessResponse, error) {
+	result := &SwitchClusterPublicAccessResponse{}
 	err := bce.NewRequestBuilder(c).
 		WithMethod(http.PUT).
-		WithURL(getSwitchEipUri(VERSION_V2, util.StringValue(request.ClusterId))).
-		WithBody(request).
-		WithResult(result).
-		Do()
-	if err != nil {
-		return nil, err
-	}
-	return result, nil
-}
-
-// UpdateBrokerCount
-//
-// PARAMS:
-//   - request: the arguments to UpdateBrokerCount
-//
-// RETURNS:
-//   - UpdateBrokerCountResponse: The return type of the UpdateBrokerCount interface.
-//   - error: nil if success otherwise the specific error
-func (c *Client) UpdateBrokerCount(request *UpdateBrokerCountRequest) (*UpdateBrokerCountResponse, error) {
-	result := &UpdateBrokerCountResponse{}
-	err := bce.NewRequestBuilder(c).
-		WithMethod(http.PUT).
-		WithURL(getUpdateBrokerCountUri(VERSION_V2, util.StringValue(request.ClusterId))).
+		WithURL(getSwitchClusterPublicAccessUri(VERSION_V2, util.StringValue(request.ClusterId))).
 		WithBody(request).
 		WithResult(result).
 		Do()
@@ -270,28 +358,6 @@ func (c *Client) UpdateSecurityGroups(request *UpdateSecurityGroupsRequest) (*Up
 	err := bce.NewRequestBuilder(c).
 		WithMethod(http.PUT).
 		WithURL(getUpdateSecurityGroupsUri(VERSION_V2, util.StringValue(request.ClusterId))).
-		WithBody(request).
-		WithResult(result).
-		Do()
-	if err != nil {
-		return nil, err
-	}
-	return result, nil
-}
-
-// UpdatebrokerDiskCapacity
-//
-// PARAMS:
-//   - request: the arguments to UpdatebrokerDiskCapacity
-//
-// RETURNS:
-//   - UpdatebrokerDiskCapacityResponse: The return type of the UpdatebrokerDiskCapacity interface.
-//   - error: nil if success otherwise the specific error
-func (c *Client) UpdatebrokerDiskCapacity(request *UpdatebrokerDiskCapacityRequest) (*UpdatebrokerDiskCapacityResponse, error) {
-	result := &UpdatebrokerDiskCapacityResponse{}
-	err := bce.NewRequestBuilder(c).
-		WithMethod(http.PUT).
-		WithURL(getUpdatebrokerDiskCapacityUri(VERSION_V2, util.StringValue(request.ClusterId))).
 		WithBody(request).
 		WithResult(result).
 		Do()

@@ -1,6 +1,6 @@
 package rabbitmq
 
-type QueryClusterListRequest struct {
+type ListClustersRequest struct {
 	Marker          *string `json:"-"`
 	MaxKeys         *int32  `json:"-"`
 	ClusterName     *string `json:"-"`

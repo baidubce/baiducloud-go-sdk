@@ -7,7 +7,7 @@ import (
 	"github.com/baidubce/baiducloud-go-sdk/services/rabbitmq"
 )
 
-func UpdatebrokerDiskCapacity() {
+func GetClusterAccessEndpoints() {
 	endpoint := "Your Endpoint"
 
 	// ==== AK/SK 鉴权 ====
@@ -26,13 +26,10 @@ func UpdatebrokerDiskCapacity() {
 		fmt.Println("create client err:", err)
 		return
 	}
-	updatebrokerDiskCapacityRequest := &rabbitmq.UpdatebrokerDiskCapacityRequest{
-		ClusterId:   util.PtrString(""),
-		StorageSize: util.PtrInt32(int32(0)),
-		CouponIds:   []*string{},
-		IsAutoPay:   util.PtrBool(false),
+	getClusterAccessEndpointsRequest := &rabbitmq.GetClusterAccessEndpointsRequest{
+		ClusterId: util.PtrString(""),
 	}
-	result, err := client.UpdatebrokerDiskCapacity(updatebrokerDiskCapacityRequest)
+	result, err := client.GetClusterAccessEndpoints(getClusterAccessEndpointsRequest)
 	if err != nil {
 		// 此处仅做打印展示，请谨慎对待异常处理，在工程项目中切勿直接忽略异常。
 		fmt.Println("request failed:", err)
