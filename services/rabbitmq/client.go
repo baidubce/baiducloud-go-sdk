@@ -9,25 +9,29 @@ const (
 
 	CONSTANT_CLUSTERS = "clusters"
 
-	CONSTANT_EXPAND_BROKER_DISK_CAPACITY = "expand-broker-disk-capacity"
-
-	CONSTANT_ACCESS_ENDPOINTS = "access-endpoints"
+	CONSTANT_ACTIONS = "actions"
 
 	CONSTANT_SECURITY_GROUPS = "security-groups"
 
-	CONSTANT_START = "start"
+	CONSTANT_EXPAND_BROKER_DISK_CAPACITY = "expand-broker-disk-capacity"
 
 	CONSTANT_INCREASE_BROKER_COUNT = "increase-broker-count"
+
+	CONSTANT_START = "start"
+
+	CONSTANT_ACCESS_ENDPOINTS = "access-endpoints"
+
+	CONSTANT_NODES = "nodes"
+
+	CONSTANT_UPDATE_BROKER_NODE_TYPE = "update-broker-node-type"
 
 	CONSTANT_EIPS = "eips"
 
 	CONSTANT_SWITCH = "switch"
 
-	CONSTANT_UPDATE_BROKER_NODE_TYPE = "update-broker-node-type"
+	CONSTANT_OPERATIONS = "operations"
 
 	CONSTANT_STOP = "stop"
-
-	CONSTANT_NODES = "nodes"
 )
 
 // Client of rabbitmq service is a kind of BceClient, so derived from BceClient
@@ -74,16 +78,31 @@ func getCreateClusterUri(version string) string {
 func getDeleteClusterUri(version string, ClusterId string) string {
 	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_CLUSTERS + bce.URI_PREFIX + ClusterId
 }
-func getGetAccessEndpointsByClusterIdUri(version string, ClusterId string) string {
+func getExpandBrokerDiskCapacityUri(version string, ClusterId string) string {
+	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_CLUSTERS + bce.URI_PREFIX + ClusterId + bce.URI_PREFIX + CONSTANT_EXPAND_BROKER_DISK_CAPACITY
+}
+func getGetActionUri(version string, ClusterId string, ActionId string) string {
+	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_CLUSTERS + bce.URI_PREFIX + ClusterId + bce.URI_PREFIX + CONSTANT_ACTIONS + bce.URI_PREFIX + ActionId
+}
+func getGetClusterAccessEndpointsUri(version string, ClusterId string) string {
 	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_CLUSTERS + bce.URI_PREFIX + ClusterId + bce.URI_PREFIX + CONSTANT_ACCESS_ENDPOINTS
 }
 func getGetClusterDetailUri(version string, ClusterId string) string {
 	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_CLUSTERS + bce.URI_PREFIX + ClusterId
 }
-func getGetNodesByClusterUri(version string, ClusterId string) string {
+func getGetClusterNodesUri(version string, ClusterId string) string {
 	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_CLUSTERS + bce.URI_PREFIX + ClusterId + bce.URI_PREFIX + CONSTANT_NODES
 }
-func getQueryClusterListUri(version string) string {
+func getGetOperationUri(version string, ClusterId string, ActionId string, OperationId string) string {
+	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_CLUSTERS + bce.URI_PREFIX + ClusterId + bce.URI_PREFIX + CONSTANT_ACTIONS + bce.URI_PREFIX + ActionId + bce.URI_PREFIX + CONSTANT_OPERATIONS + bce.URI_PREFIX + OperationId
+}
+func getIncreaseBrokerCountUri(version string, ClusterId string) string {
+	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_CLUSTERS + bce.URI_PREFIX + ClusterId + bce.URI_PREFIX + CONSTANT_INCREASE_BROKER_COUNT
+}
+func getListActionsUri(version string, ClusterId string) string {
+	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_CLUSTERS + bce.URI_PREFIX + ClusterId + bce.URI_PREFIX + CONSTANT_ACTIONS
+}
+func getListClustersUri(version string) string {
 	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_CLUSTERS
 }
 func getStartClusterUri(version string, ClusterId string) string {
@@ -92,18 +111,12 @@ func getStartClusterUri(version string, ClusterId string) string {
 func getStopClusterUri(version string, ClusterId string) string {
 	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_CLUSTERS + bce.URI_PREFIX + ClusterId + bce.URI_PREFIX + CONSTANT_STOP
 }
-func getSwitchEipUri(version string, ClusterId string) string {
+func getSwitchClusterPublicAccessUri(version string, ClusterId string) string {
 	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_CLUSTERS + bce.URI_PREFIX + ClusterId + bce.URI_PREFIX + CONSTANT_EIPS + bce.URI_PREFIX + CONSTANT_SWITCH
-}
-func getUpdateBrokerCountUri(version string, ClusterId string) string {
-	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_CLUSTERS + bce.URI_PREFIX + ClusterId + bce.URI_PREFIX + CONSTANT_INCREASE_BROKER_COUNT
 }
 func getUpdateBrokerNodeTypeUri(version string, ClusterId string) string {
 	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_CLUSTERS + bce.URI_PREFIX + ClusterId + bce.URI_PREFIX + CONSTANT_UPDATE_BROKER_NODE_TYPE
 }
 func getUpdateSecurityGroupsUri(version string, ClusterId string) string {
 	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_CLUSTERS + bce.URI_PREFIX + ClusterId + bce.URI_PREFIX + CONSTANT_SECURITY_GROUPS
-}
-func getUpdatebrokerDiskCapacityUri(version string, ClusterId string) string {
-	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_CLUSTERS + bce.URI_PREFIX + ClusterId + bce.URI_PREFIX + CONSTANT_EXPAND_BROKER_DISK_CAPACITY
 }

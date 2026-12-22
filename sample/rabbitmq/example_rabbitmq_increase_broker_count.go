@@ -7,7 +7,7 @@ import (
 	"github.com/baidubce/baiducloud-go-sdk/services/rabbitmq"
 )
 
-func GetNodesByCluster() {
+func IncreaseBrokerCount() {
 	endpoint := "Your Endpoint"
 
 	// ==== AK/SK 鉴权 ====
@@ -26,13 +26,13 @@ func GetNodesByCluster() {
 		fmt.Println("create client err:", err)
 		return
 	}
-	getNodesByClusterRequest := &rabbitmq.GetNodesByClusterRequest{
-		ClusterId: util.PtrString(""),
-		Marker:    util.PtrString(""),
-		MaxKeys:   util.PtrInt32(int32(0)),
-		State:     util.PtrString(""),
+	increaseBrokerCountRequest := &rabbitmq.IncreaseBrokerCountRequest{
+		ClusterId:           util.PtrString(""),
+		NumberOfBrokerNodes: util.PtrInt32(int32(0)),
+		CouponIds:           []*string{},
+		IsAutoPay:           util.PtrBool(false),
 	}
-	result, err := client.GetNodesByCluster(getNodesByClusterRequest)
+	result, err := client.IncreaseBrokerCount(increaseBrokerCountRequest)
 	if err != nil {
 		// 此处仅做打印展示，请谨慎对待异常处理，在工程项目中切勿直接忽略异常。
 		fmt.Println("request failed:", err)

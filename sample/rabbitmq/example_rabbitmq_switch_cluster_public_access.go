@@ -7,7 +7,7 @@ import (
 	"github.com/baidubce/baiducloud-go-sdk/services/rabbitmq"
 )
 
-func QueryClusterList() {
+func SwitchClusterPublicAccess() {
 	endpoint := "Your Endpoint"
 
 	// ==== AK/SK 鉴权 ====
@@ -26,18 +26,11 @@ func QueryClusterList() {
 		fmt.Println("create client err:", err)
 		return
 	}
-	queryClusterListRequest := &rabbitmq.QueryClusterListRequest{
-		Marker:          util.PtrString(""),
-		MaxKeys:         util.PtrInt32(int32(0)),
-		ClusterName:     util.PtrString(""),
-		State:           util.PtrString(""),
-		Mode:            util.PtrString(""),
-		RabbitmqVersion: util.PtrString(""),
-		Payment:         util.PtrString(""),
-		TagKey:          util.PtrString(""),
-		TagValue:        util.PtrString(""),
+	switchClusterPublicAccessRequest := &rabbitmq.SwitchClusterPublicAccessRequest{
+		ClusterId:       util.PtrString(""),
+		PublicIpEnabled: util.PtrBool(false),
 	}
-	result, err := client.QueryClusterList(queryClusterListRequest)
+	result, err := client.SwitchClusterPublicAccess(switchClusterPublicAccessRequest)
 	if err != nil {
 		// 此处仅做打印展示，请谨慎对待异常处理，在工程项目中切勿直接忽略异常。
 		fmt.Println("request failed:", err)

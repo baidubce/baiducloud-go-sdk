@@ -1,8 +1,8 @@
 package rabbitmq
 
-type GetNodesByClusterRequest struct {
+type ListActionsRequest struct {
 	ClusterId *string `json:"-"`
 	Marker    *string `json:"-"`
 	MaxKeys   *int32  `json:"-"`
-	State     *string `json:"-"`
+	Name      *string `json:"-"`
 }

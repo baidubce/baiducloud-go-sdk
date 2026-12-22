@@ -120,12 +120,52 @@ func TestClient_DeleteCluster(t *testing.T) {
 	fmt.Println(string(data))
 	ExpectEqual(t.Errorf, nil, err)
 }
-func TestClient_GetAccessEndpointsByClusterId(t *testing.T) {
-	getAccessEndpointsByClusterIdRequest := &GetAccessEndpointsByClusterIdRequest{
+func TestClient_ExpandBrokerDiskCapacity(t *testing.T) {
+	expandBrokerDiskCapacityRequest := &ExpandBrokerDiskCapacityRequest{
+		ClusterId:   util.PtrString(""),
+		StorageSize: util.PtrInt32(int32(0)),
+		CouponIds:   []*string{},
+		IsAutoPay:   util.PtrBool(false),
+	}
+	result := &ExpandBrokerDiskCapacityResponse{}
+	result, err := RABBITMQ_CLIENT.ExpandBrokerDiskCapacity(expandBrokerDiskCapacityRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_GetAction(t *testing.T) {
+	getActionRequest := &GetActionRequest{
+		ClusterId: util.PtrString(""),
+		ActionId:  util.PtrString(""),
+	}
+	result := &GetActionResponse{}
+	result, err := RABBITMQ_CLIENT.GetAction(getActionRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_GetClusterAccessEndpoints(t *testing.T) {
+	getClusterAccessEndpointsRequest := &GetClusterAccessEndpointsRequest{
 		ClusterId: util.PtrString(""),
 	}
-	result := &GetAccessEndpointsByClusterIdResponse{}
-	result, err := RABBITMQ_CLIENT.GetAccessEndpointsByClusterId(getAccessEndpointsByClusterIdRequest)
+	result := &GetClusterAccessEndpointsResponse{}
+	result, err := RABBITMQ_CLIENT.GetClusterAccessEndpoints(getClusterAccessEndpointsRequest)
 	if err != nil {
 		fmt.Println("request failed:", err)
 		return
@@ -156,15 +196,15 @@ func TestClient_GetClusterDetail(t *testing.T) {
 	fmt.Println(string(data))
 	ExpectEqual(t.Errorf, nil, err)
 }
-func TestClient_GetNodesByCluster(t *testing.T) {
-	getNodesByClusterRequest := &GetNodesByClusterRequest{
+func TestClient_GetClusterNodes(t *testing.T) {
+	getClusterNodesRequest := &GetClusterNodesRequest{
 		ClusterId: util.PtrString(""),
 		Marker:    util.PtrString(""),
 		MaxKeys:   util.PtrInt32(int32(0)),
 		State:     util.PtrString(""),
 	}
-	result := &GetNodesByClusterResponse{}
-	result, err := RABBITMQ_CLIENT.GetNodesByCluster(getNodesByClusterRequest)
+	result := &GetClusterNodesResponse{}
+	result, err := RABBITMQ_CLIENT.GetClusterNodes(getClusterNodesRequest)
 	if err != nil {
 		fmt.Println("request failed:", err)
 		return
@@ -177,8 +217,70 @@ func TestClient_GetNodesByCluster(t *testing.T) {
 	fmt.Println(string(data))
 	ExpectEqual(t.Errorf, nil, err)
 }
-func TestClient_QueryClusterList(t *testing.T) {
-	queryClusterListRequest := &QueryClusterListRequest{
+func TestClient_GetOperation(t *testing.T) {
+	getOperationRequest := &GetOperationRequest{
+		ClusterId:   util.PtrString(""),
+		ActionId:    util.PtrString(""),
+		OperationId: util.PtrString(""),
+	}
+	result := &GetOperationResponse{}
+	result, err := RABBITMQ_CLIENT.GetOperation(getOperationRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_IncreaseBrokerCount(t *testing.T) {
+	increaseBrokerCountRequest := &IncreaseBrokerCountRequest{
+		ClusterId:           util.PtrString(""),
+		NumberOfBrokerNodes: util.PtrInt32(int32(0)),
+		CouponIds:           []*string{},
+		IsAutoPay:           util.PtrBool(false),
+	}
+	result := &IncreaseBrokerCountResponse{}
+	result, err := RABBITMQ_CLIENT.IncreaseBrokerCount(increaseBrokerCountRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_ListActions(t *testing.T) {
+	listActionsRequest := &ListActionsRequest{
+		ClusterId: util.PtrString(""),
+		Marker:    util.PtrString(""),
+		MaxKeys:   util.PtrInt32(int32(0)),
+		Name:      util.PtrString(""),
+	}
+	result := &ListActionsResponse{}
+	result, err := RABBITMQ_CLIENT.ListActions(listActionsRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_ListClusters(t *testing.T) {
+	listClustersRequest := &ListClustersRequest{
 		Marker:          util.PtrString(""),
 		MaxKeys:         util.PtrInt32(int32(0)),
 		ClusterName:     util.PtrString(""),
@@ -189,8 +291,8 @@ func TestClient_QueryClusterList(t *testing.T) {
 		TagKey:          util.PtrString(""),
 		TagValue:        util.PtrString(""),
 	}
-	result := &QueryClusterListResponse{}
-	result, err := RABBITMQ_CLIENT.QueryClusterList(queryClusterListRequest)
+	result := &ListClustersResponse{}
+	result, err := RABBITMQ_CLIENT.ListClusters(listClustersRequest)
 	if err != nil {
 		fmt.Println("request failed:", err)
 		return
@@ -239,34 +341,13 @@ func TestClient_StopCluster(t *testing.T) {
 	fmt.Println(string(data))
 	ExpectEqual(t.Errorf, nil, err)
 }
-func TestClient_SwitchEip(t *testing.T) {
-	switchEipRequest := &SwitchEipRequest{
+func TestClient_SwitchClusterPublicAccess(t *testing.T) {
+	switchClusterPublicAccessRequest := &SwitchClusterPublicAccessRequest{
 		ClusterId:       util.PtrString(""),
 		PublicIpEnabled: util.PtrBool(false),
 	}
-	result := &SwitchEipResponse{}
-	result, err := RABBITMQ_CLIENT.SwitchEip(switchEipRequest)
-	if err != nil {
-		fmt.Println("request failed:", err)
-		return
-	}
-	data, err := json.MarshalIndent(result, "", "    ")
-	if err != nil {
-		fmt.Println("json marshalIndent failed:", err)
-		return
-	}
-	fmt.Println(string(data))
-	ExpectEqual(t.Errorf, nil, err)
-}
-func TestClient_UpdateBrokerCount(t *testing.T) {
-	updateBrokerCountRequest := &UpdateBrokerCountRequest{
-		ClusterId:           util.PtrString(""),
-		NumberOfBrokerNodes: util.PtrInt32(int32(0)),
-		CouponIds:           []*string{},
-		IsAutoPay:           util.PtrBool(false),
-	}
-	result := &UpdateBrokerCountResponse{}
-	result, err := RABBITMQ_CLIENT.UpdateBrokerCount(updateBrokerCountRequest)
+	result := &SwitchClusterPublicAccessResponse{}
+	result, err := RABBITMQ_CLIENT.SwitchClusterPublicAccess(switchClusterPublicAccessRequest)
 	if err != nil {
 		fmt.Println("request failed:", err)
 		return
@@ -307,27 +388,6 @@ func TestClient_UpdateSecurityGroups(t *testing.T) {
 	}
 	result := &UpdateSecurityGroupsResponse{}
 	result, err := RABBITMQ_CLIENT.UpdateSecurityGroups(updateSecurityGroupsRequest)
-	if err != nil {
-		fmt.Println("request failed:", err)
-		return
-	}
-	data, err := json.MarshalIndent(result, "", "    ")
-	if err != nil {
-		fmt.Println("json marshalIndent failed:", err)
-		return
-	}
-	fmt.Println(string(data))
-	ExpectEqual(t.Errorf, nil, err)
-}
-func TestClient_UpdatebrokerDiskCapacity(t *testing.T) {
-	updatebrokerDiskCapacityRequest := &UpdatebrokerDiskCapacityRequest{
-		ClusterId:   util.PtrString(""),
-		StorageSize: util.PtrInt32(int32(0)),
-		CouponIds:   []*string{},
-		IsAutoPay:   util.PtrBool(false),
-	}
-	result := &UpdatebrokerDiskCapacityResponse{}
-	result, err := RABBITMQ_CLIENT.UpdatebrokerDiskCapacity(updatebrokerDiskCapacityRequest)
 	if err != nil {
 		fmt.Println("request failed:", err)
 		return

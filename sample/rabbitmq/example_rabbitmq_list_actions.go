@@ -7,7 +7,7 @@ import (
 	"github.com/baidubce/baiducloud-go-sdk/services/rabbitmq"
 )
 
-func GetAccessEndpointsByClusterId() {
+func ListActions() {
 	endpoint := "Your Endpoint"
 
 	// ==== AK/SK 鉴权 ====
@@ -26,10 +26,13 @@ func GetAccessEndpointsByClusterId() {
 		fmt.Println("create client err:", err)
 		return
 	}
-	getAccessEndpointsByClusterIdRequest := &rabbitmq.GetAccessEndpointsByClusterIdRequest{
+	listActionsRequest := &rabbitmq.ListActionsRequest{
 		ClusterId: util.PtrString(""),
+		Marker:    util.PtrString(""),
+		MaxKeys:   util.PtrInt32(int32(0)),
+		Name:      util.PtrString(""),
 	}
-	result, err := client.GetAccessEndpointsByClusterId(getAccessEndpointsByClusterIdRequest)
+	result, err := client.ListActions(listActionsRequest)
 	if err != nil {
 		// 此处仅做打印展示，请谨慎对待异常处理，在工程项目中切勿直接忽略异常。
 		fmt.Println("request failed:", err)

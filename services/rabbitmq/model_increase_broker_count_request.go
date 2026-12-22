@@ -1,6 +1,6 @@
 package rabbitmq
 
-type UpdateBrokerCountRequest struct {
+type IncreaseBrokerCountRequest struct {
 	ClusterId           *string   `json:"-"`
 	NumberOfBrokerNodes *int32    `json:"numberOfBrokerNodes,omitempty"`
 	CouponIds           []*string `json:"couponIds,omitempty"`

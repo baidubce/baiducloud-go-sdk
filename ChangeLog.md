@@ -1,3 +1,9 @@
+2026-12-22 Version: v0.0.189
+- 涉及产品: RABBITMQ，新增任务列表与详情查询
+- 涉及产品: RABBITMQ，新增集群列表与节点查询
+- 涉及产品: RABBITMQ，新增节点扩容与磁盘扩容
+- 涉及产品: RABBITMQ，新增公网开关与接入点查询
+
 2026-12-21 Version: v0.0.188
 - 涉及产品: RABBITMQ，任务列表及详情job字段更名为action
 
