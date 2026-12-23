@@ -1,3 +1,6 @@
+2026-12-23 Version: v0.0.193
+- 涉及产品: FINANCE，SDK版本更新
+
 2026-12-23 Version: v0.0.192
 - 涉及产品: AGENTWORKS，SDK版本更新
 
