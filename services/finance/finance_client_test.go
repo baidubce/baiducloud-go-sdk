@@ -131,6 +131,8 @@ func TestClient_QueryChargeItemBill(t *testing.T) {
 }
 func TestClient_QueryCostShareBill(t *testing.T) {
 	queryCostShareBillRequest := &QueryCostShareBillRequest{
+		PageNo:            util.PtrInt32(int32(0)),
+		PageSize:          util.PtrInt32(int32(0)),
 		Month:             util.PtrString(""),
 		StartDay:          util.PtrString(""),
 		EndDay:            util.PtrString(""),
@@ -140,8 +142,6 @@ func TestClient_QueryCostShareBill(t *testing.T) {
 		ShowDeductPrice:   util.PtrBool(false),
 		ShowControversial: util.PtrBool(false),
 		DisplaySystemUnit: util.PtrString(""),
-		PageNo:            util.PtrInt32(int32(0)),
-		PageSize:          util.PtrInt32(int32(0)),
 	}
 	result := &QueryCostShareBillResponse{}
 	result, err := FINANCE_CLIENT.QueryCostShareBill(queryCostShareBillRequest)
@@ -159,6 +159,8 @@ func TestClient_QueryCostShareBill(t *testing.T) {
 }
 func TestClient_QueryCostSplitBill(t *testing.T) {
 	queryCostSplitBillRequest := &QueryCostSplitBillRequest{
+		PageNo:         util.PtrInt32(int32(0)),
+		PageSize:       util.PtrInt32(int32(0)),
 		Month:          util.PtrString(""),
 		StartDay:       util.PtrString(""),
 		EndDay:         util.PtrString(""),
@@ -166,8 +168,6 @@ func TestClient_QueryCostSplitBill(t *testing.T) {
 		ProductType:    util.PtrString(""),
 		ServiceType:    util.PtrString(""),
 		InstanceId:     util.PtrString(""),
-		PageNo:         util.PtrInt32(int32(0)),
-		PageSize:       util.PtrInt32(int32(0)),
 	}
 	result := &QueryCostSplitBillResponse{}
 	result, err := FINANCE_CLIENT.QueryCostSplitBill(queryCostSplitBillRequest)

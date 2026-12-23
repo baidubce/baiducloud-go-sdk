@@ -19,6 +19,8 @@ func QueryCostSplitBill() {
 		return
 	}
 	queryCostSplitBillRequest := &finance.QueryCostSplitBillRequest{
+		PageNo:         util.PtrInt32(int32(0)),
+		PageSize:       util.PtrInt32(int32(0)),
 		Month:          util.PtrString(""),
 		StartDay:       util.PtrString(""),
 		EndDay:         util.PtrString(""),
@@ -26,8 +28,6 @@ func QueryCostSplitBill() {
 		ProductType:    util.PtrString(""),
 		ServiceType:    util.PtrString(""),
 		InstanceId:     util.PtrString(""),
-		PageNo:         util.PtrInt32(int32(0)),
-		PageSize:       util.PtrInt32(int32(0)),
 	}
 	result, err := client.QueryCostSplitBill(queryCostSplitBillRequest)
 	if err != nil {
