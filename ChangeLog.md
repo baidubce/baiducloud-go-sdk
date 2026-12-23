@@ -1,3 +1,6 @@
+2026-12-23 Version: v0.0.196
+- 涉及产品: RABBITMQ，SDK版本更新
+
 2026-12-23 Version: v0.0.195
 - 涉及产品: FINANCE，SDK版本更新
 
