@@ -27,8 +27,8 @@ func SwitchClusterPublicAccess() {
 		return
 	}
 	switchClusterPublicAccessRequest := &rabbitmq.SwitchClusterPublicAccessRequest{
-		ClusterId:       util.PtrString(""),
-		PublicIpEnabled: util.PtrBool(false),
+		ClusterId:           util.PtrString(""),
+		PublicAccessEnabled: util.PtrBool(false),
 	}
 	result, err := client.SwitchClusterPublicAccess(switchClusterPublicAccessRequest)
 	if err != nil {

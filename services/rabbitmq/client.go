@@ -25,7 +25,7 @@ const (
 
 	CONSTANT_UPDATE_BROKER_NODE_TYPE = "update-broker-node-type"
 
-	CONSTANT_EIPS = "eips"
+	CONSTANT_PUBLIC_ACCESS = "public-access"
 
 	CONSTANT_SWITCH = "switch"
 
@@ -112,7 +112,7 @@ func getStopClusterUri(version string, ClusterId string) string {
 	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_CLUSTERS + bce.URI_PREFIX + ClusterId + bce.URI_PREFIX + CONSTANT_STOP
 }
 func getSwitchClusterPublicAccessUri(version string, ClusterId string) string {
-	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_CLUSTERS + bce.URI_PREFIX + ClusterId + bce.URI_PREFIX + CONSTANT_EIPS + bce.URI_PREFIX + CONSTANT_SWITCH
+	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_CLUSTERS + bce.URI_PREFIX + ClusterId + bce.URI_PREFIX + CONSTANT_PUBLIC_ACCESS + bce.URI_PREFIX + CONSTANT_SWITCH
 }
 func getUpdateBrokerNodeTypeUri(version string, ClusterId string) string {
 	return bce.URI_PREFIX + version + bce.URI_PREFIX + CONSTANT_CLUSTERS + bce.URI_PREFIX + ClusterId + bce.URI_PREFIX + CONSTANT_UPDATE_BROKER_NODE_TYPE
