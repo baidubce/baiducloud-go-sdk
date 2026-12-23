@@ -4,5 +4,5 @@ import "github.com/baidubce/baiducloud-go-sdk/bce"
 
 type GetOperationResponse struct {
 	bce.BaseResponse
-	Operation *interface{} `json:"operation,omitempty"`
+	Operation *OperationDetail `json:"operation,omitempty"`
 }

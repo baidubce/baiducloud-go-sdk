@@ -78,15 +78,37 @@ func ExpectEqual(alert func(format string, args ...interface{}),
 }
 
 func TestClient_CreateCluster(t *testing.T) {
+	Provisioned := &Provisioned{
+		RabbitmqVersion:     util.PtrString(""),
+		VpcId:               util.PtrString(""),
+		SubnetIds:           []*string{},
+		SecurityGroupIds:    []*string{},
+		NodeType:            util.PtrString(""),
+		NumberOfBrokerNodes: util.PtrInt32(int32(0)),
+		DeploySetEnabled:    util.PtrBool(false),
+		StorageType:         util.PtrString(""),
+		StorageSize:         util.PtrInt32(int32(0)),
+		PublicAccessEnabled: util.PtrBool(false),
+		EncryptionInTransit: []*string{},
+		AdminPassword:       util.PtrString(""),
+		Billing: &Billing{
+			Payment:             util.PtrString(""),
+			TimeLength:          util.PtrInt32(int32(0)),
+			TimeUnit:            util.PtrString(""),
+			AutoRenewEnabled:    util.PtrBool(false),
+			AutoRenewTimeLength: util.PtrInt32(int32(0)),
+			AutoRenewTimeUnit:   util.PtrString(""),
+			CouponIds:           []*string{},
+			IsAutoPay:           util.PtrBool(false),
+		},
+	}
 	createClusterRequest := &CreateClusterRequest{
 		Name:         util.PtrString(""),
 		Description:  util.PtrString(""),
 		Mode:         util.PtrString(""),
 		RabbitmqType: util.PtrString(""),
-		Provisioned:  nil,
-		Tags:         []*interface{}{},
-		TagsTagKey:   util.PtrString(""),
-		TagsTagValue: util.PtrString(""),
+		Provisioned:  Provisioned,
+		Tags:         []*Tag{},
 	}
 	result := &CreateClusterResponse{}
 	result, err := RABBITMQ_CLIENT.CreateCluster(createClusterRequest)

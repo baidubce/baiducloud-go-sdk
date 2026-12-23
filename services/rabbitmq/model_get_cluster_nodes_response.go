@@ -4,9 +4,9 @@ import "github.com/baidubce/baiducloud-go-sdk/bce"
 
 type GetClusterNodesResponse struct {
 	bce.BaseResponse
-	Marker      *string        `json:"marker,omitempty"`
-	IsTruncated *bool          `json:"isTruncated,omitempty"`
-	NextMarker  *string        `json:"nextMarker,omitempty"`
-	MaxKeys     *int32         `json:"maxKeys,omitempty"`
-	Nodes       []*interface{} `json:"nodes,omitempty"`
+	Marker      *string `json:"marker,omitempty"`
+	IsTruncated *bool   `json:"isTruncated,omitempty"`
+	NextMarker  *string `json:"nextMarker,omitempty"`
+	MaxKeys     *int32  `json:"maxKeys,omitempty"`
+	Nodes       []*Node `json:"nodes,omitempty"`
 }
