@@ -1,3 +1,6 @@
+2026-12-23 Version: v0.0.192
+- 涉及产品: AGENTWORKS，SDK版本更新
+
 2026-12-23 Version: v0.0.191
 - 涉及产品: RABBITMQ，集群公网开关新增公网访问字段
 - 涉及产品: RABBITMQ，集群公网开关删除公网IP字段
