@@ -343,8 +343,8 @@ func TestClient_StopCluster(t *testing.T) {
 }
 func TestClient_SwitchClusterPublicAccess(t *testing.T) {
 	switchClusterPublicAccessRequest := &SwitchClusterPublicAccessRequest{
-		ClusterId:       util.PtrString(""),
-		PublicIpEnabled: util.PtrBool(false),
+		ClusterId:           util.PtrString(""),
+		PublicAccessEnabled: util.PtrBool(false),
 	}
 	result := &SwitchClusterPublicAccessResponse{}
 	result, err := RABBITMQ_CLIENT.SwitchClusterPublicAccess(switchClusterPublicAccessRequest)
