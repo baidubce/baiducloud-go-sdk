@@ -19,6 +19,8 @@ func QueryCostShareBill() {
 		return
 	}
 	queryCostShareBillRequest := &finance.QueryCostShareBillRequest{
+		PageNo:            util.PtrInt32(int32(0)),
+		PageSize:          util.PtrInt32(int32(0)),
 		Month:             util.PtrString(""),
 		StartDay:          util.PtrString(""),
 		EndDay:            util.PtrString(""),
@@ -28,8 +30,6 @@ func QueryCostShareBill() {
 		ShowDeductPrice:   util.PtrBool(false),
 		ShowControversial: util.PtrBool(false),
 		DisplaySystemUnit: util.PtrString(""),
-		PageNo:            util.PtrInt32(int32(0)),
-		PageSize:          util.PtrInt32(int32(0)),
 	}
 	result, err := client.QueryCostShareBill(queryCostShareBillRequest)
 	if err != nil {
