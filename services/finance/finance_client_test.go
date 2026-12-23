@@ -105,3 +105,133 @@ func TestClient_GetRenewResourceList(t *testing.T) {
 	fmt.Println(string(data))
 	ExpectEqual(t.Errorf, nil, err)
 }
+func TestClient_QueryChargeItemBill(t *testing.T) {
+	queryChargeItemBillRequest := &QueryChargeItemBillRequest{
+		BillMonth:      util.PtrString(""),
+		BeginTime:      util.PtrString(""),
+		EndTime:        util.PtrString(""),
+		ServiceType:    util.PtrString(""),
+		QueryAccountId: util.PtrString(""),
+		PageNo:         util.PtrInt32(int32(0)),
+		PageSize:       util.PtrInt32(int32(0)),
+	}
+	result := &QueryChargeItemBillResponse{}
+	result, err := FINANCE_CLIENT.QueryChargeItemBill(queryChargeItemBillRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_QueryCostShareBill(t *testing.T) {
+	queryCostShareBillRequest := &QueryCostShareBillRequest{
+		Month:             util.PtrString(""),
+		StartDay:          util.PtrString(""),
+		EndDay:            util.PtrString(""),
+		QueryAccountId:    util.PtrString(""),
+		ProductType:       util.PtrString(""),
+		ServiceType:       util.PtrString(""),
+		ShowDeductPrice:   util.PtrBool(false),
+		ShowControversial: util.PtrBool(false),
+		DisplaySystemUnit: util.PtrString(""),
+		PageNo:            util.PtrInt32(int32(0)),
+		PageSize:          util.PtrInt32(int32(0)),
+	}
+	result := &QueryCostShareBillResponse{}
+	result, err := FINANCE_CLIENT.QueryCostShareBill(queryCostShareBillRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_QueryCostSplitBill(t *testing.T) {
+	queryCostSplitBillRequest := &QueryCostSplitBillRequest{
+		Month:          util.PtrString(""),
+		StartDay:       util.PtrString(""),
+		EndDay:         util.PtrString(""),
+		QueryAccountId: util.PtrString(""),
+		ProductType:    util.PtrString(""),
+		ServiceType:    util.PtrString(""),
+		InstanceId:     util.PtrString(""),
+		PageNo:         util.PtrInt32(int32(0)),
+		PageSize:       util.PtrInt32(int32(0)),
+	}
+	result := &QueryCostSplitBillResponse{}
+	result, err := FINANCE_CLIENT.QueryCostSplitBill(queryCostSplitBillRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_QueryMonthlyProductBill(t *testing.T) {
+	queryMonthlyProductBillRequest := &QueryMonthlyProductBillRequest{
+		BillMonth:      util.PtrString(""),
+		StartDay:       util.PtrString(""),
+		EndDay:         util.PtrString(""),
+		ServiceType:    util.PtrString(""),
+		ProductType:    util.PtrString(""),
+		QueryAccountId: util.PtrString(""),
+	}
+	result := &QueryMonthlyProductBillResponse{}
+	result, err := FINANCE_CLIENT.QueryMonthlyProductBill(queryMonthlyProductBillRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_QueryResourceMonthBill(t *testing.T) {
+	queryResourceMonthBillRequest := &QueryResourceMonthBillRequest{
+		ProductType:       util.PtrString(""),
+		Month:             util.PtrString(""),
+		BeginTime:         util.PtrString(""),
+		EndTime:           util.PtrString(""),
+		Granularity:       util.PtrString(""),
+		ServiceType:       util.PtrString(""),
+		InstanceId:        util.PtrString(""),
+		QueryAccountId:    util.PtrString(""),
+		ShowControversial: util.PtrBool(false),
+		DisplaySystemUnit: util.PtrString(""),
+		PageNo:            util.PtrInt32(int32(0)),
+		PageSize:          util.PtrInt32(int32(0)),
+	}
+	result := &QueryResourceMonthBillResponse{}
+	result, err := FINANCE_CLIENT.QueryResourceMonthBill(queryResourceMonthBillRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
