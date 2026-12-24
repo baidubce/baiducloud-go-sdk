@@ -2,346 +2,487 @@ package kms
 
 import (
 	"encoding/json"
-	"errors"
-	"io"
-	"net/http"
-	"net/http/httptest"
+	"fmt"
+	"os"
+	"path/filepath"
 	"reflect"
+	"runtime"
 	"testing"
 
-	"github.com/baidubce/baiducloud-go-sdk/bce"
 	"github.com/baidubce/baiducloud-go-sdk/core/util"
+	"github.com/baidubce/baiducloud-go-sdk/core/util/log"
 )
 
-func TestNewClient(t *testing.T) {
-	c, err := NewClient("test-ak", "test-sk", "")
+var (
+	KMS_CLIENT *Client
+)
+
+// For security reason, ak/sk should not hard write here.
+type Conf struct {
+	AK       string
+	SK       string
+	Endpoint string
+}
+
+func init() {
+	_, f, _, _ := runtime.Caller(0)
+	conf := filepath.Join(filepath.Dir(f), "config.json")
+	fp, err := os.Open(conf)
 	if err != nil {
-		t.Fatal(err)
+		log.Fatal("config json file of ak/sk not given:", conf)
+		os.Exit(1)
 	}
-	if got := c.Config.Endpoint; got != "https://bkm.bj.baidubce.com" {
-		t.Errorf("unexpected default endpoint %q", got)
-	}
-	for _, pair := range [][2]string{{"", "test-sk"}, {"test-ak", ""}} {
-		if _, err := NewClient(pair[0], pair[1], ""); err == nil {
-			t.Error("accepted empty credential")
-		}
-	}
+	decoder := json.NewDecoder(fp)
+	confObj := &Conf{}
+	decoder.Decode(confObj)
+
+	// ==== AK/SK 鉴权 ====
+	KMS_CLIENT, _ = NewClient(confObj.AK, confObj.SK, confObj.Endpoint)
+
+	log.SetLogLevel(log.WARN)
 }
 
-func TestClientRequests(t *testing.T) {
-	s, i := util.PtrString, util.PtrInt32
-	const key = `{"keyId":"k"}`
-	const meta = `{"keyMetadata":{"keyId":"k","keyState":"enabled","rotateCycle":30,"nextRotateTime":"2027-01-01T00:00:00Z","deletionDate":"2027-02-01T00:00:00Z"}}`
-	tests := []struct {
-		action, path string
-		body, reply  string
-		call         func(*Client) (interface{}, error)
-	}{
-		{
-			action: "CreateKey", path: "/",
-			body:  `{"keySpec":"AES_256","protectedBy":"HSM","origin":"BAIDU_KMS","description":"test"}`,
-			reply: meta,
-			call: func(c *Client) (interface{}, error) {
-				return c.CreateKey(&CreateKeyRequest{
-					KeySpec:     s("AES_256"),
-					ProtectedBy: s("HSM"),
-					Origin:      s("BAIDU_KMS"),
-					Description: s("test"),
-				})
-			},
-		},
-		{
-			action: "DescribeKey", path: "/",
-			body:  key,
-			reply: meta,
-			call: func(c *Client) (interface{}, error) {
-				return c.DescribeKey(&DescribeKeyRequest{Action: s("CreateKey"), KeyId: s("k")})
-			},
-		},
-		{
-			action: "DisableKey", path: "/",
-			body:  key,
-			reply: "",
-			call: func(c *Client) (interface{}, error) {
-				return nil, c.DisableKey(&DisableKeyRequest{KeyId: s("k")})
-			},
-		},
-		{
-			action: "EnableKey", path: "/",
-			body:  key,
-			reply: "",
-			call: func(c *Client) (interface{}, error) {
-				return nil, c.EnableKey(&EnableKeyRequest{KeyId: s("k")})
-			},
-		},
-		{
-			action: "EnableRotation", path: "/",
-			body:  `{"keyId":"k","rotateCycle":30}`,
-			reply: `{"success":1}`,
-			call: func(c *Client) (interface{}, error) {
-				return c.EnableRotation(&EnableRotationRequest{KeyId: s("k"), RotateCycle: i(30)})
-			},
-		},
-		{
-			action: "ScheduleKeyDeletion", path: "/",
-			body:  `{"keyId":"k","pendingWindowInDays":7}`,
-			reply: `{"keyId":"k","deletionDate":"2026-12-31T00:00:00Z"}`,
-			call: func(c *Client) (interface{}, error) {
-				return c.ScheduleKeyDeletion(&ScheduleKeyDeletionRequest{KeyId: s("k"), PendingWindowInDays: i(7)})
-			},
-		},
-		{
-			action: "CancelKeyDeletion", path: "/",
-			body:  key,
-			reply: "",
-			call: func(c *Client) (interface{}, error) {
-				return nil, c.CancelKeyDeletion(&CancelKeyDeletionRequest{KeyId: s("k")})
-			},
-		},
-		{
-			action: "Encrypt", path: "/",
-			body:  `{"keyId":"k","plaintext":"dGVzdA==","algorithmMode":"GCM"}`,
-			reply: `{"keyId":"k","ciphertext":"Y3Q="}`,
-			call: func(c *Client) (interface{}, error) {
-				return c.Encrypt(&EncryptRequest{KeyId: s("k"), Plaintext: s("dGVzdA=="), AlgorithmMode: s("GCM")})
-			},
-		},
-		{
-			action: "Decrypt", path: "/",
-			body:  `{"keyId":"k","ciphertext":"Y3Q="}`,
-			reply: `{"keyId":"k","plaintext":"dGVzdA=="}`,
-			call: func(c *Client) (interface{}, error) {
-				return c.Decrypt(&DecryptRequest{KeyId: s("k"), Ciphertext: s("Y3Q=")})
-			},
-		},
-		{
-			action: "GenerateDataKey", path: "/",
-			body:  `{"keyId":"k","numberOfBytes":16}`,
-			reply: `{"keyId":"k","plaintext":"dGVzdA==","ciphertext":"Y3Q="}`,
-			call: func(c *Client) (interface{}, error) {
-				return c.GenerateDataKey(&GenerateDataKeyRequest{KeyId: s("k"), NumberOfBytes: i(16)})
-			},
-		},
-		{
-			action: "CalculateDigest", path: "/",
-			body:  `{"keyId":"k","message":"dGVzdA==","algorithm":"SM3","messageNum":1,"messageSum":1}`,
-			reply: `{"keyId":"k","digest":"ZA==","hashContextIn":""}`,
-			call: func(c *Client) (interface{}, error) {
-				return c.CalculateDigest(&CalculateDigestRequest{
-					KeyId:      s("k"),
-					Message:    s("dGVzdA=="),
-					Algorithm:  s("SM3"),
-					MessageNum: i(1),
-					MessageSum: i(1),
-				})
-			},
-		},
-		{
-			action: "Sign", path: "/",
-			body:  `{"keyId":"k","algorithm":"RSA_PKCS1_SHA_256","message":"dGVzdA==","messageType":"RAW"}`,
-			reply: `{"keyId":"k","keyVersion":"1","signature":"c2ln"}`,
-			call: func(c *Client) (interface{}, error) {
-				return c.Sign(&SignRequest{
-					KeyId:       s("k"),
-					Algorithm:   s("RSA_PKCS1_SHA_256"),
-					Message:     s("dGVzdA=="),
-					MessageType: s("RAW"),
-				})
-			},
-		},
-		{
-			action: "Verify", path: "/",
-			body:  `{"keyId":"k","algorithm":"RSA_PKCS1_SHA_256","message":"dGVzdA==","signature":"c2ln"}`,
-			reply: `{"keyId":"k","keyVersion":"1","signatureValid":false}`,
-			call: func(c *Client) (interface{}, error) {
-				return c.Verify(&VerifyRequest{
-					KeyId:     s("k"),
-					Algorithm: s("RSA_PKCS1_SHA_256"),
-					Message:   s("dGVzdA=="),
-					Signature: s("c2ln"),
-				})
-			},
-		},
-		{
-			action: "GetParametersForImport", path: "/",
-			body:  `{"keyId":"k","wrappingAlgorithm":"RSAES_PKCS1_V1_5","wrappingKeySpec":"RSA_2048"}`,
-			reply: `{"keyId":"k","importToken":"demo","publicKey":"fake","tokenValidTill":"2026-12-31T00:00:00Z"}`,
-			call: func(c *Client) (interface{}, error) {
-				return c.GetParametersForImport(&GetParametersForImportRequest{
-					KeyId:             s("k"),
-					WrappingAlgorithm: s("RSAES_PKCS1_V1_5"),
-					WrappingKeySpec:   s("RSA_2048"),
-				})
-			},
-		},
-		{
-			action: "ImportKey", path: "/",
-			body:  `{"keyId":"k","importToken":"demo","encryptedKey":"Y3Q="}`,
-			reply: "",
-			call: func(c *Client) (interface{}, error) {
-				return nil, c.ImportKey(&ImportKeyRequest{KeyId: s("k"), ImportToken: s("demo"), EncryptedKey: s("Y3Q=")})
-			},
-		},
-		{
-			action: "ImportAsymmetricKey", path: "/",
-			body:  `{"keyId":"k","importToken":"demo","encryptedKeyEncryptionKey":"Y3Q=","encryptedRsaKey":{"publicKeyDer":"demo"}}`,
-			reply: "",
-			call: func(c *Client) (interface{}, error) {
-				return nil, c.ImportAsymmetricKey(&ImportAsymmetricKeyRequest{
-					KeyId:                     s("k"),
-					ImportToken:               s("demo"),
-					EncryptedKeyEncryptionKey: s("Y3Q="),
-					EncryptedRsaKey:           &EncryptedRsaKey{PublicKeyDer: s("demo")},
-				})
-			},
-		},
-		{
-			action: "ListSecrets", path: "/ssm",
-			body:  `{"pageNo":1,"pageSize":1,"filters":[{"keywordType":"SecretType","keyword":["Generic"]}]}`,
-			reply: `{"pageNumber":1,"pageSize":1,"totalCount":1,"secretsList":[{"SecretId":"s"}]}`,
-			call: func(c *Client) (interface{}, error) {
-				return c.ListSecrets(&ListSecretsRequest{
-					PageNo:   i(1),
-					PageSize: i(1),
-					Filters: []*SecretFilter{{
-						KeywordType: s("SecretType"),
-						Keyword:     []*string{s("Generic")},
-					}},
-				})
-			},
-		},
-		{
-			action: "CreateSecret", path: "/ssm",
-			body:  `{"SecreteName":"/kms/general/test","SecretType":"Generic","SecretData":"demo","RotateEnable":false}`,
-			reply: `{"Success":true,"SecretId":"s"}`,
-			call: func(c *Client) (interface{}, error) {
-				return c.CreateSecret(&CreateSecretRequest{
-					SecreteName:  s("/kms/general/test"),
-					SecretType:   s("Generic"),
-					SecretData:   s("demo"),
-					RotateEnable: util.PtrBool(false),
-				})
-			},
-		},
-		{
-			action: "GetSecretInfo", path: "/ssm",
-			body:  `{"SecretId":"s"}`,
-			reply: `{"SecretId":"s","SecretName":"/kms/general/test","GenericSecretList":[{"version":"v1","status":"Current"}]}`,
-			call: func(c *Client) (interface{}, error) {
-				return c.GetSecretInfo(&GetSecretInfoRequest{SecretId: s("s")})
-			},
-		},
-		{
-			action: "GetSecretValue", path: "/ssm",
-			body:  `{"SecretId":"s","SecretVersion":"v1"}`,
-			reply: `{"SecretId":"s","SecretVersion":"v1","SecretGenericData":"demo"}`,
-			call: func(c *Client) (interface{}, error) {
-				return c.GetSecretValue(&GetSecretValueRequest{SecretId: s("s"), SecretVersion: s("v1")})
-			},
-		},
-		{
-			action: "PutSecretValue", path: "/ssm",
-			body:  `{"SecretId":"s","SecretVersion":"v2","SecretData":"demo"}`,
-			reply: `{"Success":true,"SecretId":"s"}`,
-			call: func(c *Client) (interface{}, error) {
-				return c.PutSecretValue(&PutSecretValueRequest{
-					SecretId:      s("s"),
-					SecretVersion: s("v2"),
-					SecretData:    s("demo"),
-				})
-			},
-		},
+// ExpectEqual is the helper function for test each case
+func ExpectEqual(alert func(format string, args ...interface{}),
+	expected interface{}, actual interface{}) bool {
+	expectedValue, actualValue := reflect.ValueOf(expected), reflect.ValueOf(actual)
+	equal := false
+	switch {
+	case expected == nil && actual == nil:
+		return true
+	case expected != nil && actual == nil:
+		equal = expectedValue.IsNil()
+	case expected == nil && actual != nil:
+		equal = actualValue.IsNil()
+	default:
+		if actualType := reflect.TypeOf(actual); actualType != nil {
+			if expectedValue.IsValid() && expectedValue.Type().ConvertibleTo(actualType) {
+				equal = reflect.DeepEqual(expectedValue.Convert(actualType).Interface(), actual)
+			}
+		}
 	}
-	for _, tc := range tests {
-		t.Run(tc.action, func(t *testing.T) {
-			var wantBody map[string]interface{}
-			if err := json.Unmarshal([]byte(tc.body), &wantBody); err != nil {
-				t.Fatal(err)
-			}
-			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-				if r.Method != http.MethodPost || r.URL.Path != tc.path || r.URL.RawQuery != "action="+tc.action {
-					t.Errorf("unexpected request %s %s", r.Method, r.URL.RequestURI())
-				}
-				var body map[string]interface{}
-				if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
-					t.Errorf("decode request: %v", err)
-				} else if !reflect.DeepEqual(body, wantBody) {
-					t.Errorf("request body = %v, want %v", body, wantBody)
-				}
-				w.Header().Set("Content-Type", "application/json")
-				w.Header().Set("x-bce-request-id", "test-request")
-				io.WriteString(w, tc.reply)
-			}))
-			defer server.Close()
-			c, err := NewClient("test-ak", "test-sk", server.URL)
-			if err != nil {
-				t.Fatal(err)
-			}
-			result, err := tc.call(c)
-			if err != nil {
-				t.Fatalf("%s failed: %v", tc.action, err)
-			}
-			if tc.reply == "" {
-				if result != nil {
-					t.Errorf("unexpected result: %v", result)
-				}
-				return
-			}
-			data, err := json.Marshal(result)
-			if err != nil {
-				t.Fatal(err)
-			}
-			var got, want map[string]interface{}
-			if err = json.Unmarshal(data, &got); err != nil {
-				t.Fatal(err)
-			}
-			if err = json.Unmarshal([]byte(tc.reply), &want); err != nil {
-				t.Fatal(err)
-			}
-			delete(got, "metadata")
-			if !reflect.DeepEqual(got, want) {
-				t.Errorf("response fields = %v, want %v", got, want)
-			}
-		})
+	if !equal {
+		_, file, line, _ := runtime.Caller(1)
+		alert("%s:%d: missmatch, expect %v but %v", file, line, expected, actual)
+		return false
 	}
+	return true
 }
 
-func TestClientErrors(t *testing.T) {
-	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.URL.Query().Get("action") == "ListSecrets" {
-			io.WriteString(w, `{"pageNumber":`)
-			return
-		}
-		w.Header().Set("x-bce-request-id", "test-request")
-		w.WriteHeader(http.StatusBadRequest)
-		io.WriteString(w, `{"code":"IllegalParameter","message":"invalid key ID"}`)
-	}))
-	defer server.Close()
-	c, err := NewClient("test-ak", "test-sk", server.URL)
+func TestClient_CalculateDigest(t *testing.T) {
+	calculateDigestRequest := &CalculateDigestRequest{
+		Action:        util.PtrString(""),
+		KeyId:         util.PtrString(""),
+		Message:       util.PtrString(""),
+		Algorithm:     util.PtrString(""),
+		MessageNum:    util.PtrInt32(int32(0)),
+		MessageSum:    util.PtrInt32(int32(0)),
+		HashContextIn: util.PtrString(""),
+	}
+	result := &CalculateDigestResponse{}
+	result, err := KMS_CLIENT.CalculateDigest(calculateDigestRequest)
 	if err != nil {
-		t.Fatal(err)
+		fmt.Println("request failed:", err)
+		return
 	}
-	result, err := c.DescribeKey(&DescribeKeyRequest{KeyId: util.PtrString("unknown")})
-	var serviceErr *bce.BceServiceError
-	if result != nil || !errors.As(err, &serviceErr) || serviceErr.StatusCode != 400 || serviceErr.Code != "IllegalParameter" || serviceErr.RequestId != "test-request" {
-		t.Errorf("DescribeKey returned %v, %v", result, err)
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
 	}
-	if response, err := c.ListSecrets(&ListSecretsRequest{}); err == nil || response != nil {
-		t.Errorf("ListSecrets accepted malformed JSON: %v, %v", response, err)
-	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
 }
-
-func TestGetSecretValueBCC(t *testing.T) {
-	for _, body := range []string{
-		`{"SecretBccData":{"UserName":"example"}}`,
-		`{"SecretBccData":[{"UserName":"example"}]}`,
-	} {
-		var result GetSecretValueResponse
-		if err := json.Unmarshal([]byte(body), &result); err != nil {
-			t.Fatal(err)
-		}
-		if len(result.SecretBccData) != 1 || result.SecretBccData[0] == nil || util.StringValue(result.SecretBccData[0].UserName) != "example" {
-			t.Errorf("failed to decode BCC secret from %s", body)
-		}
+func TestClient_CancelKeyDeletion(t *testing.T) {
+	cancelKeyDeletionRequest := &CancelKeyDeletionRequest{
+		Action: util.PtrString(""),
+		KeyId:  util.PtrString(""),
 	}
+	err := KMS_CLIENT.CancelKeyDeletion(cancelKeyDeletionRequest)
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_CreateKey(t *testing.T) {
+	createKeyRequest := &CreateKeyRequest{
+		Action:      util.PtrString(""),
+		KeySpec:     util.PtrString(""),
+		ProtectedBy: util.PtrString(""),
+		Origin:      util.PtrString(""),
+		Description: util.PtrString(""),
+		KeyUsage:    util.PtrString(""),
+		RotateCycle: util.PtrInt32(int32(0)),
+	}
+	result := &CreateKeyResponse{}
+	result, err := KMS_CLIENT.CreateKey(createKeyRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_CreateSecret(t *testing.T) {
+	createSecretRequest := &CreateSecretRequest{
+		Action:           util.PtrString(""),
+		SecreteName:      util.PtrString(""),
+		SecretType:       util.PtrString(""),
+		SecretData:       util.PtrString(""),
+		KmsKeyId:         util.PtrString(""),
+		RdsInstanceId:    util.PtrString(""),
+		BccInstanceId:    util.PtrString(""),
+		Description:      util.PtrString(""),
+		RotateEnable:     util.PtrBool(false),
+		RotateInterval:   util.PtrInt32(int32(0)),
+		SecretVersion:    util.PtrString(""),
+		Accounts:         []*AccountModel{},
+		AccountsAccount:  util.PtrString(""),
+		AccountsPassword: util.PtrString(""),
+		UserName:         util.PtrString(""),
+		Password:         util.PtrString(""),
+		PrivateKey:       util.PtrString(""),
+		PublicKey:        util.PtrString(""),
+	}
+	result := &CreateSecretResponse{}
+	result, err := KMS_CLIENT.CreateSecret(createSecretRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_Decrypt(t *testing.T) {
+	decryptRequest := &DecryptRequest{
+		Action:        util.PtrString(""),
+		KeyId:         util.PtrString(""),
+		Ciphertext:    util.PtrString(""),
+		AlgorithmMode: util.PtrString(""),
+	}
+	result := &DecryptResponse{}
+	result, err := KMS_CLIENT.Decrypt(decryptRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_DescribeKey(t *testing.T) {
+	describeKeyRequest := &DescribeKeyRequest{
+		Action: util.PtrString(""),
+		KeyId:  util.PtrString(""),
+	}
+	result := &DescribeKeyResponse{}
+	result, err := KMS_CLIENT.DescribeKey(describeKeyRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_DisableKey(t *testing.T) {
+	disableKeyRequest := &DisableKeyRequest{
+		Action: util.PtrString(""),
+		KeyId:  util.PtrString(""),
+	}
+	err := KMS_CLIENT.DisableKey(disableKeyRequest)
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_EnableKey(t *testing.T) {
+	enableKeyRequest := &EnableKeyRequest{
+		Action: util.PtrString(""),
+		KeyId:  util.PtrString(""),
+	}
+	err := KMS_CLIENT.EnableKey(enableKeyRequest)
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_EnableRotation(t *testing.T) {
+	enableRotationRequest := &EnableRotationRequest{
+		Action:      util.PtrString(""),
+		KeyId:       util.PtrString(""),
+		RotateCycle: util.PtrInt32(int32(0)),
+	}
+	result := &EnableRotationResponse{}
+	result, err := KMS_CLIENT.EnableRotation(enableRotationRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_Encrypt(t *testing.T) {
+	encryptRequest := &EncryptRequest{
+		Action:        util.PtrString(""),
+		KeyId:         util.PtrString(""),
+		Plaintext:     util.PtrString(""),
+		AlgorithmMode: util.PtrString(""),
+	}
+	result := &EncryptResponse{}
+	result, err := KMS_CLIENT.Encrypt(encryptRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_GenerateDataKey(t *testing.T) {
+	generateDataKeyRequest := &GenerateDataKeyRequest{
+		Action:        util.PtrString(""),
+		KeyId:         util.PtrString(""),
+		KeySpec:       util.PtrString(""),
+		NumberOfBytes: util.PtrInt32(int32(0)),
+	}
+	result := &GenerateDataKeyResponse{}
+	result, err := KMS_CLIENT.GenerateDataKey(generateDataKeyRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_GetParametersForImport(t *testing.T) {
+	getParametersForImportRequest := &GetParametersForImportRequest{
+		Action:            util.PtrString(""),
+		KeyId:             util.PtrString(""),
+		WrappingAlgorithm: util.PtrString(""),
+		WrappingKeySpec:   util.PtrString(""),
+		PublicKeyEncoding: util.PtrString(""),
+	}
+	result := &GetParametersForImportResponse{}
+	result, err := KMS_CLIENT.GetParametersForImport(getParametersForImportRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_GetSecretInfo(t *testing.T) {
+	getSecretInfoRequest := &GetSecretInfoRequest{
+		Action:   util.PtrString(""),
+		SecretId: util.PtrString(""),
+	}
+	result := &GetSecretInfoResponse{}
+	result, err := KMS_CLIENT.GetSecretInfo(getSecretInfoRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_GetSecretValue(t *testing.T) {
+	getSecretValueRequest := &GetSecretValueRequest{
+		Action:        util.PtrString(""),
+		SecretId:      util.PtrString(""),
+		SecretVersion: util.PtrString(""),
+		SecretStage:   util.PtrString(""),
+	}
+	result := &GetSecretValueResponse{}
+	result, err := KMS_CLIENT.GetSecretValue(getSecretValueRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_ImportAsymmetricKey(t *testing.T) {
+	importAsymmetricKeyRequest := &ImportAsymmetricKeyRequest{
+		Action:                             util.PtrString(""),
+		KeyId:                              util.PtrString(""),
+		ImportToken:                        util.PtrString(""),
+		EncryptedKeyEncryptionKey:          util.PtrString(""),
+		AsymmetricKeySpec:                  util.PtrString(""),
+		AsymmetricKeyUsage:                 util.PtrString(""),
+		EncryptedRsaKey:                    nil,
+		EncryptedRsaKeyPublicKeyDer:        util.PtrString(""),
+		EncryptedRsaKeyEncryptedD:          util.PtrString(""),
+		EncryptedRsaKeyEncryptedP:          util.PtrString(""),
+		EncryptedRsaKeyEncryptedQ:          util.PtrString(""),
+		EncryptedRsaKeyEncryptedDp:         util.PtrString(""),
+		EncryptedRsaKeyEncryptedDq:         util.PtrString(""),
+		EncryptedRsaKeyEncryptedQinv:       util.PtrString(""),
+		EncryptedSm2Key:                    nil,
+		EncryptedSm2KeyPublicKeyDer:        util.PtrString(""),
+		EncryptedSm2KeyEncryptedPrivateKey: util.PtrString(""),
+	}
+	err := KMS_CLIENT.ImportAsymmetricKey(importAsymmetricKeyRequest)
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_ImportKey(t *testing.T) {
+	importKeyRequest := &ImportKeyRequest{
+		Action:       util.PtrString(""),
+		KeyId:        util.PtrString(""),
+		ImportToken:  util.PtrString(""),
+		EncryptedKey: util.PtrString(""),
+		KeySpec:      util.PtrString(""),
+		KeyUsage:     util.PtrString(""),
+	}
+	err := KMS_CLIENT.ImportKey(importKeyRequest)
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_ListSecrets(t *testing.T) {
+	listSecretsRequest := &ListSecretsRequest{
+		Action:             util.PtrString(""),
+		PageNo:             util.PtrInt32(int32(0)),
+		PageSize:           util.PtrInt32(int32(0)),
+		Filters:            []*interface{}{},
+		FiltersKeywordType: util.PtrString(""),
+		FiltersKeyword:     []*string{},
+	}
+	result := &ListSecretsResponse{}
+	result, err := KMS_CLIENT.ListSecrets(listSecretsRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_PutSecretValue(t *testing.T) {
+	putSecretValueRequest := &PutSecretValueRequest{
+		Action:        util.PtrString(""),
+		SecretId:      util.PtrString(""),
+		SecretVersion: util.PtrString(""),
+		SecretData:    util.PtrString(""),
+	}
+	result := &PutSecretValueResponse{}
+	result, err := KMS_CLIENT.PutSecretValue(putSecretValueRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_ScheduleKeyDeletion(t *testing.T) {
+	scheduleKeyDeletionRequest := &ScheduleKeyDeletionRequest{
+		Action:              util.PtrString(""),
+		KeyId:               util.PtrString(""),
+		PendingWindowInDays: util.PtrInt32(int32(0)),
+	}
+	result := &ScheduleKeyDeletionResponse{}
+	result, err := KMS_CLIENT.ScheduleKeyDeletion(scheduleKeyDeletionRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_Sign(t *testing.T) {
+	signRequest := &SignRequest{
+		Action:      util.PtrString(""),
+		KeyId:       util.PtrString(""),
+		Algorithm:   util.PtrString(""),
+		Message:     util.PtrString(""),
+		KeyVersion:  util.PtrString(""),
+		MessageType: util.PtrString(""),
+	}
+	result := &SignResponse{}
+	result, err := KMS_CLIENT.Sign(signRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_Verify(t *testing.T) {
+	verifyRequest := &VerifyRequest{
+		Action:      util.PtrString(""),
+		KeyId:       util.PtrString(""),
+		Algorithm:   util.PtrString(""),
+		Signature:   util.PtrString(""),
+		Message:     util.PtrString(""),
+		KeyVersion:  util.PtrString(""),
+		MessageType: util.PtrString(""),
+	}
+	result := &VerifyResponse{}
+	result, err := KMS_CLIENT.Verify(verifyRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
 }

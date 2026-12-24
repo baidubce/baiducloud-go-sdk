@@ -1,14 +1,14 @@
 package kmssample
 
 import (
+	"encoding/json"
 	"fmt"
-
 	"github.com/baidubce/baiducloud-go-sdk/core/util"
 	"github.com/baidubce/baiducloud-go-sdk/services/kms"
 )
 
 func GenerateDataKey() {
-	endpoint := kms.DEFAULT_ENDPOINT
+	endpoint := "Your Endpoint"
 
 	// ==== AK/SK 鉴权 ====
 	ak, sk := "Your Ak", "Your Sk"
@@ -19,8 +19,10 @@ func GenerateDataKey() {
 		return
 	}
 	generateDataKeyRequest := &kms.GenerateDataKeyRequest{
-		KeyId:         util.PtrString("Your Key ID"),
-		NumberOfBytes: util.PtrInt32(32),
+		Action:        util.PtrString(""),
+		KeyId:         util.PtrString(""),
+		KeySpec:       util.PtrString(""),
+		NumberOfBytes: util.PtrInt32(int32(0)),
 	}
 	result, err := client.GenerateDataKey(generateDataKeyRequest)
 	if err != nil {
@@ -28,5 +30,10 @@ func GenerateDataKey() {
 		fmt.Println("request failed:", err)
 		return
 	}
-	fmt.Println("received data key:", result.Plaintext != nil && result.Ciphertext != nil)
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
 }

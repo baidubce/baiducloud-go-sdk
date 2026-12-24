@@ -3,13 +3,12 @@ package kmssample
 import (
 	"encoding/json"
 	"fmt"
-
 	"github.com/baidubce/baiducloud-go-sdk/core/util"
 	"github.com/baidubce/baiducloud-go-sdk/services/kms"
 )
 
 func Encrypt() {
-	endpoint := kms.DEFAULT_ENDPOINT
+	endpoint := "Your Endpoint"
 
 	// ==== AK/SK 鉴权 ====
 	ak, sk := "Your Ak", "Your Sk"
@@ -20,9 +19,10 @@ func Encrypt() {
 		return
 	}
 	encryptRequest := &kms.EncryptRequest{
-		KeyId:         util.PtrString("Your Key ID"),
-		Plaintext:     util.PtrString("dGVzdA=="),
-		AlgorithmMode: util.PtrString("GCM"),
+		Action:        util.PtrString(""),
+		KeyId:         util.PtrString(""),
+		Plaintext:     util.PtrString(""),
+		AlgorithmMode: util.PtrString(""),
 	}
 	result, err := client.Encrypt(encryptRequest)
 	if err != nil {

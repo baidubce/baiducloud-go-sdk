@@ -3,13 +3,12 @@ package kmssample
 import (
 	"encoding/json"
 	"fmt"
-
 	"github.com/baidubce/baiducloud-go-sdk/core/util"
 	"github.com/baidubce/baiducloud-go-sdk/services/kms"
 )
 
 func CalculateDigest() {
-	endpoint := kms.DEFAULT_ENDPOINT
+	endpoint := "Your Endpoint"
 
 	// ==== AK/SK 鉴权 ====
 	ak, sk := "Your Ak", "Your Sk"
@@ -20,11 +19,13 @@ func CalculateDigest() {
 		return
 	}
 	calculateDigestRequest := &kms.CalculateDigestRequest{
-		KeyId:      util.PtrString("Your SM2 Key ID"),
-		Message:    util.PtrString("dGVzdA=="),
-		Algorithm:  util.PtrString("SM3"),
-		MessageNum: util.PtrInt32(1),
-		MessageSum: util.PtrInt32(1),
+		Action:        util.PtrString(""),
+		KeyId:         util.PtrString(""),
+		Message:       util.PtrString(""),
+		Algorithm:     util.PtrString(""),
+		MessageNum:    util.PtrInt32(int32(0)),
+		MessageSum:    util.PtrInt32(int32(0)),
+		HashContextIn: util.PtrString(""),
 	}
 	result, err := client.CalculateDigest(calculateDigestRequest)
 	if err != nil {

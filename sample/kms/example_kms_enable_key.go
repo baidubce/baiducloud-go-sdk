@@ -2,13 +2,12 @@ package kmssample
 
 import (
 	"fmt"
-
 	"github.com/baidubce/baiducloud-go-sdk/core/util"
 	"github.com/baidubce/baiducloud-go-sdk/services/kms"
 )
 
 func EnableKey() {
-	endpoint := kms.DEFAULT_ENDPOINT
+	endpoint := "Your Endpoint"
 
 	// ==== AK/SK 鉴权 ====
 	ak, sk := "Your Ak", "Your Sk"
@@ -19,7 +18,8 @@ func EnableKey() {
 		return
 	}
 	enableKeyRequest := &kms.EnableKeyRequest{
-		KeyId: util.PtrString("Your Key ID"),
+		Action: util.PtrString(""),
+		KeyId:  util.PtrString(""),
 	}
 	err = client.EnableKey(enableKeyRequest)
 	if err != nil {

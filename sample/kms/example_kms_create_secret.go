@@ -3,13 +3,12 @@ package kmssample
 import (
 	"encoding/json"
 	"fmt"
-
 	"github.com/baidubce/baiducloud-go-sdk/core/util"
 	"github.com/baidubce/baiducloud-go-sdk/services/kms"
 )
 
 func CreateSecret() {
-	endpoint := kms.DEFAULT_ENDPOINT
+	endpoint := "Your Endpoint"
 
 	// ==== AK/SK 鉴权 ====
 	ak, sk := "Your Ak", "Your Sk"
@@ -20,10 +19,24 @@ func CreateSecret() {
 		return
 	}
 	createSecretRequest := &kms.CreateSecretRequest{
-		SecreteName:   util.PtrString("/kms/general/example"),
-		SecretType:    util.PtrString("Generic"),
-		SecretData:    util.PtrString("example-value"),
-		SecretVersion: util.PtrString("v1"),
+		Action:           util.PtrString(""),
+		SecreteName:      util.PtrString(""),
+		SecretType:       util.PtrString(""),
+		SecretData:       util.PtrString(""),
+		KmsKeyId:         util.PtrString(""),
+		RdsInstanceId:    util.PtrString(""),
+		BccInstanceId:    util.PtrString(""),
+		Description:      util.PtrString(""),
+		RotateEnable:     util.PtrBool(false),
+		RotateInterval:   util.PtrInt32(int32(0)),
+		SecretVersion:    util.PtrString(""),
+		Accounts:         []*kms.AccountModel{},
+		AccountsAccount:  util.PtrString(""),
+		AccountsPassword: util.PtrString(""),
+		UserName:         util.PtrString(""),
+		Password:         util.PtrString(""),
+		PrivateKey:       util.PtrString(""),
+		PublicKey:        util.PtrString(""),
 	}
 	result, err := client.CreateSecret(createSecretRequest)
 	if err != nil {

@@ -3,13 +3,12 @@ package kmssample
 import (
 	"encoding/json"
 	"fmt"
-
 	"github.com/baidubce/baiducloud-go-sdk/core/util"
 	"github.com/baidubce/baiducloud-go-sdk/services/kms"
 )
 
 func PutSecretValue() {
-	endpoint := kms.DEFAULT_ENDPOINT
+	endpoint := "Your Endpoint"
 
 	// ==== AK/SK 鉴权 ====
 	ak, sk := "Your Ak", "Your Sk"
@@ -20,9 +19,10 @@ func PutSecretValue() {
 		return
 	}
 	putSecretValueRequest := &kms.PutSecretValueRequest{
-		SecretId:      util.PtrString("Your Secret ID"),
-		SecretData:    util.PtrString("new-example-value"),
-		SecretVersion: util.PtrString("v2"),
+		Action:        util.PtrString(""),
+		SecretId:      util.PtrString(""),
+		SecretVersion: util.PtrString(""),
+		SecretData:    util.PtrString(""),
 	}
 	result, err := client.PutSecretValue(putSecretValueRequest)
 	if err != nil {

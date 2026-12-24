@@ -3,13 +3,12 @@ package kmssample
 import (
 	"encoding/json"
 	"fmt"
-
 	"github.com/baidubce/baiducloud-go-sdk/core/util"
 	"github.com/baidubce/baiducloud-go-sdk/services/kms"
 )
 
 func DescribeKey() {
-	endpoint := kms.DEFAULT_ENDPOINT
+	endpoint := "Your Endpoint"
 
 	// ==== AK/SK 鉴权 ====
 	ak, sk := "Your Ak", "Your Sk"
@@ -20,7 +19,8 @@ func DescribeKey() {
 		return
 	}
 	describeKeyRequest := &kms.DescribeKeyRequest{
-		KeyId: util.PtrString("Your Key ID"),
+		Action: util.PtrString(""),
+		KeyId:  util.PtrString(""),
 	}
 	result, err := client.DescribeKey(describeKeyRequest)
 	if err != nil {

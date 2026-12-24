@@ -3,13 +3,12 @@ package kmssample
 import (
 	"encoding/json"
 	"fmt"
-
 	"github.com/baidubce/baiducloud-go-sdk/core/util"
 	"github.com/baidubce/baiducloud-go-sdk/services/kms"
 )
 
 func ScheduleKeyDeletion() {
-	endpoint := kms.DEFAULT_ENDPOINT
+	endpoint := "Your Endpoint"
 
 	// ==== AK/SK 鉴权 ====
 	ak, sk := "Your Ak", "Your Sk"
@@ -20,8 +19,9 @@ func ScheduleKeyDeletion() {
 		return
 	}
 	scheduleKeyDeletionRequest := &kms.ScheduleKeyDeletionRequest{
-		KeyId:               util.PtrString("Your Key ID"),
-		PendingWindowInDays: util.PtrInt32(7),
+		Action:              util.PtrString(""),
+		KeyId:               util.PtrString(""),
+		PendingWindowInDays: util.PtrInt32(int32(0)),
 	}
 	result, err := client.ScheduleKeyDeletion(scheduleKeyDeletionRequest)
 	if err != nil {

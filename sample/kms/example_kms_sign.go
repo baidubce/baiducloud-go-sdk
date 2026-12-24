@@ -3,13 +3,12 @@ package kmssample
 import (
 	"encoding/json"
 	"fmt"
-
 	"github.com/baidubce/baiducloud-go-sdk/core/util"
 	"github.com/baidubce/baiducloud-go-sdk/services/kms"
 )
 
 func Sign() {
-	endpoint := kms.DEFAULT_ENDPOINT
+	endpoint := "Your Endpoint"
 
 	// ==== AK/SK 鉴权 ====
 	ak, sk := "Your Ak", "Your Sk"
@@ -20,10 +19,12 @@ func Sign() {
 		return
 	}
 	signRequest := &kms.SignRequest{
-		KeyId:       util.PtrString("Your RSA Key ID"),
-		Algorithm:   util.PtrString("RSA_PKCS1_SHA_256"),
-		Message:     util.PtrString("dGVzdA=="),
-		MessageType: util.PtrString("RAW"),
+		Action:      util.PtrString(""),
+		KeyId:       util.PtrString(""),
+		Algorithm:   util.PtrString(""),
+		Message:     util.PtrString(""),
+		KeyVersion:  util.PtrString(""),
+		MessageType: util.PtrString(""),
 	}
 	result, err := client.Sign(signRequest)
 	if err != nil {

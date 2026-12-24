@@ -5,7 +5,7 @@ import (
 )
 
 const (
-	DEFAULT_ENDPOINT = "https://bkm." + bce.DEFAULT_REGION + ".baidubce.com"
+	DEFAULT_ENDPOINT = "kms." + bce.DEFAULT_REGION + ".baidubce.com"
 
 	CONSTANT_SSM = "ssm"
 )
