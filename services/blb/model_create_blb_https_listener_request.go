@@ -9,7 +9,7 @@ type CreateBlbHttpsListenerRequest struct {
 	KeepSession                *bool                      `json:"keepSession,omitempty"`
 	KeepSessionType            *string                    `json:"keepSessionType,omitempty"`
 	KeepSessionDuration        *int32                     `json:"keepSessionDuration,omitempty"`
-	KeepSessionCookieName      *int32                     `json:"keepSessionCookieName,omitempty"`
+	KeepSessionCookieName      *string                    `json:"keepSessionCookieName,omitempty"`
 	XForwardFor                *bool                      `json:"xForwardFor,omitempty"`
 	XForwardedProto            *bool                      `json:"xForwardedProto,omitempty"`
 	AdditionalAttributes       *AdditionalAttributesModel `json:"additionalAttributes,omitempty"`
