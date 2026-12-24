@@ -2,6 +2,6 @@ package cfc
 
 type ListVersionsByFunctionRequest struct {
 	FunctionName *string `json:"-"`
-	Marker       *int32  `json:"-"`
+	Marker       *string `json:"-"`
 	MaxItems     *int32  `json:"-"`
 }
