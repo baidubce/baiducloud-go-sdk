@@ -33,6 +33,9 @@ func getCreateDatasetUri() string {
 func getCreateDatasetVersionUri() string {
 	return bce.URI_PREFIX
 }
+func getCreateGroupServiceUri() string {
+	return bce.URI_PREFIX
+}
 func getCreateJobUri() string {
 	return bce.URI_PREFIX
 }
@@ -42,10 +45,16 @@ func getCreateModelUri() string {
 func getCreateModelVersionUri() string {
 	return bce.URI_PREFIX
 }
+func getCreateServiceUri() string {
+	return bce.URI_PREFIX
+}
 func getDeleteDatasetUri() string {
 	return bce.URI_PREFIX
 }
 func getDeleteDatasetVersionUri() string {
+	return bce.URI_PREFIX
+}
+func getDeleteGroupServiceUri() string {
 	return bce.URI_PREFIX
 }
 func getDeleteJobUri() string {
@@ -55,6 +64,12 @@ func getDeleteModelUri() string {
 	return bce.URI_PREFIX
 }
 func getDeleteModelVersionUri() string {
+	return bce.URI_PREFIX
+}
+func getDeleteServiceUri() string {
+	return bce.URI_PREFIX
+}
+func getDeleteServicePodUri() string {
 	return bce.URI_PREFIX
 }
 func getDescribeDatasetUri() string {
@@ -67,6 +82,15 @@ func getDescribeDatasetVersionsUri() string {
 	return bce.URI_PREFIX
 }
 func getDescribeDatasetsUri() string {
+	return bce.URI_PREFIX
+}
+func getDescribeGroupServiceUri() string {
+	return bce.URI_PREFIX
+}
+func getDescribeGroupServiceAccessUri() string {
+	return bce.URI_PREFIX
+}
+func getDescribeGroupServicesUri() string {
 	return bce.URI_PREFIX
 }
 func getDescribeJobUri() string {
@@ -105,6 +129,36 @@ func getDescribeModelsUri() string {
 func getDescribePodEventsUri() string {
 	return bce.URI_PREFIX
 }
+func getDescribeServiceUri() string {
+	return bce.URI_PREFIX
+}
+func getDescribeServiceChangelogUri() string {
+	return bce.URI_PREFIX
+}
+func getDescribeServiceChangelogsUri() string {
+	return bce.URI_PREFIX
+}
+func getDescribeServiceLogsUri() string {
+	return bce.URI_PREFIX
+}
+func getDescribeServicePodGroupsUri() string {
+	return bce.URI_PREFIX
+}
+func getDescribeServicePodsUri() string {
+	return bce.URI_PREFIX
+}
+func getDescribeServiceStatusUri() string {
+	return bce.URI_PREFIX
+}
+func getDescribeServiceWebterminalUri() string {
+	return bce.URI_PREFIX
+}
+func getDescribeServicesUri() string {
+	return bce.URI_PREFIX
+}
+func getDisableServicePodUri() string {
+	return bce.URI_PREFIX
+}
 func getModifyDatasetUri() string {
 	return bce.URI_PREFIX
 }
@@ -112,6 +166,15 @@ func getModifyJobUri() string {
 	return bce.URI_PREFIX
 }
 func getModifyModelUri() string {
+	return bce.URI_PREFIX
+}
+func getModifyServiceUri() string {
+	return bce.URI_PREFIX
+}
+func getModifyServiceNetConfigUri() string {
+	return bce.URI_PREFIX
+}
+func getModifyServiceReplicasUri() string {
 	return bce.URI_PREFIX
 }
 func getStopJobUri() string {
