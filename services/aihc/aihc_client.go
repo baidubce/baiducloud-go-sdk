@@ -84,6 +84,31 @@ func (c *Client) CreateDatasetVersion(request *CreateDatasetVersionRequest) (*Cr
 	return result, nil
 }
 
+// CreateGroupService
+//
+// PARAMS:
+//   - request: the arguments to CreateGroupService
+//
+// RETURNS:
+//   - CreateGroupServiceResponse: The return type of the CreateGroupService interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) CreateGroupService(request *CreateGroupServiceRequest) (*CreateGroupServiceResponse, error) {
+	result := &CreateGroupServiceResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.POST).
+		WithURL(getCreateGroupServiceUri()).
+		WithQueryParamFilter("action", "CreateGroupService").
+		WithQueryParamFilter("clientToken", util.StringValue(request.ClientToken)).
+		WithHeader("Version", "v2").
+		WithBody(request).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
 // CreateJob
 //
 // PARAMS:
@@ -160,6 +185,31 @@ func (c *Client) CreateModelVersion(request *CreateModelVersionRequest) (*Create
 	return result, nil
 }
 
+// CreateService
+//
+// PARAMS:
+//   - request: the arguments to CreateService
+//
+// RETURNS:
+//   - CreateServiceResponse: The return type of the CreateService interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) CreateService(request *CreateServiceRequest) (*CreateServiceResponse, error) {
+	result := &CreateServiceResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.POST).
+		WithURL(getCreateServiceUri()).
+		WithQueryParamFilter("action", "CreateService").
+		WithQueryParamFilter("clientToken", util.StringValue(request.ClientToken)).
+		WithHeader("Version", "v2").
+		WithBody(request).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
 // DeleteDataset
 //
 // PARAMS:
@@ -195,6 +245,30 @@ func (c *Client) DeleteDatasetVersion(request *DeleteDatasetVersionRequest) erro
 		WithQueryParamFilter("versionId", util.StringValue(request.VersionId)).
 		WithHeader("Version", "v2").
 		Do()
+}
+
+// DeleteGroupService
+//
+// PARAMS:
+//   - request: the arguments to DeleteGroupService
+//
+// RETURNS:
+//   - DeleteGroupServiceResponse: The return type of the DeleteGroupService interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) DeleteGroupService(request *DeleteGroupServiceRequest) (*DeleteGroupServiceResponse, error) {
+	result := &DeleteGroupServiceResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.POST).
+		WithURL(getDeleteGroupServiceUri()).
+		WithQueryParamFilter("action", "DeleteGroupService").
+		WithQueryParamFilter("serviceGroupId", util.StringValue(request.ServiceGroupId)).
+		WithHeader("Version", "v2").
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
 }
 
 // DeleteJob
@@ -259,6 +333,55 @@ func (c *Client) DeleteModelVersion(request *DeleteModelVersionRequest) error {
 		WithQueryParamFilter("versionId", util.StringValue(request.VersionId)).
 		WithHeader("Version", "v2").
 		Do()
+}
+
+// DeleteService
+//
+// PARAMS:
+//   - request: the arguments to DeleteService
+//
+// RETURNS:
+//   - DeleteServiceResponse: The return type of the DeleteService interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) DeleteService(request *DeleteServiceRequest) (*DeleteServiceResponse, error) {
+	result := &DeleteServiceResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.POST).
+		WithURL(getDeleteServiceUri()).
+		WithQueryParamFilter("action", "DeleteService").
+		WithQueryParamFilter("serviceId", util.StringValue(request.ServiceId)).
+		WithHeader("Version", "v2").
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// DeleteServicePod
+//
+// PARAMS:
+//   - request: the arguments to DeleteServicePod
+//
+// RETURNS:
+//   - DeleteServicePodResponse: The return type of the DeleteServicePod interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) DeleteServicePod(request *DeleteServicePodRequest) (*DeleteServicePodResponse, error) {
+	result := &DeleteServicePodResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.POST).
+		WithURL(getDeleteServicePodUri()).
+		WithQueryParamFilter("action", "DeleteServicePod").
+		WithQueryParamFilter("serviceId", util.StringValue(request.ServiceId)).
+		WithQueryParamFilter("instanceId", util.StringValue(request.InstanceId)).
+		WithHeader("Version", "v2").
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
 }
 
 // DescribeDataset
@@ -357,6 +480,79 @@ func (c *Client) DescribeDatasets(request *DescribeDatasetsRequest) (*DescribeDa
 		WithQueryParamFilter("pageNumber", util.Int32Value(request.PageNumber)).
 		WithQueryParamFilter("pageSize", util.Int32Value(request.PageSize)).
 		WithHeader("Version", "v2").
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// DescribeGroupService
+//
+// PARAMS:
+//   - request: the arguments to DescribeGroupService
+//
+// RETURNS:
+//   - DescribeGroupServiceResponse: The return type of the DescribeGroupService interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) DescribeGroupService(request *DescribeGroupServiceRequest) (*DescribeGroupServiceResponse, error) {
+	result := &DescribeGroupServiceResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.GET).
+		WithURL(getDescribeGroupServiceUri()).
+		WithQueryParamFilter("action", "DescribeGroupService").
+		WithQueryParamFilter("serviceGroupId", util.StringValue(request.ServiceGroupId)).
+		WithHeader("Version", "v2").
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// DescribeGroupServiceAccess
+//
+// PARAMS:
+//   - request: the arguments to DescribeGroupServiceAccess
+//
+// RETURNS:
+//   - DescribeGroupServiceAccessResponse: The return type of the DescribeGroupServiceAccess interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) DescribeGroupServiceAccess(request *DescribeGroupServiceAccessRequest) (*DescribeGroupServiceAccessResponse, error) {
+	result := &DescribeGroupServiceAccessResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.GET).
+		WithURL(getDescribeGroupServiceAccessUri()).
+		WithQueryParamFilter("action", "DescribeGroupServiceAccess").
+		WithQueryParamFilter("serviceGroupId", util.StringValue(request.ServiceGroupId)).
+		WithHeader("Version", "v2").
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// DescribeGroupServices
+//
+// PARAMS:
+//   - request: the arguments to DescribeGroupServices
+//
+// RETURNS:
+//   - DescribeGroupServicesResponse: The return type of the DescribeGroupServices interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) DescribeGroupServices(request *DescribeGroupServicesRequest) (*DescribeGroupServicesResponse, error) {
+	result := &DescribeGroupServicesResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.POST).
+		WithURL(getDescribeGroupServicesUri()).
+		WithQueryParamFilter("action", "DescribeGroupServices").
+		WithQueryParamFilter("description", util.StringValue(request.Description)).
+		WithHeader("Version", "v2").
+		WithBody(request).
 		WithResult(result).
 		Do()
 	if err != nil {
@@ -681,6 +877,258 @@ func (c *Client) DescribePodEvents(request *DescribePodEventsRequest) (*Describe
 	return result, nil
 }
 
+// DescribeService
+//
+// PARAMS:
+//   - request: the arguments to DescribeService
+//
+// RETURNS:
+//   - DescribeServiceResponse: The return type of the DescribeService interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) DescribeService(request *DescribeServiceRequest) (*DescribeServiceResponse, error) {
+	result := &DescribeServiceResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.GET).
+		WithURL(getDescribeServiceUri()).
+		WithQueryParamFilter("action", "DescribeService").
+		WithQueryParamFilter("serviceId", util.StringValue(request.ServiceId)).
+		WithHeader("Version", "v2").
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// DescribeServiceChangelog
+//
+// PARAMS:
+//   - request: the arguments to DescribeServiceChangelog
+//
+// RETURNS:
+//   - DescribeServiceChangelogResponse: The return type of the DescribeServiceChangelog interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) DescribeServiceChangelog(request *DescribeServiceChangelogRequest) (*DescribeServiceChangelogResponse, error) {
+	result := &DescribeServiceChangelogResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.GET).
+		WithURL(getDescribeServiceChangelogUri()).
+		WithQueryParamFilter("action", "DescribeServiceChangelog").
+		WithQueryParamFilter("changeId", util.StringValue(request.ChangeId)).
+		WithHeader("Version", "v2").
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// DescribeServiceChangelogs
+//
+// PARAMS:
+//   - request: the arguments to DescribeServiceChangelogs
+//
+// RETURNS:
+//   - DescribeServiceChangelogsResponse: The return type of the DescribeServiceChangelogs interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) DescribeServiceChangelogs(request *DescribeServiceChangelogsRequest) (*DescribeServiceChangelogsResponse, error) {
+	result := &DescribeServiceChangelogsResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.GET).
+		WithURL(getDescribeServiceChangelogsUri()).
+		WithQueryParamFilter("action", "DescribeServiceChangelogs").
+		WithQueryParamFilter("serviceId", util.StringValue(request.ServiceId)).
+		WithQueryParamFilter("changeType", util.Int32Value(request.ChangeType)).
+		WithQueryParamFilter("order", util.StringValue(request.Order)).
+		WithQueryParamFilter("orderBy", util.StringValue(request.OrderBy)).
+		WithQueryParamFilter("pageNumber", util.Int32Value(request.PageNumber)).
+		WithQueryParamFilter("pageSize", util.Int32Value(request.PageSize)).
+		WithHeader("Version", "v2").
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// DescribeServiceLogs
+//
+// PARAMS:
+//   - request: the arguments to DescribeServiceLogs
+//
+// RETURNS:
+//   - DescribeServiceLogsResponse: The return type of the DescribeServiceLogs interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) DescribeServiceLogs(request *DescribeServiceLogsRequest) (*DescribeServiceLogsResponse, error) {
+	result := &DescribeServiceLogsResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.POST).
+		WithURL(getDescribeServiceLogsUri()).
+		WithQueryParamFilter("action", "DescribeServiceLogs").
+		WithHeader("Version", "v2").
+		WithBody(request).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// DescribeServicePodGroups
+//
+// PARAMS:
+//   - request: the arguments to DescribeServicePodGroups
+//
+// RETURNS:
+//   - DescribeServicePodGroupsResponse: The return type of the DescribeServicePodGroups interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) DescribeServicePodGroups(request *DescribeServicePodGroupsRequest) (*DescribeServicePodGroupsResponse, error) {
+	result := &DescribeServicePodGroupsResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.GET).
+		WithURL(getDescribeServicePodGroupsUri()).
+		WithQueryParamFilter("action", "DescribeServicePodGroups").
+		WithQueryParamFilter("serviceId", util.StringValue(request.ServiceId)).
+		WithHeader("Version", "v2").
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// DescribeServicePods
+//
+// PARAMS:
+//   - request: the arguments to DescribeServicePods
+//
+// RETURNS:
+//   - DescribeServicePodsResponse: The return type of the DescribeServicePods interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) DescribeServicePods(request *DescribeServicePodsRequest) (*DescribeServicePodsResponse, error) {
+	result := &DescribeServicePodsResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.GET).
+		WithURL(getDescribeServicePodsUri()).
+		WithQueryParamFilter("action", "DescribeServicePods").
+		WithQueryParamFilter("serviceId", util.StringValue(request.ServiceId)).
+		WithHeader("Version", "v2").
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// DescribeServiceStatus
+//
+// PARAMS:
+//   - request: the arguments to DescribeServiceStatus
+//
+// RETURNS:
+//   - DescribeServiceStatusResponse: The return type of the DescribeServiceStatus interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) DescribeServiceStatus(request *DescribeServiceStatusRequest) (*DescribeServiceStatusResponse, error) {
+	result := &DescribeServiceStatusResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.GET).
+		WithURL(getDescribeServiceStatusUri()).
+		WithQueryParamFilter("action", "DescribeServiceStatus").
+		WithQueryParamFilter("serviceId", util.StringValue(request.ServiceId)).
+		WithHeader("Version", "v2").
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// DescribeServiceWebterminal
+//
+// PARAMS:
+//   - request: the arguments to DescribeServiceWebterminal
+//
+// RETURNS:
+//   - DescribeServiceWebterminalResponse: The return type of the DescribeServiceWebterminal interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) DescribeServiceWebterminal(request *DescribeServiceWebterminalRequest) (*DescribeServiceWebterminalResponse, error) {
+	result := &DescribeServiceWebterminalResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.POST).
+		WithURL(getDescribeServiceWebterminalUri()).
+		WithQueryParamFilter("action", "DescribeServiceWebterminal").
+		WithHeader("Version", "v2").
+		WithBody(request).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// DescribeServices
+//
+// PARAMS:
+//   - request: the arguments to DescribeServices
+//
+// RETURNS:
+//   - DescribeServicesResponse: The return type of the DescribeServices interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) DescribeServices(request *DescribeServicesRequest) (*DescribeServicesResponse, error) {
+	result := &DescribeServicesResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.GET).
+		WithURL(getDescribeServicesUri()).
+		WithQueryParamFilter("action", "DescribeServices").
+		WithQueryParamFilter("pageNumber", util.Int32Value(request.PageNumber)).
+		WithQueryParamFilter("pageSize", util.Int32Value(request.PageSize)).
+		WithQueryParamFilter("orderBy", util.StringValue(request.OrderBy)).
+		WithQueryParamFilter("order", util.StringValue(request.Order)).
+		WithQueryParamFilter("keyword", util.StringValue(request.Keyword)).
+		WithQueryParamFilter("description", util.StringValue(request.Description)).
+		WithHeader("Version", "v2").
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// DisableServicePod
+//
+// PARAMS:
+//   - request: the arguments to DisableServicePod
+//
+// RETURNS:
+//   - DisableServicePodResponse: The return type of the DisableServicePod interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) DisableServicePod(request *DisableServicePodRequest) (*DisableServicePodResponse, error) {
+	result := &DisableServicePodResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.POST).
+		WithURL(getDisableServicePodUri()).
+		WithQueryParamFilter("action", "DisableServicePod").
+		WithQueryParamFilter("serviceId", util.StringValue(request.ServiceId)).
+		WithQueryParamFilter("instanceId", util.StringValue(request.InstanceId)).
+		WithQueryParamFilter("block", util.BoolValue(request.Block)).
+		WithHeader("Version", "v2").
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
 // ModifyDataset
 //
 // PARAMS:
@@ -744,6 +1192,83 @@ func (c *Client) ModifyModel(request *ModifyModelRequest) error {
 		WithHeader("Version", "v2").
 		WithBody(request).
 		Do()
+}
+
+// ModifyService
+//
+// PARAMS:
+//   - request: the arguments to ModifyService
+//
+// RETURNS:
+//   - ModifyServiceResponse: The return type of the ModifyService interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) ModifyService(request *ModifyServiceRequest) (*ModifyServiceResponse, error) {
+	result := &ModifyServiceResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.POST).
+		WithURL(getModifyServiceUri()).
+		WithQueryParamFilter("action", "ModifyService").
+		WithQueryParamFilter("serviceId", util.StringValue(request.ServiceId)).
+		WithQueryParamFilter("description", util.StringValue(request.Description)).
+		WithHeader("Version", "v2").
+		WithBody(request).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// ModifyServiceNetConfig
+//
+// PARAMS:
+//   - request: the arguments to ModifyServiceNetConfig
+//
+// RETURNS:
+//   - ModifyServiceNetConfigResponse: The return type of the ModifyServiceNetConfig interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) ModifyServiceNetConfig(request *ModifyServiceNetConfigRequest) (*ModifyServiceNetConfigResponse, error) {
+	result := &ModifyServiceNetConfigResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.POST).
+		WithURL(getModifyServiceNetConfigUri()).
+		WithQueryParamFilter("action", "ModifyServiceNetConfig").
+		WithQueryParamFilter("serviceId", util.StringValue(request.ServiceId)).
+		WithQueryParamFilter("publicAccess", util.BoolValue(request.PublicAccess)).
+		WithQueryParamFilter("eip", util.StringValue(request.Eip)).
+		WithHeader("Version", "v2").
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// ModifyServiceReplicas
+//
+// PARAMS:
+//   - request: the arguments to ModifyServiceReplicas
+//
+// RETURNS:
+//   - ModifyServiceReplicasResponse: The return type of the ModifyServiceReplicas interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) ModifyServiceReplicas(request *ModifyServiceReplicasRequest) (*ModifyServiceReplicasResponse, error) {
+	result := &ModifyServiceReplicasResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.POST).
+		WithURL(getModifyServiceReplicasUri()).
+		WithQueryParamFilter("action", "ModifyServiceReplicas").
+		WithQueryParamFilter("serviceId", util.StringValue(request.ServiceId)).
+		WithQueryParamFilter("instanceCount", util.Int32Value(request.InstanceCount)).
+		WithHeader("Version", "v2").
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
 }
 
 // StopJob
