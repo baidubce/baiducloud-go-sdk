@@ -9,6 +9,12 @@ const (
 
 	CONSTANT_V1 = "v1"
 
+	CONSTANT_EVENT_SOURCE_MAPPINGS = "event-source-mappings"
+
+	CONSTANT_FLOW = "flow"
+
+	CONSTANT_FLOWS = "flows"
+
 	CONSTANT_RELATION = "relation"
 
 	CONSTANT_FUNCTIONS = "functions"
@@ -19,11 +25,11 @@ const (
 
 	CONSTANT_START = "start"
 
+	CONSTANT_INVOCATIONS = "invocations"
+
 	CONSTANT_ALIASES = "aliases"
 
-	CONSTANT_FLOW = "flow"
-
-	CONSTANT_FLOWS = "flows"
+	CONSTANT_HISTORY = "history"
 
 	CONSTANT_CONCURRENCY = "concurrency"
 
@@ -34,20 +40,7 @@ const (
 	CONSTANT_EXECUTIONS = "executions"
 
 	CONSTANT_CODE = "code"
-
-	CONSTANT_HISTORY = "history"
-
-	CONSTANT_INVOCATIONS = "invocations"
-
-	CONSTANT_EVENT_SOURCE_MAPPINGS = "event-source-mappings"
 )
-
-func getEventSourceMappingsUri() string {
-	return bce.URI_PREFIX + CONSTANT_V1 + bce.URI_PREFIX + CONSTANT_EVENT_SOURCE_MAPPINGS
-}
-func getEventSourceMappingUri(UUID string) string {
-	return getEventSourceMappingsUri() + bce.URI_PREFIX + UUID
-}
 
 // Client of cfc service is a kind of BceClient, so derived from BceClient
 type Client struct {
@@ -68,17 +61,23 @@ func NewClient(ak, sk, endPoint string) (*Client, error) {
 func getCreateAliasUri(FunctionName string) string {
 	return bce.URI_PREFIX + CONSTANT_V1 + bce.URI_PREFIX + CONSTANT_FUNCTIONS + bce.URI_PREFIX + FunctionName + bce.URI_PREFIX + CONSTANT_ALIASES
 }
+func getCreateEventSourceMappingUri() string {
+	return bce.URI_PREFIX + CONSTANT_V1 + bce.URI_PREFIX + CONSTANT_EVENT_SOURCE_MAPPINGS
+}
+func getCreateFlowUri() string {
+	return bce.URI_PREFIX + CONSTANT_V1 + bce.URI_PREFIX + CONSTANT_FLOW
+}
 func getCreateFunctionUri() string {
 	return bce.URI_PREFIX + CONSTANT_V1 + bce.URI_PREFIX + CONSTANT_FUNCTIONS
 }
 func getCreateTriggerUri() string {
 	return bce.URI_PREFIX + CONSTANT_V1 + bce.URI_PREFIX + CONSTANT_RELATION
 }
-func getCreateFlowUri() string {
-	return bce.URI_PREFIX + CONSTANT_V1 + bce.URI_PREFIX + CONSTANT_FLOW
-}
 func getDeleteAliasUri(FunctionName string, AliasName string) string {
 	return bce.URI_PREFIX + CONSTANT_V1 + bce.URI_PREFIX + CONSTANT_FUNCTIONS + bce.URI_PREFIX + FunctionName + bce.URI_PREFIX + CONSTANT_ALIASES + bce.URI_PREFIX + AliasName
+}
+func getDeleteEventSourceMappingUri(UUID string) string {
+	return bce.URI_PREFIX + CONSTANT_V1 + bce.URI_PREFIX + CONSTANT_EVENT_SOURCE_MAPPINGS + bce.URI_PREFIX + UUID
 }
 func getDeleteFunctionUri(FunctionName string) string {
 	return bce.URI_PREFIX + CONSTANT_V1 + bce.URI_PREFIX + CONSTANT_FUNCTIONS + bce.URI_PREFIX + FunctionName
@@ -98,11 +97,14 @@ func getDescribeExecutionUri() string {
 func getDescribeFlowUri() string {
 	return bce.URI_PREFIX + CONSTANT_V1 + bce.URI_PREFIX + CONSTANT_FLOW
 }
-func getInvocationsUri(FunctionName string) string {
-	return bce.URI_PREFIX + CONSTANT_V1 + bce.URI_PREFIX + CONSTANT_FUNCTIONS + bce.URI_PREFIX + FunctionName + bce.URI_PREFIX + CONSTANT_INVOCATIONS
-}
-func getGetAliasUri(AliasName string, FunctionName string) string {
+func getGetAliasUri(FunctionName string, AliasName string) string {
 	return bce.URI_PREFIX + CONSTANT_V1 + bce.URI_PREFIX + CONSTANT_FUNCTIONS + bce.URI_PREFIX + FunctionName + bce.URI_PREFIX + CONSTANT_ALIASES + bce.URI_PREFIX + AliasName
+}
+func getGetEventSourceMappingUri(UUID string) string {
+	return bce.URI_PREFIX + CONSTANT_V1 + bce.URI_PREFIX + CONSTANT_EVENT_SOURCE_MAPPINGS + bce.URI_PREFIX + UUID
+}
+func getGetExecutionHistoryUri() string {
+	return bce.URI_PREFIX + CONSTANT_V1 + bce.URI_PREFIX + CONSTANT_EXECUTION + bce.URI_PREFIX + CONSTANT_HISTORY
 }
 func getGetFunctionUri(FunctionName string) string {
 	return bce.URI_PREFIX + CONSTANT_V1 + bce.URI_PREFIX + CONSTANT_FUNCTIONS + bce.URI_PREFIX + FunctionName
@@ -110,11 +112,20 @@ func getGetFunctionUri(FunctionName string) string {
 func getGetFunctionConfigurationUri(FunctionName string) string {
 	return bce.URI_PREFIX + CONSTANT_V1 + bce.URI_PREFIX + CONSTANT_FUNCTIONS + bce.URI_PREFIX + FunctionName + bce.URI_PREFIX + CONSTANT_CONFIGURATION
 }
+func getInvocationsUri(FunctionName string) string {
+	return bce.URI_PREFIX + CONSTANT_V1 + bce.URI_PREFIX + CONSTANT_FUNCTIONS + bce.URI_PREFIX + FunctionName + bce.URI_PREFIX + CONSTANT_INVOCATIONS
+}
 func getListAliasesUri(FunctionName string) string {
 	return bce.URI_PREFIX + CONSTANT_V1 + bce.URI_PREFIX + CONSTANT_FUNCTIONS + bce.URI_PREFIX + FunctionName + bce.URI_PREFIX + CONSTANT_ALIASES
 }
+func getListEventSourceMappingsUri() string {
+	return bce.URI_PREFIX + CONSTANT_V1 + bce.URI_PREFIX + CONSTANT_EVENT_SOURCE_MAPPINGS
+}
 func getListExecutionsUri() string {
 	return bce.URI_PREFIX + CONSTANT_V1 + bce.URI_PREFIX + CONSTANT_EXECUTIONS
+}
+func getListFlowUri() string {
+	return bce.URI_PREFIX + CONSTANT_V1 + bce.URI_PREFIX + CONSTANT_FLOWS
 }
 func getListFunctionsUri() string {
 	return bce.URI_PREFIX + CONSTANT_V1 + bce.URI_PREFIX + CONSTANT_FUNCTIONS
@@ -128,9 +139,6 @@ func getListVersionsByFunctionUri(FunctionName string) string {
 func getPublishVersionUri(FunctionName string) string {
 	return bce.URI_PREFIX + CONSTANT_V1 + bce.URI_PREFIX + CONSTANT_FUNCTIONS + bce.URI_PREFIX + FunctionName + bce.URI_PREFIX + CONSTANT_VERSIONS
 }
-func getGetExecutionHistoryUri() string {
-	return bce.URI_PREFIX + CONSTANT_V1 + bce.URI_PREFIX + CONSTANT_EXECUTION + bce.URI_PREFIX + CONSTANT_HISTORY
-}
 func getSetReservedConcurrencyUri(FunctionName string) string {
 	return bce.URI_PREFIX + CONSTANT_V1 + bce.URI_PREFIX + CONSTANT_FUNCTIONS + bce.URI_PREFIX + FunctionName + bce.URI_PREFIX + CONSTANT_CONCURRENCY
 }
@@ -143,6 +151,12 @@ func getStopExecutionUri() string {
 func getUpdateAliasUri(FunctionName string, AliasName string) string {
 	return bce.URI_PREFIX + CONSTANT_V1 + bce.URI_PREFIX + CONSTANT_FUNCTIONS + bce.URI_PREFIX + FunctionName + bce.URI_PREFIX + CONSTANT_ALIASES + bce.URI_PREFIX + AliasName
 }
+func getUpdateEventSourceMappingUri(UUID string) string {
+	return bce.URI_PREFIX + CONSTANT_V1 + bce.URI_PREFIX + CONSTANT_EVENT_SOURCE_MAPPINGS + bce.URI_PREFIX + UUID
+}
+func getUpdateFlowUri() string {
+	return bce.URI_PREFIX + CONSTANT_V1 + bce.URI_PREFIX + CONSTANT_FLOW
+}
 func getUpdateFunctionCodeUri(FunctionName string) string {
 	return bce.URI_PREFIX + CONSTANT_V1 + bce.URI_PREFIX + CONSTANT_FUNCTIONS + bce.URI_PREFIX + FunctionName + bce.URI_PREFIX + CONSTANT_CODE
 }
@@ -151,10 +165,4 @@ func getUpdateFunctionConfigUri(FunctionName string) string {
 }
 func getUpdateTriggerUri() string {
 	return bce.URI_PREFIX + CONSTANT_V1 + bce.URI_PREFIX + CONSTANT_RELATION
-}
-func getUpdateFlowUri() string {
-	return bce.URI_PREFIX + CONSTANT_V1 + bce.URI_PREFIX + CONSTANT_FLOW
-}
-func getListFlowUri() string {
-	return bce.URI_PREFIX + CONSTANT_V1 + bce.URI_PREFIX + CONSTANT_FLOWS
 }

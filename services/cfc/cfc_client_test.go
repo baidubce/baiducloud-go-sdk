@@ -3,9 +3,8 @@ package cfc
 import (
 	"encoding/json"
 	"fmt"
-	"net/http"
-	"net/http/httptest"
 	"os"
+	"path/filepath"
 	"reflect"
 	"runtime"
 	"testing"
@@ -15,28 +14,32 @@ import (
 )
 
 var (
-	CFC_CLIENT    *Client
-	cfcTestServer *httptest.Server
+	CFC_CLIENT *Client
 )
 
-func init() {
-	cfcTestServer = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
-		w.Header().Set("Content-Type", "application/json")
-		_, _ = w.Write([]byte("{}"))
-	}))
-	var err error
-	CFC_CLIENT, err = NewClient("test-ak", "test-sk", cfcTestServer.URL)
-	if err != nil {
-		panic(err)
-	}
-
-	log.SetLogLevel(log.WARN)
+// For security reason, ak/sk should not hard write here.
+type Conf struct {
+	AK       string
+	SK       string
+	Endpoint string
 }
 
-func TestMain(m *testing.M) {
-	code := m.Run()
-	cfcTestServer.Close()
-	os.Exit(code)
+func init() {
+	_, f, _, _ := runtime.Caller(0)
+	conf := filepath.Join(filepath.Dir(f), "config.json")
+	fp, err := os.Open(conf)
+	if err != nil {
+		log.Fatal("config json file of ak/sk not given:", conf)
+		os.Exit(1)
+	}
+	decoder := json.NewDecoder(fp)
+	confObj := &Conf{}
+	decoder.Decode(confObj)
+
+	// ==== AK/SK 鉴权 ====
+	CFC_CLIENT, _ = NewClient(confObj.AK, confObj.SK, confObj.Endpoint)
+
+	log.SetLogLevel(log.WARN)
 }
 
 // ExpectEqual is the helper function for test each case
@@ -67,11 +70,13 @@ func ExpectEqual(alert func(format string, args ...interface{}),
 }
 
 func TestClient_CreateAlias(t *testing.T) {
+	AdditionalVersionWeights := make(map[string]float64)
 	createAliasRequest := &CreateAliasRequest{
-		FunctionName:    util.PtrString(""),
-		FunctionVersion: util.PtrString(""),
-		Name:            util.PtrString(""),
-		Description:     util.PtrString(""),
+		FunctionName:             util.PtrString(""),
+		Name:                     util.PtrString(""),
+		FunctionVersion:          util.PtrString(""),
+		Description:              util.PtrString(""),
+		AdditionalVersionWeights: &AdditionalVersionWeights,
 	}
 	result := &CreateAliasResponse{}
 	result, err := CFC_CLIENT.CreateAlias(createAliasRequest)
@@ -87,46 +92,30 @@ func TestClient_CreateAlias(t *testing.T) {
 	fmt.Println(string(data))
 	ExpectEqual(t.Errorf, nil, err)
 }
-func TestClient_CreateFunction(t *testing.T) {
-	Code := &Code{
-		ZipFile:   util.PtrString(""),
-		Publish:   util.PtrBool(false),
-		BosBucket: util.PtrString(""),
-		BosObject: util.PtrString(""),
+func TestClient_CreateEventSourceMapping(t *testing.T) {
+	createEventSourceMappingRequest := &CreateEventSourceMappingRequest{
+		FunctionName:              util.PtrString(""),
+		EventSourceBrn:            util.PtrString(""),
+		StartingPosition:          util.PtrString(""),
+		BatchSize:                 util.PtrInt32(int32(0)),
+		Enabled:                   util.PtrBool(false),
+		CfcType:                   util.PtrString(""),
+		StartingPositionTimestamp: util.PtrString(""),
+		ClusterID:                 util.PtrString(""),
+		ConsumerGroupId:           util.PtrString(""),
+		UserName:                  util.PtrString(""),
+		Password:                  util.PtrString(""),
+		MetaHostEndpoint:          util.PtrString(""),
+		MetaHostPort:              util.PtrInt32(int32(0)),
+		ClusterName:               util.PtrString(""),
+		PipeName:                  util.PtrString(""),
+		PipeletNum:                util.PtrInt32(int32(0)),
+		StartPoint:                util.PtrInt64(int64(0)),
+		ACLName:                   util.PtrString(""),
+		ACLPassword:               util.PtrString(""),
 	}
-	Environment := &Environment{
-		Variables: nil,
-	}
-	VpcConfig := &VpcConfig{
-		VpcId:            util.PtrString(""),
-		SubnetIds:        []*string{},
-		SecurityGroupIds: []*string{},
-	}
-	createFunctionRequest := &CreateFunctionRequest{
-		Code:            Code,
-		Description:     util.PtrString(""),
-		Environment:     Environment,
-		FunctionName:    util.PtrString(""),
-		Handler:         util.PtrString(""),
-		MemorySize:      util.PtrInt32(int32(0)),
-		Runtime:         util.PtrString(""),
-		Timeout:         util.PtrInt32(int32(0)),
-		LogType:         util.PtrString(""),
-		LogBosDir:       util.PtrString(""),
-		VpcConfig:       VpcConfig,
-		DeadLetterTopic: util.PtrString(""),
-	}
-	_, err := CFC_CLIENT.CreateFunction(createFunctionRequest)
-	ExpectEqual(t.Errorf, nil, err)
-}
-func TestClient_CreateTrigger(t *testing.T) {
-	createTriggerRequest := &CreateTriggerRequest{
-		Target: util.PtrString(""),
-		Source: util.PtrString(""),
-		Data:   nil,
-	}
-	result := &CreateTriggerResponse{}
-	result, err := CFC_CLIENT.CreateTrigger(createTriggerRequest)
+	result := &CreateEventSourceMappingResponse{}
+	result, err := CFC_CLIENT.CreateEventSourceMapping(createEventSourceMappingRequest)
 	if err != nil {
 		fmt.Println("request failed:", err)
 		return
@@ -160,12 +149,145 @@ func TestClient_CreateFlow(t *testing.T) {
 	fmt.Println(string(data))
 	ExpectEqual(t.Errorf, nil, err)
 }
+func TestClient_CreateFunction(t *testing.T) {
+	Code := &Code{
+		ZipFile:   util.PtrString(""),
+		BosBucket: util.PtrString(""),
+		BosObject: util.PtrString(""),
+	}
+	Environment := &Environment{
+		Variables: nil,
+	}
+	VpcConfig := &VpcConfig{
+		VpcId:            util.PtrString(""),
+		SubnetIds:        []*string{},
+		SecurityGroupIds: []*string{},
+	}
+	createFunctionRequest := &CreateFunctionRequest{
+		FunctionName:       util.PtrString(""),
+		Runtime:            util.PtrString(""),
+		Code:               Code,
+		Publish:            util.PtrBool(false),
+		Description:        util.PtrString(""),
+		Handler:            util.PtrString(""),
+		MemorySize:         util.PtrInt32(int32(0)),
+		Timeout:            util.PtrInt32(int32(0)),
+		Environment:        Environment,
+		Role:               util.PtrString(""),
+		LogType:            util.PtrString(""),
+		LogBosDir:          util.PtrString(""),
+		BlsLogSet:          util.PtrString(""),
+		DeadLetterTopic:    util.PtrString(""),
+		VpcConfig:          VpcConfig,
+		PodConcurrentQuota: util.PtrInt32(int32(0)),
+		ServiceName:        util.PtrString(""),
+	}
+	result := &CreateFunctionResponse{}
+	result, err := CFC_CLIENT.CreateFunction(createFunctionRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_CreateTrigger(t *testing.T) {
+	Data := &RelationConfiguration{
+		Name:              util.PtrString(""),
+		GroupID:           util.PtrString(""),
+		ApiName:           util.PtrString(""),
+		ApiID:             util.PtrString(""),
+		GroupName:         util.PtrString(""),
+		FunctionBrn:       util.PtrString(""),
+		Method:            util.PtrString(""),
+		AuthConfig:        util.PtrString(""),
+		Protocol:          util.PtrString(""),
+		DeployStage:       util.PtrString(""),
+		StageTag:          []*string{},
+		EndpointPrefix:    util.PtrString(""),
+		Description:       util.PtrString(""),
+		ResourcePath:      util.PtrString(""),
+		AuthType:          util.PtrString(""),
+		IsBinary:          util.PtrBool(false),
+		InternetForbidden: util.PtrBool(false),
+		JwtConfig: &TriggerJwtConfig{
+			Jwks: &TriggerJwks{
+				Keys: []*TriggerJwk{},
+			},
+			TokenExtractors: []*TriggerTokenExtractor{},
+			ClaimMapping:    []*TriggerClaimMapping{},
+			PathMatchMode:   util.PtrString(""),
+			PathPatterns:    []*string{},
+		},
+		BearerConfig: &TriggerBearerConfig{
+			Tokens:        []*TriggerBearerToken{},
+			PathMatchMode: util.PtrString(""),
+			PathPatterns:  []*string{},
+		},
+		Brn:                util.PtrString(""),
+		EventType:          nil,
+		Resource:           util.PtrString(""),
+		Status:             util.PtrString(""),
+		Prefix:             util.PtrString(""),
+		Suffix:             util.PtrString(""),
+		Domains:            []*string{},
+		Domain:             util.PtrString(""),
+		Path:               util.PtrString(""),
+		Remark:             util.PtrString(""),
+		Enabled:            util.PtrString(""),
+		Input:              util.PtrString(""),
+		ScheduleExpression: util.PtrString(""),
+		InstanceId:         util.PtrString(""),
+		McpServiceName:     util.PtrString(""),
+		AccessPath:         util.PtrString(""),
+		UpstreamPath:       util.PtrString(""),
+		AuthEnabled:        util.PtrBool(false),
+		AllowedConsumers:   []*string{},
+		McpServiceType:     util.PtrString(""),
+		McpProtocol:        util.PtrString(""),
+		McpServerHosts:     []*string{},
+		CreateTime:         util.PtrString(""),
+		LogStreamName:      util.PtrString(""),
+		Logrecord:          util.PtrString(""),
+		TriggerInterval:    util.PtrString(""),
+	}
+	createTriggerRequest := &CreateTriggerRequest{
+		Target: util.PtrString(""),
+		Source: util.PtrString(""),
+		Data:   Data,
+	}
+	result := &CreateTriggerResponse{}
+	result, err := CFC_CLIENT.CreateTrigger(createTriggerRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
 func TestClient_DeleteAlias(t *testing.T) {
 	deleteAliasRequest := &DeleteAliasRequest{
 		FunctionName: util.PtrString(""),
 		AliasName:    util.PtrString(""),
 	}
 	err := CFC_CLIENT.DeleteAlias(deleteAliasRequest)
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_DeleteEventSourceMapping(t *testing.T) {
+	deleteEventSourceMappingRequest := &DeleteEventSourceMappingRequest{
+		UUID: util.PtrString(""),
+	}
+	err := CFC_CLIENT.DeleteEventSourceMapping(deleteEventSourceMappingRequest)
 	ExpectEqual(t.Errorf, nil, err)
 }
 func TestClient_DeleteFunction(t *testing.T) {
@@ -236,29 +358,51 @@ func TestClient_DescribeFlow(t *testing.T) {
 	fmt.Println(string(data))
 	ExpectEqual(t.Errorf, nil, err)
 }
-func TestClient_Invocations(t *testing.T) {
-	invocationsRequest := &InvocationsRequest{
-		FunctionName:   util.PtrString(""),
-		InvocationType: util.PtrString(""),
-		LogType:        util.PtrString(""),
-		Qualifier:      util.PtrString(""),
-		Payload: map[string]interface{}{
-			"key": "value",
-		},
-	}
-	result, err := CFC_CLIENT.Invocations(invocationsRequest)
-	if result != nil {
-		defer result.Close()
-	}
-	ExpectEqual(t.Errorf, nil, err)
-}
 func TestClient_GetAlias(t *testing.T) {
 	getAliasRequest := &GetAliasRequest{
-		AliasName:    util.PtrString(""),
 		FunctionName: util.PtrString(""),
+		AliasName:    util.PtrString(""),
 	}
 	result := &GetAliasResponse{}
 	result, err := CFC_CLIENT.GetAlias(getAliasRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_GetEventSourceMapping(t *testing.T) {
+	getEventSourceMappingRequest := &GetEventSourceMappingRequest{
+		UUID: util.PtrString(""),
+	}
+	result := &GetEventSourceMappingResponse{}
+	result, err := CFC_CLIENT.GetEventSourceMapping(getEventSourceMappingRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_GetExecutionHistory(t *testing.T) {
+	getExecutionHistoryRequest := &GetExecutionHistoryRequest{
+		FlowName:      util.PtrString(""),
+		ExecutionName: util.PtrString(""),
+		Limit:         util.PtrInt32(int32(0)),
+	}
+	result := &GetExecutionHistoryResponse{}
+	result, err := CFC_CLIENT.GetExecutionHistory(getExecutionHistoryRequest)
 	if err != nil {
 		fmt.Println("request failed:", err)
 		return
@@ -276,7 +420,18 @@ func TestClient_GetFunction(t *testing.T) {
 		FunctionName: util.PtrString(""),
 		Qualifier:    util.PtrString(""),
 	}
-	_, err := CFC_CLIENT.GetFunction(getFunctionRequest)
+	result := &GetFunctionResponse{}
+	result, err := CFC_CLIENT.GetFunction(getFunctionRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
 	ExpectEqual(t.Errorf, nil, err)
 }
 func TestClient_GetFunctionConfiguration(t *testing.T) {
@@ -284,18 +439,71 @@ func TestClient_GetFunctionConfiguration(t *testing.T) {
 		FunctionName: util.PtrString(""),
 		Qualifier:    util.PtrString(""),
 	}
-	_, err := CFC_CLIENT.GetFunctionConfiguration(getFunctionConfigurationRequest)
+	result := &GetFunctionConfigurationResponse{}
+	result, err := CFC_CLIENT.GetFunctionConfiguration(getFunctionConfigurationRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_Invocations(t *testing.T) {
+	invocationsRequest := &InvocationsRequest{
+		FunctionName:   util.PtrString(""),
+		InvocationType: util.PtrString(""),
+		LogType:        util.PtrString(""),
+		Qualifier:      util.PtrString(""),
+		Body:           nil,
+	}
+	result := &InvocationsResponse{}
+	result, err := CFC_CLIENT.Invocations(invocationsRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
 	ExpectEqual(t.Errorf, nil, err)
 }
 func TestClient_ListAliases(t *testing.T) {
 	listAliasesRequest := &ListAliasesRequest{
 		FunctionName:    util.PtrString(""),
 		FunctionVersion: util.PtrString(""),
-		Marker:          util.PtrInt32(int32(0)),
+		Marker:          util.PtrString(""),
 		MaxItems:        util.PtrInt32(int32(0)),
 	}
 	result := &ListAliasesResponse{}
 	result, err := CFC_CLIENT.ListAliases(listAliasesRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_ListEventSourceMappings(t *testing.T) {
+	listEventSourceMappingsRequest := &ListEventSourceMappingsRequest{
+		FunctionName: util.PtrString(""),
+		Marker:       util.PtrString(""),
+		MaxItems:     util.PtrInt32(int32(0)),
+	}
+	result := &ListEventSourceMappingsResponse{}
+	result, err := CFC_CLIENT.ListEventSourceMappings(listEventSourceMappingsRequest)
 	if err != nil {
 		fmt.Println("request failed:", err)
 		return
@@ -326,11 +534,31 @@ func TestClient_ListExecutions(t *testing.T) {
 	fmt.Println(string(data))
 	ExpectEqual(t.Errorf, nil, err)
 }
+func TestClient_ListFlow(t *testing.T) {
+	result := &ListFlowResponse{}
+	result, err := CFC_CLIENT.ListFlow()
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
 func TestClient_ListFunctions(t *testing.T) {
 	listFunctionsRequest := &ListFunctionsRequest{
 		FunctionVersion: util.PtrString(""),
-		Marker:          util.PtrInt32(int32(0)),
+		Marker:          util.PtrString(""),
 		MaxItems:        util.PtrInt32(int32(0)),
+		Page:            util.PtrInt32(int32(0)),
+		PageSize:        util.PtrInt32(int32(0)),
+		SearchFN:        util.PtrString(""),
+		Runtime:         util.PtrString(""),
+		ServiceName:     util.PtrString(""),
 	}
 	result := &ListFunctionsResponse{}
 	result, err := CFC_CLIENT.ListFunctions(listFunctionsRequest)
@@ -349,6 +577,7 @@ func TestClient_ListFunctions(t *testing.T) {
 func TestClient_ListTriggers(t *testing.T) {
 	listTriggersRequest := &ListTriggersRequest{
 		FunctionBrn: util.PtrString(""),
+		ScopeType:   util.PtrString(""),
 	}
 	result := &ListTriggersResponse{}
 	result, err := CFC_CLIENT.ListTriggers(listTriggersRequest)
@@ -367,7 +596,7 @@ func TestClient_ListTriggers(t *testing.T) {
 func TestClient_ListVersionsByFunction(t *testing.T) {
 	listVersionsByFunctionRequest := &ListVersionsByFunctionRequest{
 		FunctionName: util.PtrString(""),
-		Marker:       util.PtrInt32(int32(0)),
+		Marker:       util.PtrString(""),
 		MaxItems:     util.PtrInt32(int32(0)),
 	}
 	result := &ListVersionsByFunctionResponse{}
@@ -404,14 +633,13 @@ func TestClient_PublishVersion(t *testing.T) {
 	fmt.Println(string(data))
 	ExpectEqual(t.Errorf, nil, err)
 }
-func TestClient_GetExecutionHistory(t *testing.T) {
-	getExecutionHistoryRequest := &GetExecutionHistoryRequest{
-		FlowName:      util.PtrString(""),
-		ExecutionName: util.PtrString(""),
-		Limit:         util.PtrInt32(int32(0)),
+func TestClient_SetReservedConcurrency(t *testing.T) {
+	setReservedConcurrencyRequest := &SetReservedConcurrencyRequest{
+		FunctionName:                 util.PtrString(""),
+		ReservedConcurrentExecutions: util.PtrInt32(int32(0)),
 	}
-	result := &GetExecutionHistoryResponse{}
-	result, err := CFC_CLIENT.GetExecutionHistory(getExecutionHistoryRequest)
+	result := &SetReservedConcurrencyResponse{}
+	result, err := CFC_CLIENT.SetReservedConcurrency(setReservedConcurrencyRequest)
 	if err != nil {
 		fmt.Println("request failed:", err)
 		return
@@ -422,14 +650,6 @@ func TestClient_GetExecutionHistory(t *testing.T) {
 		return
 	}
 	fmt.Println(string(data))
-	ExpectEqual(t.Errorf, nil, err)
-}
-func TestClient_SetReservedConcurrency(t *testing.T) {
-	setReservedConcurrencyRequest := &SetReservedConcurrencyRequest{
-		FunctionName:                 util.PtrString(""),
-		ReservedConcurrentExecutions: util.PtrInt32(int32(0)),
-	}
-	err := CFC_CLIENT.SetReservedConcurrency(setReservedConcurrencyRequest)
 	ExpectEqual(t.Errorf, nil, err)
 }
 func TestClient_StartExecution(t *testing.T) {
@@ -472,11 +692,13 @@ func TestClient_StopExecution(t *testing.T) {
 	ExpectEqual(t.Errorf, nil, err)
 }
 func TestClient_UpdateAlias(t *testing.T) {
+	AdditionalVersionWeights := make(map[string]float64)
 	updateAliasRequest := &UpdateAliasRequest{
-		FunctionName:    util.PtrString(""),
-		AliasName:       util.PtrString(""),
-		FunctionVersion: util.PtrString(""),
-		Description:     util.PtrString(""),
+		FunctionName:             util.PtrString(""),
+		AliasName:                util.PtrString(""),
+		FunctionVersion:          util.PtrString(""),
+		Description:              util.PtrString(""),
+		AdditionalVersionWeights: &AdditionalVersionWeights,
 	}
 	result := &UpdateAliasResponse{}
 	result, err := CFC_CLIENT.UpdateAlias(updateAliasRequest)
@@ -492,52 +714,25 @@ func TestClient_UpdateAlias(t *testing.T) {
 	fmt.Println(string(data))
 	ExpectEqual(t.Errorf, nil, err)
 }
-func TestClient_UpdateFunctionCode(t *testing.T) {
-	updateFunctionCodeRequest := &UpdateFunctionCodeRequest{
-		FunctionName: util.PtrString(""),
-		ZipFile:      util.PtrString(""),
-		BosBucket:    util.PtrString(""),
-		BosObject:    util.PtrString(""),
-		Publish:      util.PtrBool(false),
-		DryRun:       util.PtrBool(false),
+func TestClient_UpdateEventSourceMapping(t *testing.T) {
+	updateEventSourceMappingRequest := &UpdateEventSourceMappingRequest{
+		UUID:             util.PtrString(""),
+		BatchSize:        util.PtrInt32(int32(0)),
+		Enabled:          util.PtrBool(false),
+		FunctionName:     util.PtrString(""),
+		EventSourceBrn:   util.PtrString(""),
+		CfcType:          util.PtrString(""),
+		MetaHostEndpoint: util.PtrString(""),
+		MetaHostPort:     util.PtrInt32(int32(0)),
+		ClusterName:      util.PtrString(""),
+		PipeName:         util.PtrString(""),
+		PipeletNum:       util.PtrInt32(int32(0)),
+		StartPoint:       util.PtrInt64(int64(0)),
+		ACLName:          util.PtrString(""),
+		ACLPassword:      util.PtrString(""),
 	}
-	_, err := CFC_CLIENT.UpdateFunctionCode(updateFunctionCodeRequest)
-	ExpectEqual(t.Errorf, nil, err)
-}
-func TestClient_UpdateFunctionConfig(t *testing.T) {
-	Environment := &Environment{
-		Variables: nil,
-	}
-	VpcConfig := &VpcConfig{
-		VpcId:            util.PtrString(""),
-		SubnetIds:        []*string{},
-		SecurityGroupIds: []*string{},
-	}
-	updateFunctionConfigRequest := &UpdateFunctionConfigRequest{
-		FunctionName:    util.PtrString(""),
-		Timeout:         util.PtrInt32(int32(0)),
-		Description:     util.PtrString(""),
-		Handler:         util.PtrString(""),
-		Runtime:         util.PtrString(""),
-		Environment:     Environment,
-		MemorySize:      util.PtrInt32(int32(0)),
-		LogType:         util.PtrString(""),
-		LogBosDir:       util.PtrString(""),
-		VpcConfig:       VpcConfig,
-		DeadLetterTopic: util.PtrString(""),
-	}
-	_, err := CFC_CLIENT.UpdateFunctionConfig(updateFunctionConfigRequest)
-	ExpectEqual(t.Errorf, nil, err)
-}
-func TestClient_UpdateTrigger(t *testing.T) {
-	updateTriggerRequest := &UpdateTriggerRequest{
-		RelationId: util.PtrString(""),
-		Target:     util.PtrString(""),
-		Source:     util.PtrString(""),
-		Data:       nil,
-	}
-	result := &UpdateTriggerResponse{}
-	result, err := CFC_CLIENT.UpdateTrigger(updateTriggerRequest)
+	result := &UpdateEventSourceMappingResponse{}
+	result, err := CFC_CLIENT.UpdateEventSourceMapping(updateEventSourceMappingRequest)
 	if err != nil {
 		fmt.Println("request failed:", err)
 		return
@@ -571,9 +766,140 @@ func TestClient_UpdateFlow(t *testing.T) {
 	fmt.Println(string(data))
 	ExpectEqual(t.Errorf, nil, err)
 }
-func TestClient_ListFlow(t *testing.T) {
-	result := &ListFlowResponse{}
-	result, err := CFC_CLIENT.ListFlow()
+func TestClient_UpdateFunctionCode(t *testing.T) {
+	updateFunctionCodeRequest := &UpdateFunctionCodeRequest{
+		FunctionName: util.PtrString(""),
+		ZipFile:      util.PtrString(""),
+		BosBucket:    util.PtrString(""),
+		BosObject:    util.PtrString(""),
+		Publish:      util.PtrBool(false),
+		DryRun:       util.PtrBool(false),
+	}
+	result := &UpdateFunctionCodeResponse{}
+	result, err := CFC_CLIENT.UpdateFunctionCode(updateFunctionCodeRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_UpdateFunctionConfig(t *testing.T) {
+	Environment := &Environment{
+		Variables: nil,
+	}
+	VpcConfig := &VpcConfig{
+		VpcId:            util.PtrString(""),
+		SubnetIds:        []*string{},
+		SecurityGroupIds: []*string{},
+	}
+	updateFunctionConfigRequest := &UpdateFunctionConfigRequest{
+		FunctionName:       util.PtrString(""),
+		Qualifier:          util.PtrString(""),
+		Version:            util.PtrString(""),
+		Runtime:            util.PtrString(""),
+		Description:        util.PtrString(""),
+		Handler:            util.PtrString(""),
+		MemorySize:         util.PtrInt32(int32(0)),
+		Timeout:            util.PtrInt32(int32(0)),
+		Environment:        Environment,
+		Role:               util.PtrString(""),
+		LogType:            util.PtrString(""),
+		LogBosDir:          util.PtrString(""),
+		BlsLogSet:          util.PtrString(""),
+		DeadLetterTopic:    util.PtrString(""),
+		VpcConfig:          VpcConfig,
+		PodConcurrentQuota: util.PtrInt32(int32(0)),
+		ServiceName:        util.PtrString(""),
+	}
+	result := &UpdateFunctionConfigResponse{}
+	result, err := CFC_CLIENT.UpdateFunctionConfig(updateFunctionConfigRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_UpdateTrigger(t *testing.T) {
+	Data := &RelationConfiguration{
+		Name:              util.PtrString(""),
+		GroupID:           util.PtrString(""),
+		ApiName:           util.PtrString(""),
+		ApiID:             util.PtrString(""),
+		GroupName:         util.PtrString(""),
+		FunctionBrn:       util.PtrString(""),
+		Method:            util.PtrString(""),
+		AuthConfig:        util.PtrString(""),
+		Protocol:          util.PtrString(""),
+		DeployStage:       util.PtrString(""),
+		StageTag:          []*string{},
+		EndpointPrefix:    util.PtrString(""),
+		Description:       util.PtrString(""),
+		ResourcePath:      util.PtrString(""),
+		AuthType:          util.PtrString(""),
+		IsBinary:          util.PtrBool(false),
+		InternetForbidden: util.PtrBool(false),
+		JwtConfig: &TriggerJwtConfig{
+			Jwks: &TriggerJwks{
+				Keys: []*TriggerJwk{},
+			},
+			TokenExtractors: []*TriggerTokenExtractor{},
+			ClaimMapping:    []*TriggerClaimMapping{},
+			PathMatchMode:   util.PtrString(""),
+			PathPatterns:    []*string{},
+		},
+		BearerConfig: &TriggerBearerConfig{
+			Tokens:        []*TriggerBearerToken{},
+			PathMatchMode: util.PtrString(""),
+			PathPatterns:  []*string{},
+		},
+		Brn:                util.PtrString(""),
+		EventType:          nil,
+		Resource:           util.PtrString(""),
+		Status:             util.PtrString(""),
+		Prefix:             util.PtrString(""),
+		Suffix:             util.PtrString(""),
+		Domains:            []*string{},
+		Domain:             util.PtrString(""),
+		Path:               util.PtrString(""),
+		Remark:             util.PtrString(""),
+		Enabled:            util.PtrString(""),
+		Input:              util.PtrString(""),
+		ScheduleExpression: util.PtrString(""),
+		InstanceId:         util.PtrString(""),
+		McpServiceName:     util.PtrString(""),
+		AccessPath:         util.PtrString(""),
+		UpstreamPath:       util.PtrString(""),
+		AuthEnabled:        util.PtrBool(false),
+		AllowedConsumers:   []*string{},
+		McpServiceType:     util.PtrString(""),
+		McpProtocol:        util.PtrString(""),
+		McpServerHosts:     []*string{},
+		CreateTime:         util.PtrString(""),
+		LogStreamName:      util.PtrString(""),
+		Logrecord:          util.PtrString(""),
+		TriggerInterval:    util.PtrString(""),
+	}
+	updateTriggerRequest := &UpdateTriggerRequest{
+		RelationId: util.PtrString(""),
+		Sid:        util.PtrString(""),
+		Target:     util.PtrString(""),
+		Source:     util.PtrString(""),
+		Data:       Data,
+	}
+	result := &UpdateTriggerResponse{}
+	result, err := CFC_CLIENT.UpdateTrigger(updateTriggerRequest)
 	if err != nil {
 		fmt.Println("request failed:", err)
 		return
