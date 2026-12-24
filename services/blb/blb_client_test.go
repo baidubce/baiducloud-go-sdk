@@ -553,7 +553,7 @@ func TestClient_CreateBlbHttpsListener(t *testing.T) {
 		KeepSession:                util.PtrBool(false),
 		KeepSessionType:            util.PtrString(""),
 		KeepSessionDuration:        util.PtrInt32(int32(0)),
-		KeepSessionCookieName:      util.PtrInt32(int32(0)),
+		KeepSessionCookieName:      util.PtrString(""),
 		XForwardFor:                util.PtrBool(false),
 		XForwardedProto:            util.PtrBool(false),
 		AdditionalAttributes:       AdditionalAttributes,

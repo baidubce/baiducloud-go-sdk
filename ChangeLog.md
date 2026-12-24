@@ -1,3 +1,6 @@
+2026-12-24 Version: v0.0.203
+- 涉及产品: BLB，keepSessionCookieName字段类型由integer改为string
+
 2026-12-24 Version: v0.0.202
 - 涉及产品: AIHC，新增服务创建查询升级扩缩容删除接口
 - 涉及产品: AIHC，新增Pod列表日志终端及流量管理接口
