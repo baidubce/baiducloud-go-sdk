@@ -2,13 +2,12 @@ package kmssample
 
 import (
 	"fmt"
-
 	"github.com/baidubce/baiducloud-go-sdk/core/util"
 	"github.com/baidubce/baiducloud-go-sdk/services/kms"
 )
 
 func ImportAsymmetricKey() {
-	endpoint := kms.DEFAULT_ENDPOINT
+	endpoint := "Your Endpoint"
 
 	// ==== AK/SK 鉴权 ====
 	ak, sk := "Your Ak", "Your Sk"
@@ -19,15 +18,23 @@ func ImportAsymmetricKey() {
 		return
 	}
 	importAsymmetricKeyRequest := &kms.ImportAsymmetricKeyRequest{
-		KeyId:                     util.PtrString("Your Key ID"),
-		ImportToken:               util.PtrString("Your Import Token"),
-		EncryptedKeyEncryptionKey: util.PtrString("Your Wrapped Key"),
-		AsymmetricKeySpec:         util.PtrString("SM2_256"),
-		AsymmetricKeyUsage:        util.PtrString("ENCRYPT_DECRYPT"),
-		EncryptedSm2Key: &kms.EncryptedSm2Key{
-			PublicKeyDer:        util.PtrString("Your Base64 Public Key DER"),
-			EncryptedPrivateKey: util.PtrString("Your Encrypted Private Key"),
-		},
+		Action:                             util.PtrString(""),
+		KeyId:                              util.PtrString(""),
+		ImportToken:                        util.PtrString(""),
+		EncryptedKeyEncryptionKey:          util.PtrString(""),
+		AsymmetricKeySpec:                  util.PtrString(""),
+		AsymmetricKeyUsage:                 util.PtrString(""),
+		EncryptedRsaKey:                    nil,
+		EncryptedRsaKeyPublicKeyDer:        util.PtrString(""),
+		EncryptedRsaKeyEncryptedD:          util.PtrString(""),
+		EncryptedRsaKeyEncryptedP:          util.PtrString(""),
+		EncryptedRsaKeyEncryptedQ:          util.PtrString(""),
+		EncryptedRsaKeyEncryptedDp:         util.PtrString(""),
+		EncryptedRsaKeyEncryptedDq:         util.PtrString(""),
+		EncryptedRsaKeyEncryptedQinv:       util.PtrString(""),
+		EncryptedSm2Key:                    nil,
+		EncryptedSm2KeyPublicKeyDer:        util.PtrString(""),
+		EncryptedSm2KeyEncryptedPrivateKey: util.PtrString(""),
 	}
 	err = client.ImportAsymmetricKey(importAsymmetricKeyRequest)
 	if err != nil {

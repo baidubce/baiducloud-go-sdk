@@ -2,13 +2,12 @@ package kmssample
 
 import (
 	"fmt"
-
 	"github.com/baidubce/baiducloud-go-sdk/core/util"
 	"github.com/baidubce/baiducloud-go-sdk/services/kms"
 )
 
 func ImportKey() {
-	endpoint := kms.DEFAULT_ENDPOINT
+	endpoint := "Your Endpoint"
 
 	// ==== AK/SK 鉴权 ====
 	ak, sk := "Your Ak", "Your Sk"
@@ -19,11 +18,12 @@ func ImportKey() {
 		return
 	}
 	importKeyRequest := &kms.ImportKeyRequest{
-		KeyId:        util.PtrString("Your Key ID"),
-		ImportToken:  util.PtrString("Your Import Token"),
-		EncryptedKey: util.PtrString("Your Encrypted Key"),
-		KeySpec:      util.PtrString("AES_256"),
-		KeyUsage:     util.PtrString("ENCRYPT_DECRYPT"),
+		Action:       util.PtrString(""),
+		KeyId:        util.PtrString(""),
+		ImportToken:  util.PtrString(""),
+		EncryptedKey: util.PtrString(""),
+		KeySpec:      util.PtrString(""),
+		KeyUsage:     util.PtrString(""),
 	}
 	err = client.ImportKey(importKeyRequest)
 	if err != nil {

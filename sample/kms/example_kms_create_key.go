@@ -3,13 +3,12 @@ package kmssample
 import (
 	"encoding/json"
 	"fmt"
-
 	"github.com/baidubce/baiducloud-go-sdk/core/util"
 	"github.com/baidubce/baiducloud-go-sdk/services/kms"
 )
 
 func CreateKey() {
-	endpoint := kms.DEFAULT_ENDPOINT
+	endpoint := "Your Endpoint"
 
 	// ==== AK/SK 鉴权 ====
 	ak, sk := "Your Ak", "Your Sk"
@@ -20,11 +19,13 @@ func CreateKey() {
 		return
 	}
 	createKeyRequest := &kms.CreateKeyRequest{
-		KeySpec:     util.PtrString("AES_256"),
-		ProtectedBy: util.PtrString("HSM"),
-		Origin:      util.PtrString("BAIDU_KMS"),
-		KeyUsage:    util.PtrString("ENCRYPT_DECRYPT"),
-		Description: util.PtrString("example"),
+		Action:      util.PtrString(""),
+		KeySpec:     util.PtrString(""),
+		ProtectedBy: util.PtrString(""),
+		Origin:      util.PtrString(""),
+		Description: util.PtrString(""),
+		KeyUsage:    util.PtrString(""),
+		RotateCycle: util.PtrInt32(int32(0)),
 	}
 	result, err := client.CreateKey(createKeyRequest)
 	if err != nil {

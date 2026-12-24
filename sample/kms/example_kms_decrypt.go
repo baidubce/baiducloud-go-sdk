@@ -1,14 +1,14 @@
 package kmssample
 
 import (
+	"encoding/json"
 	"fmt"
-
 	"github.com/baidubce/baiducloud-go-sdk/core/util"
 	"github.com/baidubce/baiducloud-go-sdk/services/kms"
 )
 
 func Decrypt() {
-	endpoint := kms.DEFAULT_ENDPOINT
+	endpoint := "Your Endpoint"
 
 	// ==== AK/SK 鉴权 ====
 	ak, sk := "Your Ak", "Your Sk"
@@ -19,9 +19,10 @@ func Decrypt() {
 		return
 	}
 	decryptRequest := &kms.DecryptRequest{
-		KeyId:         util.PtrString("Your Key ID"),
-		Ciphertext:    util.PtrString("Your Base64 Ciphertext"),
-		AlgorithmMode: util.PtrString("GCM"),
+		Action:        util.PtrString(""),
+		KeyId:         util.PtrString(""),
+		Ciphertext:    util.PtrString(""),
+		AlgorithmMode: util.PtrString(""),
 	}
 	result, err := client.Decrypt(decryptRequest)
 	if err != nil {
@@ -29,5 +30,10 @@ func Decrypt() {
 		fmt.Println("request failed:", err)
 		return
 	}
-	fmt.Println("decrypted:", result.Plaintext != nil)
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
 }

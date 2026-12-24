@@ -3,13 +3,12 @@ package kmssample
 import (
 	"encoding/json"
 	"fmt"
-
 	"github.com/baidubce/baiducloud-go-sdk/core/util"
 	"github.com/baidubce/baiducloud-go-sdk/services/kms"
 )
 
 func EnableRotation() {
-	endpoint := kms.DEFAULT_ENDPOINT
+	endpoint := "Your Endpoint"
 
 	// ==== AK/SK 鉴权 ====
 	ak, sk := "Your Ak", "Your Sk"
@@ -20,8 +19,9 @@ func EnableRotation() {
 		return
 	}
 	enableRotationRequest := &kms.EnableRotationRequest{
-		KeyId:       util.PtrString("Your Key ID"),
-		RotateCycle: util.PtrInt32(30),
+		Action:      util.PtrString(""),
+		KeyId:       util.PtrString(""),
+		RotateCycle: util.PtrInt32(int32(0)),
 	}
 	result, err := client.EnableRotation(enableRotationRequest)
 	if err != nil {

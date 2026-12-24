@@ -1,14 +1,14 @@
 package kmssample
 
 import (
+	"encoding/json"
 	"fmt"
-
 	"github.com/baidubce/baiducloud-go-sdk/core/util"
 	"github.com/baidubce/baiducloud-go-sdk/services/kms"
 )
 
 func GetParametersForImport() {
-	endpoint := kms.DEFAULT_ENDPOINT
+	endpoint := "Your Endpoint"
 
 	// ==== AK/SK 鉴权 ====
 	ak, sk := "Your Ak", "Your Sk"
@@ -19,10 +19,11 @@ func GetParametersForImport() {
 		return
 	}
 	getParametersForImportRequest := &kms.GetParametersForImportRequest{
-		KeyId:             util.PtrString("Your Key ID"),
-		WrappingAlgorithm: util.PtrString("RSAES_PKCS1_V1_5"),
-		WrappingKeySpec:   util.PtrString("RSA_2048"),
-		PublicKeyEncoding: util.PtrString("BASE64"),
+		Action:            util.PtrString(""),
+		KeyId:             util.PtrString(""),
+		WrappingAlgorithm: util.PtrString(""),
+		WrappingKeySpec:   util.PtrString(""),
+		PublicKeyEncoding: util.PtrString(""),
 	}
 	result, err := client.GetParametersForImport(getParametersForImportRequest)
 	if err != nil {
@@ -30,5 +31,10 @@ func GetParametersForImport() {
 		fmt.Println("request failed:", err)
 		return
 	}
-	fmt.Println("import token valid until:", util.StringValue(result.TokenValidTill))
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
 }

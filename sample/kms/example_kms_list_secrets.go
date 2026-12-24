@@ -1,14 +1,14 @@
 package kmssample
 
 import (
+	"encoding/json"
 	"fmt"
-
 	"github.com/baidubce/baiducloud-go-sdk/core/util"
 	"github.com/baidubce/baiducloud-go-sdk/services/kms"
 )
 
 func ListSecrets() {
-	endpoint := kms.DEFAULT_ENDPOINT
+	endpoint := "Your Endpoint"
 
 	// ==== AK/SK 鉴权 ====
 	ak, sk := "Your Ak", "Your Sk"
@@ -19,12 +19,12 @@ func ListSecrets() {
 		return
 	}
 	listSecretsRequest := &kms.ListSecretsRequest{
-		PageNo:   util.PtrInt32(1),
-		PageSize: util.PtrInt32(10),
-		Filters: []*kms.SecretFilter{{
-			KeywordType: util.PtrString("SecretType"),
-			Keyword:     []*string{util.PtrString("Generic")},
-		}},
+		Action:             util.PtrString(""),
+		PageNo:             util.PtrInt32(int32(0)),
+		PageSize:           util.PtrInt32(int32(0)),
+		Filters:            []*interface{}{},
+		FiltersKeywordType: util.PtrString(""),
+		FiltersKeyword:     []*string{},
 	}
 	result, err := client.ListSecrets(listSecretsRequest)
 	if err != nil {
@@ -32,5 +32,10 @@ func ListSecrets() {
 		fmt.Println("request failed:", err)
 		return
 	}
-	fmt.Println("secrets on this page:", len(result.SecretsList))
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
 }

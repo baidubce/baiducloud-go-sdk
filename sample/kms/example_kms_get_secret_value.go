@@ -1,14 +1,14 @@
 package kmssample
 
 import (
+	"encoding/json"
 	"fmt"
-
 	"github.com/baidubce/baiducloud-go-sdk/core/util"
 	"github.com/baidubce/baiducloud-go-sdk/services/kms"
 )
 
 func GetSecretValue() {
-	endpoint := kms.DEFAULT_ENDPOINT
+	endpoint := "Your Endpoint"
 
 	// ==== AK/SK 鉴权 ====
 	ak, sk := "Your Ak", "Your Sk"
@@ -19,8 +19,10 @@ func GetSecretValue() {
 		return
 	}
 	getSecretValueRequest := &kms.GetSecretValueRequest{
-		SecretId:      util.PtrString("Your Secret ID"),
-		SecretVersion: util.PtrString("v1"),
+		Action:        util.PtrString(""),
+		SecretId:      util.PtrString(""),
+		SecretVersion: util.PtrString(""),
+		SecretStage:   util.PtrString(""),
 	}
 	result, err := client.GetSecretValue(getSecretValueRequest)
 	if err != nil {
@@ -28,5 +30,10 @@ func GetSecretValue() {
 		fmt.Println("request failed:", err)
 		return
 	}
-	fmt.Println("received secret version:", util.StringValue(result.SecretVersion))
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
 }
