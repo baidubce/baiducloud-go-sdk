@@ -69,6 +69,55 @@ func ExpectEqual(alert func(format string, args ...interface{}),
 	return true
 }
 
+func TestClient_CustomRuleList(t *testing.T) {
+	customRuleListRequest := &CustomRuleListRequest{
+		PageNo:    util.PtrInt32(int32(0)),
+		PageSize:  util.PtrInt32(int32(0)),
+		Action:    util.PtrString(""),
+		WafSwitch: util.PtrInt32(int32(0)),
+		Subdomain: []*string{},
+		RuleID:    util.PtrString(""),
+		RuleName:  util.PtrString(""),
+	}
+	result := &CustomRuleListResponse{}
+	result, err := WAF_CLIENT.CustomRuleList(customRuleListRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_DomainList(t *testing.T) {
+	domainListRequest := &DomainListRequest{
+		PageNo:        util.PtrInt32(int32(0)),
+		PageSize:      util.PtrInt32(int32(0)),
+		WafType:       util.PtrString(""),
+		InstanceName:  util.PtrString(""),
+		InstanceID:    util.PtrString(""),
+		Subdomain:     util.PtrString(""),
+		DefenseSwitch: util.PtrInt32(int32(0)),
+		HcStatus:      util.PtrInt32(int32(0)),
+	}
+	result := &DomainListResponse{}
+	result, err := WAF_CLIENT.DomainList(domainListRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
 func TestClient_InstanceList(t *testing.T) {
 	instanceListRequest := &InstanceListRequest{
 		Domain:       util.PtrString(""),
@@ -81,6 +130,29 @@ func TestClient_InstanceList(t *testing.T) {
 	}
 	result := &InstanceListResponse{}
 	result, err := WAF_CLIENT.InstanceList(instanceListRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_WhiteRuleList(t *testing.T) {
+	whiteRuleListRequest := &WhiteRuleListRequest{
+		PageNo:    util.PtrInt32(int32(0)),
+		PageSize:  util.PtrInt32(int32(0)),
+		WafSwitch: util.PtrInt32(int32(0)),
+		Subdomain: []*string{},
+		RuleID:    util.PtrString(""),
+		RuleName:  util.PtrString(""),
+	}
+	result := &WhiteRuleListResponse{}
+	result, err := WAF_CLIENT.WhiteRuleList(whiteRuleListRequest)
 	if err != nil {
 		fmt.Println("request failed:", err)
 		return
