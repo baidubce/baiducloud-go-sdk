@@ -104,7 +104,7 @@ func getDescribeInstanceGroupUri() string {
 func getDescribeInstanceGroupsUri() string {
 	return bce.URI_PREFIX + CONSTANT_V3 + bce.URI_PREFIX + CONSTANT_BCM
 }
-func getDescribeMetricCatalogsUri(Locale string) string {
+func getDescribeMetricCatalogsUri() string {
 	return bce.URI_PREFIX + CONSTANT_V3 + bce.URI_PREFIX + CONSTANT_BCM
 }
 func getDescribeMetricDataUri(Action string) string {
@@ -125,7 +125,7 @@ func getDescribeNotifyTemplatesUri() string {
 func getDescribeReceiversUri() string {
 	return bce.URI_PREFIX + CONSTANT_V3 + bce.URI_PREFIX + CONSTANT_BCM
 }
-func getDescribeResourceCatalogsUri(Locale string) string {
+func getDescribeResourceCatalogsUri() string {
 	return bce.URI_PREFIX + CONSTANT_V3 + bce.URI_PREFIX + CONSTANT_BCM
 }
 func getDescribeSystemTemplateRulesUri() string {

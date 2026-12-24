@@ -606,10 +606,6 @@ func TestClient_DescribeMetricCatalogs(t *testing.T) {
 		ResourceType:        util.PtrString(""),
 		Catalog:             util.PtrString(""),
 		Filters:             []*MetricFilter{},
-		FiltersKey:          util.PtrString(""),
-		FiltersOp:           util.PtrString(""),
-		FiltersValue:        util.PtrString(""),
-		FiltersValues:       []*string{},
 		IncludingDimensions: []*string{},
 		ExcludingDimensions: []*string{},
 	}

@@ -24,10 +24,6 @@ func DescribeMetricCatalogs() {
 		ResourceType:        util.PtrString(""),
 		Catalog:             util.PtrString(""),
 		Filters:             []*bcm.MetricFilter{},
-		FiltersKey:          util.PtrString(""),
-		FiltersOp:           util.PtrString(""),
-		FiltersValue:        util.PtrString(""),
-		FiltersValues:       []*string{},
 		IncludingDimensions: []*string{},
 		ExcludingDimensions: []*string{},
 	}
