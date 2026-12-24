@@ -1,3 +1,8 @@
+2026-12-24 Version: v0.0.201
+- 涉及产品: BCM，指标目录locale改由query参数传入
+- 涉及产品: BCM，资源目录locale改由query参数传入
+- 涉及产品: BCM，移除指标目录path与filters字段
+
 2026-12-24 Version: v0.0.200
 - 涉及产品: CFC，函数接口新增配置与代码等字段
 - 涉及产品: CFC，触发器接口新增鉴权与MCP等字段

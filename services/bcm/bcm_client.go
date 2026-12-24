@@ -572,9 +572,10 @@ func (c *Client) DescribeMetricCatalogs(request *DescribeMetricCatalogsRequest) 
 	result := &DescribeMetricCatalogsResponse{}
 	err := bce.NewRequestBuilder(c).
 		WithMethod(http.POST).
-		WithURL(getDescribeMetricCatalogsUri(util.StringValue(request.Locale))).
+		WithURL(getDescribeMetricCatalogsUri()).
 		WithQueryParamFilter("action", "DescribeMetricCatalogs").
 		WithQueryParamFilter("locale", "zh-cn").
+		WithQueryParamFilter("locale", util.StringValue(request.Locale)).
 		WithBody(request).
 		WithResult(result).
 		Do()
@@ -734,9 +735,10 @@ func (c *Client) DescribeResourceCatalogs(request *DescribeResourceCatalogsReque
 	result := &DescribeResourceCatalogsResponse{}
 	err := bce.NewRequestBuilder(c).
 		WithMethod(http.POST).
-		WithURL(getDescribeResourceCatalogsUri(util.StringValue(request.Locale))).
+		WithURL(getDescribeResourceCatalogsUri()).
 		WithQueryParamFilter("action", "DescribeResourceCatalogs").
 		WithQueryParamFilter("locale", "zh-cn").
+		WithQueryParamFilter("locale", util.StringValue(request.Locale)).
 		WithResult(result).
 		Do()
 	if err != nil {
