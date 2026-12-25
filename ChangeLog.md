@@ -1,3 +1,6 @@
+2026-12-25 Version: v0.0.209
+- 涉及产品: KMS，SDK版本更新
+
 2026-12-25 Version: v0.0.208
 - 涉及产品: KMS，各接口删除query.action字段
 - 涉及产品: KMS，listSecrets关键字筛选字段调整
