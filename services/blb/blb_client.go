@@ -1543,7 +1543,6 @@ func (c *Client) DescribeServices(request *DescribeServicesRequest) (*DescribeSe
 	err := bce.NewRequestBuilder(c).
 		WithMethod(http.GET).
 		WithURL(getDescribeServicesUri(VERSION_V1)).
-		WithQueryParamFilter("maxKeys", "1").
 		WithQueryParamFilter("marker", util.StringValue(request.Marker)).
 		WithQueryParamFilter("maxKeys", util.Int32Value(request.MaxKeys)).
 		WithResult(result).
