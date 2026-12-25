@@ -8,6 +8,72 @@ import (
 
 const ()
 
+// CheckAuxiliaryIPCIDR
+//
+// PARAMS:
+//   - request: the arguments to CheckAuxiliaryIPCIDR
+//
+// RETURNS:
+//   - CheckAuxiliaryIPCIDRResponse: The return type of the CheckAuxiliaryIPCIDR interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) CheckAuxiliaryIPCIDR(request *CheckAuxiliaryIPCIDRRequest) (*CheckAuxiliaryIPCIDRResponse, error) {
+	result := &CheckAuxiliaryIPCIDRResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.POST).
+		WithURL(getCheckAuxiliaryIPCIDRUri()).
+		WithBody(request).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// CheckClusterIPCIDR
+//
+// PARAMS:
+//   - request: the arguments to CheckClusterIPCIDR
+//
+// RETURNS:
+//   - CheckClusterIPCIDRResponse: The return type of the CheckClusterIPCIDR interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) CheckClusterIPCIDR(request *CheckClusterIPCIDRRequest) (*CheckClusterIPCIDRResponse, error) {
+	result := &CheckClusterIPCIDRResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.POST).
+		WithURL(getCheckClusterIPCIDRUri()).
+		WithBody(request).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// CheckContainerNetworkCIDR
+//
+// PARAMS:
+//   - request: the arguments to CheckContainerNetworkCIDR
+//
+// RETURNS:
+//   - CheckContainerNetworkCIDRResponse: The return type of the CheckContainerNetworkCIDR interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) CheckContainerNetworkCIDR(request *CheckContainerNetworkCIDRRequest) (*CheckContainerNetworkCIDRResponse, error) {
+	result := &CheckContainerNetworkCIDRResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.POST).
+		WithURL(getCheckContainerNetworkCIDRUri()).
+		WithBody(request).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
 // CreateAShrinkingNodeGroupTaskV2
 //
 // PARAMS:
@@ -389,6 +455,50 @@ func (c *Client) QueryTheConfigurationOfAutoscalerV2(request *QueryTheConfigurat
 	err := bce.NewRequestBuilder(c).
 		WithMethod(http.GET).
 		WithURL(getQueryTheConfigurationOfAutoscalerV2Uri(util.StringValue(request.ClusterID))).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// RecommendClusterIPCIDR
+//
+// PARAMS:
+//   - request: the arguments to RecommendClusterIPCIDR
+//
+// RETURNS:
+//   - RecommendClusterIPCIDRResponse: The return type of the RecommendClusterIPCIDR interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) RecommendClusterIPCIDR(request *RecommendClusterIPCIDRRequest) (*RecommendClusterIPCIDRResponse, error) {
+	result := &RecommendClusterIPCIDRResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.POST).
+		WithURL(getRecommendClusterIPCIDRUri()).
+		WithBody(request).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// RecommendContainerCIDR
+//
+// PARAMS:
+//   - request: the arguments to RecommendContainerCIDR
+//
+// RETURNS:
+//   - RecommendContainerCIDRResponse: The return type of the RecommendContainerCIDR interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) RecommendContainerCIDR(request *RecommendContainerCIDRRequest) (*RecommendContainerCIDRResponse, error) {
+	result := &RecommendContainerCIDRResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.POST).
+		WithURL(getRecommendContainerCIDRUri()).
+		WithBody(request).
 		WithResult(result).
 		Do()
 	if err != nil {

@@ -23,8 +23,8 @@ func UpdateNodeAttributesV2() {
 	updateNodeAttributesV2Request := &cce.UpdateNodeAttributesV2Request{
 		ClusterID:           util.PtrString(""),
 		InstanceID:          util.PtrString(""),
-		Labels:              nil,
-		Annotations:         nil,
+		Labels:              &Labels,
+		Annotations:         &Annotations,
 		Taints:              []*cce.Taint{},
 		CceInstancePriority: util.PtrInt32(int32(0)),
 	}

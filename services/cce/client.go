@@ -9,10 +9,6 @@ const (
 
 	CONSTANT_V2 = "v2"
 
-	CONSTANT_EVENT = "event"
-
-	CONSTANT_INSTANCE = "instance"
-
 	CONSTANT_CLUSTER = "cluster"
 
 	CONSTANT_INSTANCEGROUPS = "instancegroups"
@@ -29,15 +25,19 @@ const (
 
 	CONSTANT_AUTOSCALER = "autoscaler"
 
-	CONSTANT_TASK = "task"
+	CONSTANT_NET = "net"
 
-	CONSTANT_SCALEUP = "scaleup"
+	CONSTANT_RECOMMEND_CLUSTERIP_CIDR = "recommend_clusterip_cidr"
+
+	CONSTANT_RECOMMEND_CONTAINER_CIDR = "recommend_container_cidr"
 
 	CONSTANT_REPLICAS = "replicas"
 
+	CONSTANT_TASKS = "tasks"
+
 	CONSTANT_INSTANCES = "instances"
 
-	CONSTANT_TASKS = "tasks"
+	CONSTANT_CHECK_CLUSTERIP_CIDR = "check_clusterip_cidr"
 
 	CONSTANT_SYNC = "sync"
 
@@ -50,6 +50,18 @@ const (
 	CONSTANT_V1 = "v1"
 
 	CONSTANT_MACHINE_SPECS = "machine-specs"
+
+	CONSTANT_INSTANCE = "instance"
+
+	CONSTANT_EVENT = "event"
+
+	CONSTANT_CHECK_AUXILIARYIP_CIDR = "check_auxiliaryip_cidr"
+
+	CONSTANT_TASK = "task"
+
+	CONSTANT_SCALEUP = "scaleup"
+
+	CONSTANT_CHECK_CONTAINER_NETWORK_CIDR = "check_container_network_cidr"
 
 	CONSTANT_SCALEDOWN = "scaledown"
 )
@@ -70,6 +82,15 @@ func NewClient(ak, sk, endPoint string) (*Client, error) {
 	return &Client{client}, nil
 }
 
+func getCheckAuxiliaryIPCIDRUri() string {
+	return bce.URI_PREFIX + CONSTANT_V2 + bce.URI_PREFIX + CONSTANT_NET + bce.URI_PREFIX + CONSTANT_CHECK_AUXILIARYIP_CIDR
+}
+func getCheckClusterIPCIDRUri() string {
+	return bce.URI_PREFIX + CONSTANT_V2 + bce.URI_PREFIX + CONSTANT_NET + bce.URI_PREFIX + CONSTANT_CHECK_CLUSTERIP_CIDR
+}
+func getCheckContainerNetworkCIDRUri() string {
+	return bce.URI_PREFIX + CONSTANT_V2 + bce.URI_PREFIX + CONSTANT_NET + bce.URI_PREFIX + CONSTANT_CHECK_CONTAINER_NETWORK_CIDR
+}
 func getCreateAShrinkingNodeGroupTaskV2Uri(ClusterID string, InstanceGroupID string) string {
 	return bce.URI_PREFIX + CONSTANT_V2 + bce.URI_PREFIX + CONSTANT_CLUSTER + bce.URI_PREFIX + ClusterID + bce.URI_PREFIX + CONSTANT_INSTANCEGROUP + bce.URI_PREFIX + InstanceGroupID + bce.URI_PREFIX + CONSTANT_SCALEDOWN
 }
@@ -120,6 +141,12 @@ func getMoveIntoAnExistingNodeV2Uri(ClusterID string, InstanceGroupID string) st
 }
 func getQueryTheConfigurationOfAutoscalerV2Uri(ClusterID string) string {
 	return bce.URI_PREFIX + CONSTANT_V2 + bce.URI_PREFIX + CONSTANT_AUTOSCALER + bce.URI_PREFIX + ClusterID
+}
+func getRecommendClusterIPCIDRUri() string {
+	return bce.URI_PREFIX + CONSTANT_V2 + bce.URI_PREFIX + CONSTANT_NET + bce.URI_PREFIX + CONSTANT_RECOMMEND_CLUSTERIP_CIDR
+}
+func getRecommendContainerCIDRUri() string {
+	return bce.URI_PREFIX + CONSTANT_V2 + bce.URI_PREFIX + CONSTANT_NET + bce.URI_PREFIX + CONSTANT_RECOMMEND_CONTAINER_CIDR
 }
 func getRetrieveTheNodeGroupNodeListV2Uri(ClusterID string, InstanceGroupID string) string {
 	return bce.URI_PREFIX + CONSTANT_V2 + bce.URI_PREFIX + CONSTANT_CLUSTER + bce.URI_PREFIX + ClusterID + bce.URI_PREFIX + CONSTANT_INSTANCEGROUP + bce.URI_PREFIX + InstanceGroupID + bce.URI_PREFIX + CONSTANT_INSTANCES

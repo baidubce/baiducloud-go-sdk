@@ -32,7 +32,7 @@ func UpdateAutoscalerConfigurationV2() {
 		ScaleDownUtilizationThreshold:    util.PtrInt32(int32(0)),
 		SkipNodesWithLocalStorage:        util.PtrBool(false),
 		SkipNodesWithSystemPods:          util.PtrBool(false),
-		CustomConfigs:                    nil,
+		CustomConfigs:                    &CustomConfigs,
 	}
 	result, err := client.UpdateAutoscalerConfigurationV2(updateAutoscalerConfigurationV2Request)
 	if err != nil {

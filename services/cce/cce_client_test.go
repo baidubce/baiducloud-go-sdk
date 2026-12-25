@@ -69,6 +69,79 @@ func ExpectEqual(alert func(format string, args ...interface{}),
 	return true
 }
 
+func TestClient_CheckAuxiliaryIPCIDR(t *testing.T) {
+	checkAuxiliaryIPCIDRRequest := &CheckAuxiliaryIPCIDRRequest{
+		IpVersion:         util.PtrString(""),
+		ContainerCIDR:     util.PtrString(""),
+		ContainerCIDRIPv6: util.PtrString(""),
+		VpcID:             util.PtrString(""),
+		VpcCIDR:           util.PtrString(""),
+		VpcCIDRIPv6:       util.PtrString(""),
+		IsEBPF:            util.PtrBool(false),
+	}
+	result := &CheckAuxiliaryIPCIDRResponse{}
+	result, err := CCE_CLIENT.CheckAuxiliaryIPCIDR(checkAuxiliaryIPCIDRRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_CheckClusterIPCIDR(t *testing.T) {
+	checkClusterIPCIDRRequest := &CheckClusterIPCIDRRequest{
+		IpVersion:         util.PtrString(""),
+		ClusterIPCIDR:     util.PtrString(""),
+		ClusterIPCIDRIPv6: util.PtrString(""),
+		VpcID:             util.PtrString(""),
+		VpcCIDR:           util.PtrString(""),
+		VpcCIDRIPv6:       util.PtrString(""),
+	}
+	result := &CheckClusterIPCIDRResponse{}
+	result, err := CCE_CLIENT.CheckClusterIPCIDR(checkClusterIPCIDRRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_CheckContainerNetworkCIDR(t *testing.T) {
+	checkContainerNetworkCIDRRequest := &CheckContainerNetworkCIDRRequest{
+		IpVersion:         util.PtrString(""),
+		ClusterIPCIDR:     util.PtrString(""),
+		ClusterIPCIDRIPv6: util.PtrString(""),
+		ContainerCIDR:     util.PtrString(""),
+		ContainerCIDRIPv6: util.PtrString(""),
+		MaxPodsPerNode:    util.PtrInt32(int32(0)),
+		VpcID:             util.PtrString(""),
+		VpcCIDR:           util.PtrString(""),
+		VpcCIDRIPv6:       util.PtrString(""),
+	}
+	result := &CheckContainerNetworkCIDRResponse{}
+	result, err := CCE_CLIENT.CheckContainerNetworkCIDR(checkContainerNetworkCIDRRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
 func TestClient_CreateAShrinkingNodeGroupTaskV2(t *testing.T) {
 	DeleteOption := &DeleteOption{
 		DeleteResource:    util.PtrBool(false),
@@ -485,6 +558,58 @@ func TestClient_QueryTheConfigurationOfAutoscalerV2(t *testing.T) {
 	fmt.Println(string(data))
 	ExpectEqual(t.Errorf, nil, err)
 }
+func TestClient_RecommendClusterIPCIDR(t *testing.T) {
+	recommendClusterIPCIDRRequest := &RecommendClusterIPCIDRRequest{
+		ClusterMaxServiceNum: util.PtrInt32(int32(0)),
+		IpVersion:            util.PtrString(""),
+		ContainerCIDR:        util.PtrString(""),
+		ContainerCIDRIPv6:    util.PtrString(""),
+		PrivateNetCIDRs:      []*string{},
+		PrivateNetCIDRIPv6s:  []*string{},
+		VpcID:                util.PtrString(""),
+		VpcCIDR:              util.PtrString(""),
+		VpcCIDRIPv6:          util.PtrString(""),
+	}
+	result := &RecommendClusterIPCIDRResponse{}
+	result, err := CCE_CLIENT.RecommendClusterIPCIDR(recommendClusterIPCIDRRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_RecommendContainerCIDR(t *testing.T) {
+	recommendContainerCIDRRequest := &RecommendContainerCIDRRequest{
+		ClusterMaxNodeNum:   util.PtrInt32(int32(0)),
+		IpVersion:           util.PtrString(""),
+		K8sVersion:          util.PtrString(""),
+		MaxPodsPerNode:      util.PtrInt32(int32(0)),
+		PrivateNetCIDRs:     []*string{},
+		PrivateNetCIDRIPv6s: []*string{},
+		VpcID:               util.PtrString(""),
+		VpcCIDR:             util.PtrString(""),
+		VpcCIDRIPv6:         util.PtrString(""),
+	}
+	result := &RecommendContainerCIDRResponse{}
+	result, err := CCE_CLIENT.RecommendContainerCIDR(recommendContainerCIDRRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
 func TestClient_RetrieveTheNodeGroupNodeListV2(t *testing.T) {
 	retrieveTheNodeGroupNodeListV2Request := &RetrieveTheNodeGroupNodeListV2Request{
 		ClusterID:       util.PtrString(""),
@@ -557,7 +682,7 @@ func TestClient_UpdateAutoscalerConfigurationV2(t *testing.T) {
 		ScaleDownUtilizationThreshold:    util.PtrInt32(int32(0)),
 		SkipNodesWithLocalStorage:        util.PtrBool(false),
 		SkipNodesWithSystemPods:          util.PtrBool(false),
-		CustomConfigs:                    nil,
+		CustomConfigs:                    &CustomConfigs,
 	}
 	result := &UpdateAutoscalerConfigurationV2Response{}
 	result, err := CCE_CLIENT.UpdateAutoscalerConfigurationV2(updateAutoscalerConfigurationV2Request)
@@ -579,8 +704,8 @@ func TestClient_UpdateNodeAttributesV2(t *testing.T) {
 	updateNodeAttributesV2Request := &UpdateNodeAttributesV2Request{
 		ClusterID:           util.PtrString(""),
 		InstanceID:          util.PtrString(""),
-		Labels:              nil,
-		Annotations:         nil,
+		Labels:              &Labels,
+		Annotations:         &Annotations,
 		Taints:              []*Taint{},
 		CceInstancePriority: util.PtrInt32(int32(0)),
 	}
