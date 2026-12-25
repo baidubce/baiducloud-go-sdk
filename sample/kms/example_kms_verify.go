@@ -19,7 +19,6 @@ func Verify() {
 		return
 	}
 	verifyRequest := &kms.VerifyRequest{
-		Action:      util.PtrString(""),
 		KeyId:       util.PtrString(""),
 		Algorithm:   util.PtrString(""),
 		Signature:   util.PtrString(""),

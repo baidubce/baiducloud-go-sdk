@@ -19,12 +19,9 @@ func ListSecrets() {
 		return
 	}
 	listSecretsRequest := &kms.ListSecretsRequest{
-		Action:             util.PtrString(""),
-		PageNo:             util.PtrInt32(int32(0)),
-		PageSize:           util.PtrInt32(int32(0)),
-		Filters:            []*interface{}{},
-		FiltersKeywordType: util.PtrString(""),
-		FiltersKeyword:     []*string{},
+		PageNo:   util.PtrInt32(int32(0)),
+		PageSize: util.PtrInt32(int32(0)),
+		Filters:  []*kms.SecretFilter{},
 	}
 	result, err := client.ListSecrets(listSecretsRequest)
 	if err != nil {

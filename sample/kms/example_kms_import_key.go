@@ -18,7 +18,6 @@ func ImportKey() {
 		return
 	}
 	importKeyRequest := &kms.ImportKeyRequest{
-		Action:       util.PtrString(""),
 		KeyId:        util.PtrString(""),
 		ImportToken:  util.PtrString(""),
 		EncryptedKey: util.PtrString(""),

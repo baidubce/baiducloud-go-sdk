@@ -19,7 +19,6 @@ func GenerateDataKey() {
 		return
 	}
 	generateDataKeyRequest := &kms.GenerateDataKeyRequest{
-		Action:        util.PtrString(""),
 		KeyId:         util.PtrString(""),
 		KeySpec:       util.PtrString(""),
 		NumberOfBytes: util.PtrInt32(int32(0)),

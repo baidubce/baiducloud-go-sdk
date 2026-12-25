@@ -19,7 +19,6 @@ func Encrypt() {
 		return
 	}
 	encryptRequest := &kms.EncryptRequest{
-		Action:        util.PtrString(""),
 		KeyId:         util.PtrString(""),
 		Plaintext:     util.PtrString(""),
 		AlgorithmMode: util.PtrString(""),

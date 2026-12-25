@@ -1,7 +1,6 @@
 package kms
 
 type CalculateDigestRequest struct {
-	Action        *string `json:"-"`
 	KeyId         *string `json:"keyId,omitempty"`
 	Message       *string `json:"message,omitempty"`
 	Algorithm     *string `json:"algorithm,omitempty"`

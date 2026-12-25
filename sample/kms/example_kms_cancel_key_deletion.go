@@ -18,8 +18,7 @@ func CancelKeyDeletion() {
 		return
 	}
 	cancelKeyDeletionRequest := &kms.CancelKeyDeletionRequest{
-		Action: util.PtrString(""),
-		KeyId:  util.PtrString(""),
+		KeyId: util.PtrString(""),
 	}
 	err = client.CancelKeyDeletion(cancelKeyDeletionRequest)
 	if err != nil {

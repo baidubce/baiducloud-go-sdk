@@ -19,7 +19,6 @@ func GetSecretValue() {
 		return
 	}
 	getSecretValueRequest := &kms.GetSecretValueRequest{
-		Action:        util.PtrString(""),
 		SecretId:      util.PtrString(""),
 		SecretVersion: util.PtrString(""),
 		SecretStage:   util.PtrString(""),

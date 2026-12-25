@@ -18,8 +18,7 @@ func DisableKey() {
 		return
 	}
 	disableKeyRequest := &kms.DisableKeyRequest{
-		Action: util.PtrString(""),
-		KeyId:  util.PtrString(""),
+		KeyId: util.PtrString(""),
 	}
 	err = client.DisableKey(disableKeyRequest)
 	if err != nil {

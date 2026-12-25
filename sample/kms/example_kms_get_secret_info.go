@@ -19,7 +19,6 @@ func GetSecretInfo() {
 		return
 	}
 	getSecretInfoRequest := &kms.GetSecretInfoRequest{
-		Action:   util.PtrString(""),
 		SecretId: util.PtrString(""),
 	}
 	result, err := client.GetSecretInfo(getSecretInfoRequest)

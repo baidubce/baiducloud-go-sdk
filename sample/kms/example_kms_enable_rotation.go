@@ -19,7 +19,6 @@ func EnableRotation() {
 		return
 	}
 	enableRotationRequest := &kms.EnableRotationRequest{
-		Action:      util.PtrString(""),
 		KeyId:       util.PtrString(""),
 		RotateCycle: util.PtrInt32(int32(0)),
 	}

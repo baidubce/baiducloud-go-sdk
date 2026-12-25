@@ -1,3 +1,9 @@
+2026-12-25 Version: v0.0.208
+- 涉及产品: KMS，各接口删除query.action字段
+- 涉及产品: KMS，listSecrets关键字筛选字段调整
+- 涉及产品: KMS，非对称密钥导入字段扁平化
+- 涉及产品: KMS，createSecret删除账户密码字段
+
 2026-12-25 Version: v0.0.207
 - 涉及产品: CLOUDFLOW，SDK版本更新
 

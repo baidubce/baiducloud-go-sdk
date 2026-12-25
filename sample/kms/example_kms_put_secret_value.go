@@ -19,7 +19,6 @@ func PutSecretValue() {
 		return
 	}
 	putSecretValueRequest := &kms.PutSecretValueRequest{
-		Action:        util.PtrString(""),
 		SecretId:      util.PtrString(""),
 		SecretVersion: util.PtrString(""),
 		SecretData:    util.PtrString(""),

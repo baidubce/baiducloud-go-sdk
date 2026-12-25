@@ -3,7 +3,6 @@ package kms
 import (
 	"github.com/baidubce/baiducloud-go-sdk/bce"
 	"github.com/baidubce/baiducloud-go-sdk/core/http"
-	"github.com/baidubce/baiducloud-go-sdk/core/util"
 )
 
 const ()
@@ -22,7 +21,6 @@ func (c *Client) CalculateDigest(request *CalculateDigestRequest) (*CalculateDig
 		WithMethod(http.POST).
 		WithURL(getCalculateDigestUri()).
 		WithQueryParamFilter("action", "CalculateDigest").
-		WithQueryParamFilter("action", util.StringValue(request.Action)).
 		WithBody(request).
 		WithResult(result).
 		Do()
@@ -45,7 +43,6 @@ func (c *Client) CancelKeyDeletion(request *CancelKeyDeletionRequest) error {
 		WithMethod(http.POST).
 		WithURL(getCancelKeyDeletionUri()).
 		WithQueryParamFilter("action", "CancelKeyDeletion").
-		WithQueryParamFilter("action", util.StringValue(request.Action)).
 		WithBody(request).
 		Do()
 }
@@ -64,7 +61,6 @@ func (c *Client) CreateKey(request *CreateKeyRequest) (*CreateKeyResponse, error
 		WithMethod(http.POST).
 		WithURL(getCreateKeyUri()).
 		WithQueryParamFilter("action", "CreateKey").
-		WithQueryParamFilter("action", util.StringValue(request.Action)).
 		WithBody(request).
 		WithResult(result).
 		Do()
@@ -88,7 +84,6 @@ func (c *Client) CreateSecret(request *CreateSecretRequest) (*CreateSecretRespon
 		WithMethod(http.POST).
 		WithURL(getCreateSecretUri()).
 		WithQueryParamFilter("action", "CreateSecret").
-		WithQueryParamFilter("action", util.StringValue(request.Action)).
 		WithBody(request).
 		WithResult(result).
 		Do()
@@ -112,7 +107,6 @@ func (c *Client) Decrypt(request *DecryptRequest) (*DecryptResponse, error) {
 		WithMethod(http.POST).
 		WithURL(getDecryptUri()).
 		WithQueryParamFilter("action", "Decrypt").
-		WithQueryParamFilter("action", util.StringValue(request.Action)).
 		WithBody(request).
 		WithResult(result).
 		Do()
@@ -136,7 +130,6 @@ func (c *Client) DescribeKey(request *DescribeKeyRequest) (*DescribeKeyResponse,
 		WithMethod(http.POST).
 		WithURL(getDescribeKeyUri()).
 		WithQueryParamFilter("action", "DescribeKey").
-		WithQueryParamFilter("action", util.StringValue(request.Action)).
 		WithBody(request).
 		WithResult(result).
 		Do()
@@ -159,7 +152,6 @@ func (c *Client) DisableKey(request *DisableKeyRequest) error {
 		WithMethod(http.POST).
 		WithURL(getDisableKeyUri()).
 		WithQueryParamFilter("action", "DisableKey").
-		WithQueryParamFilter("action", util.StringValue(request.Action)).
 		WithBody(request).
 		Do()
 }
@@ -177,7 +169,6 @@ func (c *Client) EnableKey(request *EnableKeyRequest) error {
 		WithMethod(http.POST).
 		WithURL(getEnableKeyUri()).
 		WithQueryParamFilter("action", "EnableKey").
-		WithQueryParamFilter("action", util.StringValue(request.Action)).
 		WithBody(request).
 		Do()
 }
@@ -196,7 +187,6 @@ func (c *Client) EnableRotation(request *EnableRotationRequest) (*EnableRotation
 		WithMethod(http.POST).
 		WithURL(getEnableRotationUri()).
 		WithQueryParamFilter("action", "EnableRotation").
-		WithQueryParamFilter("action", util.StringValue(request.Action)).
 		WithBody(request).
 		WithResult(result).
 		Do()
@@ -220,7 +210,6 @@ func (c *Client) Encrypt(request *EncryptRequest) (*EncryptResponse, error) {
 		WithMethod(http.POST).
 		WithURL(getEncryptUri()).
 		WithQueryParamFilter("action", "Encrypt").
-		WithQueryParamFilter("action", util.StringValue(request.Action)).
 		WithBody(request).
 		WithResult(result).
 		Do()
@@ -244,7 +233,6 @@ func (c *Client) GenerateDataKey(request *GenerateDataKeyRequest) (*GenerateData
 		WithMethod(http.POST).
 		WithURL(getGenerateDataKeyUri()).
 		WithQueryParamFilter("action", "GenerateDataKey").
-		WithQueryParamFilter("action", util.StringValue(request.Action)).
 		WithBody(request).
 		WithResult(result).
 		Do()
@@ -268,7 +256,6 @@ func (c *Client) GetParametersForImport(request *GetParametersForImportRequest) 
 		WithMethod(http.POST).
 		WithURL(getGetParametersForImportUri()).
 		WithQueryParamFilter("action", "GetParametersForImport").
-		WithQueryParamFilter("action", util.StringValue(request.Action)).
 		WithBody(request).
 		WithResult(result).
 		Do()
@@ -292,7 +279,6 @@ func (c *Client) GetSecretInfo(request *GetSecretInfoRequest) (*GetSecretInfoRes
 		WithMethod(http.POST).
 		WithURL(getGetSecretInfoUri()).
 		WithQueryParamFilter("action", "GetSecretInfo").
-		WithQueryParamFilter("action", util.StringValue(request.Action)).
 		WithBody(request).
 		WithResult(result).
 		Do()
@@ -316,7 +302,6 @@ func (c *Client) GetSecretValue(request *GetSecretValueRequest) (*GetSecretValue
 		WithMethod(http.POST).
 		WithURL(getGetSecretValueUri()).
 		WithQueryParamFilter("action", "GetSecretValue").
-		WithQueryParamFilter("action", util.StringValue(request.Action)).
 		WithBody(request).
 		WithResult(result).
 		Do()
@@ -339,7 +324,6 @@ func (c *Client) ImportAsymmetricKey(request *ImportAsymmetricKeyRequest) error 
 		WithMethod(http.POST).
 		WithURL(getImportAsymmetricKeyUri()).
 		WithQueryParamFilter("action", "ImportAsymmetricKey").
-		WithQueryParamFilter("action", util.StringValue(request.Action)).
 		WithBody(request).
 		Do()
 }
@@ -357,7 +341,6 @@ func (c *Client) ImportKey(request *ImportKeyRequest) error {
 		WithMethod(http.POST).
 		WithURL(getImportKeyUri()).
 		WithQueryParamFilter("action", "ImportKey").
-		WithQueryParamFilter("action", util.StringValue(request.Action)).
 		WithBody(request).
 		Do()
 }
@@ -376,7 +359,6 @@ func (c *Client) ListSecrets(request *ListSecretsRequest) (*ListSecretsResponse,
 		WithMethod(http.POST).
 		WithURL(getListSecretsUri()).
 		WithQueryParamFilter("action", "ListSecrets").
-		WithQueryParamFilter("action", util.StringValue(request.Action)).
 		WithBody(request).
 		WithResult(result).
 		Do()
@@ -400,7 +382,6 @@ func (c *Client) PutSecretValue(request *PutSecretValueRequest) (*PutSecretValue
 		WithMethod(http.POST).
 		WithURL(getPutSecretValueUri()).
 		WithQueryParamFilter("action", "PutSecretValue").
-		WithQueryParamFilter("action", util.StringValue(request.Action)).
 		WithBody(request).
 		WithResult(result).
 		Do()
@@ -424,7 +405,6 @@ func (c *Client) ScheduleKeyDeletion(request *ScheduleKeyDeletionRequest) (*Sche
 		WithMethod(http.POST).
 		WithURL(getScheduleKeyDeletionUri()).
 		WithQueryParamFilter("action", "ScheduleKeyDeletion").
-		WithQueryParamFilter("action", util.StringValue(request.Action)).
 		WithBody(request).
 		WithResult(result).
 		Do()
@@ -448,7 +428,6 @@ func (c *Client) Sign(request *SignRequest) (*SignResponse, error) {
 		WithMethod(http.POST).
 		WithURL(getSignUri()).
 		WithQueryParamFilter("action", "Sign").
-		WithQueryParamFilter("action", util.StringValue(request.Action)).
 		WithBody(request).
 		WithResult(result).
 		Do()
@@ -472,7 +451,6 @@ func (c *Client) Verify(request *VerifyRequest) (*VerifyResponse, error) {
 		WithMethod(http.POST).
 		WithURL(getVerifyUri()).
 		WithQueryParamFilter("action", "Verify").
-		WithQueryParamFilter("action", util.StringValue(request.Action)).
 		WithBody(request).
 		WithResult(result).
 		Do()

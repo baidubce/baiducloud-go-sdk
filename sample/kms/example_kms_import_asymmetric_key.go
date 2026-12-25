@@ -17,24 +17,27 @@ func ImportAsymmetricKey() {
 		fmt.Println("create client err:", err)
 		return
 	}
+	EncryptedRsaKey := &kms.EncryptedRsaKey{
+		PublicKeyDer:  util.PtrString(""),
+		EncryptedD:    util.PtrString(""),
+		EncryptedP:    util.PtrString(""),
+		EncryptedQ:    util.PtrString(""),
+		EncryptedDp:   util.PtrString(""),
+		EncryptedDq:   util.PtrString(""),
+		EncryptedQinv: util.PtrString(""),
+	}
+	EncryptedSm2Key := &kms.EncryptedSm2Key{
+		PublicKeyDer:        util.PtrString(""),
+		EncryptedPrivateKey: util.PtrString(""),
+	}
 	importAsymmetricKeyRequest := &kms.ImportAsymmetricKeyRequest{
-		Action:                             util.PtrString(""),
-		KeyId:                              util.PtrString(""),
-		ImportToken:                        util.PtrString(""),
-		EncryptedKeyEncryptionKey:          util.PtrString(""),
-		AsymmetricKeySpec:                  util.PtrString(""),
-		AsymmetricKeyUsage:                 util.PtrString(""),
-		EncryptedRsaKey:                    nil,
-		EncryptedRsaKeyPublicKeyDer:        util.PtrString(""),
-		EncryptedRsaKeyEncryptedD:          util.PtrString(""),
-		EncryptedRsaKeyEncryptedP:          util.PtrString(""),
-		EncryptedRsaKeyEncryptedQ:          util.PtrString(""),
-		EncryptedRsaKeyEncryptedDp:         util.PtrString(""),
-		EncryptedRsaKeyEncryptedDq:         util.PtrString(""),
-		EncryptedRsaKeyEncryptedQinv:       util.PtrString(""),
-		EncryptedSm2Key:                    nil,
-		EncryptedSm2KeyPublicKeyDer:        util.PtrString(""),
-		EncryptedSm2KeyEncryptedPrivateKey: util.PtrString(""),
+		KeyId:                     util.PtrString(""),
+		ImportToken:               util.PtrString(""),
+		EncryptedKeyEncryptionKey: util.PtrString(""),
+		AsymmetricKeySpec:         util.PtrString(""),
+		AsymmetricKeyUsage:        util.PtrString(""),
+		EncryptedRsaKey:           EncryptedRsaKey,
+		EncryptedSm2Key:           EncryptedSm2Key,
 	}
 	err = client.ImportAsymmetricKey(importAsymmetricKeyRequest)
 	if err != nil {

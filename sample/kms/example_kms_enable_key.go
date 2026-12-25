@@ -18,8 +18,7 @@ func EnableKey() {
 		return
 	}
 	enableKeyRequest := &kms.EnableKeyRequest{
-		Action: util.PtrString(""),
-		KeyId:  util.PtrString(""),
+		KeyId: util.PtrString(""),
 	}
 	err = client.EnableKey(enableKeyRequest)
 	if err != nil {

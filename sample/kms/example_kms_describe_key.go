@@ -19,8 +19,7 @@ func DescribeKey() {
 		return
 	}
 	describeKeyRequest := &kms.DescribeKeyRequest{
-		Action: util.PtrString(""),
-		KeyId:  util.PtrString(""),
+		KeyId: util.PtrString(""),
 	}
 	result, err := client.DescribeKey(describeKeyRequest)
 	if err != nil {

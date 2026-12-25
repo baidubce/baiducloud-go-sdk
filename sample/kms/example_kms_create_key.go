@@ -19,7 +19,6 @@ func CreateKey() {
 		return
 	}
 	createKeyRequest := &kms.CreateKeyRequest{
-		Action:      util.PtrString(""),
 		KeySpec:     util.PtrString(""),
 		ProtectedBy: util.PtrString(""),
 		Origin:      util.PtrString(""),

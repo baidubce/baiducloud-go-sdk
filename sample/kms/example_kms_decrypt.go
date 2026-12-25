@@ -19,7 +19,6 @@ func Decrypt() {
 		return
 	}
 	decryptRequest := &kms.DecryptRequest{
-		Action:        util.PtrString(""),
 		KeyId:         util.PtrString(""),
 		Ciphertext:    util.PtrString(""),
 		AlgorithmMode: util.PtrString(""),

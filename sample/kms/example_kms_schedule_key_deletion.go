@@ -19,7 +19,6 @@ func ScheduleKeyDeletion() {
 		return
 	}
 	scheduleKeyDeletionRequest := &kms.ScheduleKeyDeletionRequest{
-		Action:              util.PtrString(""),
 		KeyId:               util.PtrString(""),
 		PendingWindowInDays: util.PtrInt32(int32(0)),
 	}

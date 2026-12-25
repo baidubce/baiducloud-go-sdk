@@ -19,7 +19,6 @@ func CalculateDigest() {
 		return
 	}
 	calculateDigestRequest := &kms.CalculateDigestRequest{
-		Action:        util.PtrString(""),
 		KeyId:         util.PtrString(""),
 		Message:       util.PtrString(""),
 		Algorithm:     util.PtrString(""),

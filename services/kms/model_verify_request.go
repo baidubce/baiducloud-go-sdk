@@ -1,7 +1,6 @@
 package kms
 
 type VerifyRequest struct {
-	Action      *string `json:"-"`
 	KeyId       *string `json:"keyId,omitempty"`
 	Algorithm   *string `json:"algorithm,omitempty"`
 	Signature   *string `json:"signature,omitempty"`

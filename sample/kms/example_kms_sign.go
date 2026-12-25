@@ -19,7 +19,6 @@ func Sign() {
 		return
 	}
 	signRequest := &kms.SignRequest{
-		Action:      util.PtrString(""),
 		KeyId:       util.PtrString(""),
 		Algorithm:   util.PtrString(""),
 		Message:     util.PtrString(""),

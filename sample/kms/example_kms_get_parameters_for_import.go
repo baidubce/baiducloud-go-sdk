@@ -19,7 +19,6 @@ func GetParametersForImport() {
 		return
 	}
 	getParametersForImportRequest := &kms.GetParametersForImportRequest{
-		Action:            util.PtrString(""),
 		KeyId:             util.PtrString(""),
 		WrappingAlgorithm: util.PtrString(""),
 		WrappingKeySpec:   util.PtrString(""),

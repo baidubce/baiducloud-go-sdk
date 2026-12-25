@@ -1,7 +1,6 @@
 package kms
 
 type CreateKeyRequest struct {
-	Action      *string `json:"-"`
 	KeySpec     *string `json:"keySpec,omitempty"`
 	ProtectedBy *string `json:"protectedBy,omitempty"`
 	Origin      *string `json:"origin,omitempty"`

@@ -71,7 +71,6 @@ func ExpectEqual(alert func(format string, args ...interface{}),
 
 func TestClient_CalculateDigest(t *testing.T) {
 	calculateDigestRequest := &CalculateDigestRequest{
-		Action:        util.PtrString(""),
 		KeyId:         util.PtrString(""),
 		Message:       util.PtrString(""),
 		Algorithm:     util.PtrString(""),
@@ -95,15 +94,13 @@ func TestClient_CalculateDigest(t *testing.T) {
 }
 func TestClient_CancelKeyDeletion(t *testing.T) {
 	cancelKeyDeletionRequest := &CancelKeyDeletionRequest{
-		Action: util.PtrString(""),
-		KeyId:  util.PtrString(""),
+		KeyId: util.PtrString(""),
 	}
 	err := KMS_CLIENT.CancelKeyDeletion(cancelKeyDeletionRequest)
 	ExpectEqual(t.Errorf, nil, err)
 }
 func TestClient_CreateKey(t *testing.T) {
 	createKeyRequest := &CreateKeyRequest{
-		Action:      util.PtrString(""),
 		KeySpec:     util.PtrString(""),
 		ProtectedBy: util.PtrString(""),
 		Origin:      util.PtrString(""),
@@ -127,24 +124,21 @@ func TestClient_CreateKey(t *testing.T) {
 }
 func TestClient_CreateSecret(t *testing.T) {
 	createSecretRequest := &CreateSecretRequest{
-		Action:           util.PtrString(""),
-		SecreteName:      util.PtrString(""),
-		SecretType:       util.PtrString(""),
-		SecretData:       util.PtrString(""),
-		KmsKeyId:         util.PtrString(""),
-		RdsInstanceId:    util.PtrString(""),
-		BccInstanceId:    util.PtrString(""),
-		Description:      util.PtrString(""),
-		RotateEnable:     util.PtrBool(false),
-		RotateInterval:   util.PtrInt32(int32(0)),
-		SecretVersion:    util.PtrString(""),
-		Accounts:         []*AccountModel{},
-		AccountsAccount:  util.PtrString(""),
-		AccountsPassword: util.PtrString(""),
-		UserName:         util.PtrString(""),
-		Password:         util.PtrString(""),
-		PrivateKey:       util.PtrString(""),
-		PublicKey:        util.PtrString(""),
+		SecreteName:    util.PtrString(""),
+		SecretData:     util.PtrString(""),
+		KmsKeyId:       util.PtrString(""),
+		SecretType:     util.PtrString(""),
+		RdsInstanceId:  util.PtrString(""),
+		BccInstanceId:  util.PtrString(""),
+		Description:    util.PtrString(""),
+		RotateEnable:   util.PtrBool(false),
+		RotateInterval: util.PtrInt32(int32(0)),
+		SecretVersion:  util.PtrString(""),
+		Accounts:       []*AccountModel{},
+		UserName:       util.PtrString(""),
+		Password:       util.PtrString(""),
+		PrivateKey:     util.PtrString(""),
+		PublicKey:      util.PtrString(""),
 	}
 	result := &CreateSecretResponse{}
 	result, err := KMS_CLIENT.CreateSecret(createSecretRequest)
@@ -162,7 +156,6 @@ func TestClient_CreateSecret(t *testing.T) {
 }
 func TestClient_Decrypt(t *testing.T) {
 	decryptRequest := &DecryptRequest{
-		Action:        util.PtrString(""),
 		KeyId:         util.PtrString(""),
 		Ciphertext:    util.PtrString(""),
 		AlgorithmMode: util.PtrString(""),
@@ -183,8 +176,7 @@ func TestClient_Decrypt(t *testing.T) {
 }
 func TestClient_DescribeKey(t *testing.T) {
 	describeKeyRequest := &DescribeKeyRequest{
-		Action: util.PtrString(""),
-		KeyId:  util.PtrString(""),
+		KeyId: util.PtrString(""),
 	}
 	result := &DescribeKeyResponse{}
 	result, err := KMS_CLIENT.DescribeKey(describeKeyRequest)
@@ -202,23 +194,20 @@ func TestClient_DescribeKey(t *testing.T) {
 }
 func TestClient_DisableKey(t *testing.T) {
 	disableKeyRequest := &DisableKeyRequest{
-		Action: util.PtrString(""),
-		KeyId:  util.PtrString(""),
+		KeyId: util.PtrString(""),
 	}
 	err := KMS_CLIENT.DisableKey(disableKeyRequest)
 	ExpectEqual(t.Errorf, nil, err)
 }
 func TestClient_EnableKey(t *testing.T) {
 	enableKeyRequest := &EnableKeyRequest{
-		Action: util.PtrString(""),
-		KeyId:  util.PtrString(""),
+		KeyId: util.PtrString(""),
 	}
 	err := KMS_CLIENT.EnableKey(enableKeyRequest)
 	ExpectEqual(t.Errorf, nil, err)
 }
 func TestClient_EnableRotation(t *testing.T) {
 	enableRotationRequest := &EnableRotationRequest{
-		Action:      util.PtrString(""),
 		KeyId:       util.PtrString(""),
 		RotateCycle: util.PtrInt32(int32(0)),
 	}
@@ -238,7 +227,6 @@ func TestClient_EnableRotation(t *testing.T) {
 }
 func TestClient_Encrypt(t *testing.T) {
 	encryptRequest := &EncryptRequest{
-		Action:        util.PtrString(""),
 		KeyId:         util.PtrString(""),
 		Plaintext:     util.PtrString(""),
 		AlgorithmMode: util.PtrString(""),
@@ -259,7 +247,6 @@ func TestClient_Encrypt(t *testing.T) {
 }
 func TestClient_GenerateDataKey(t *testing.T) {
 	generateDataKeyRequest := &GenerateDataKeyRequest{
-		Action:        util.PtrString(""),
 		KeyId:         util.PtrString(""),
 		KeySpec:       util.PtrString(""),
 		NumberOfBytes: util.PtrInt32(int32(0)),
@@ -280,7 +267,6 @@ func TestClient_GenerateDataKey(t *testing.T) {
 }
 func TestClient_GetParametersForImport(t *testing.T) {
 	getParametersForImportRequest := &GetParametersForImportRequest{
-		Action:            util.PtrString(""),
 		KeyId:             util.PtrString(""),
 		WrappingAlgorithm: util.PtrString(""),
 		WrappingKeySpec:   util.PtrString(""),
@@ -302,7 +288,6 @@ func TestClient_GetParametersForImport(t *testing.T) {
 }
 func TestClient_GetSecretInfo(t *testing.T) {
 	getSecretInfoRequest := &GetSecretInfoRequest{
-		Action:   util.PtrString(""),
 		SecretId: util.PtrString(""),
 	}
 	result := &GetSecretInfoResponse{}
@@ -321,7 +306,6 @@ func TestClient_GetSecretInfo(t *testing.T) {
 }
 func TestClient_GetSecretValue(t *testing.T) {
 	getSecretValueRequest := &GetSecretValueRequest{
-		Action:        util.PtrString(""),
 		SecretId:      util.PtrString(""),
 		SecretVersion: util.PtrString(""),
 		SecretStage:   util.PtrString(""),
@@ -341,31 +325,33 @@ func TestClient_GetSecretValue(t *testing.T) {
 	ExpectEqual(t.Errorf, nil, err)
 }
 func TestClient_ImportAsymmetricKey(t *testing.T) {
+	EncryptedRsaKey := &EncryptedRsaKey{
+		PublicKeyDer:  util.PtrString(""),
+		EncryptedD:    util.PtrString(""),
+		EncryptedP:    util.PtrString(""),
+		EncryptedQ:    util.PtrString(""),
+		EncryptedDp:   util.PtrString(""),
+		EncryptedDq:   util.PtrString(""),
+		EncryptedQinv: util.PtrString(""),
+	}
+	EncryptedSm2Key := &EncryptedSm2Key{
+		PublicKeyDer:        util.PtrString(""),
+		EncryptedPrivateKey: util.PtrString(""),
+	}
 	importAsymmetricKeyRequest := &ImportAsymmetricKeyRequest{
-		Action:                             util.PtrString(""),
-		KeyId:                              util.PtrString(""),
-		ImportToken:                        util.PtrString(""),
-		EncryptedKeyEncryptionKey:          util.PtrString(""),
-		AsymmetricKeySpec:                  util.PtrString(""),
-		AsymmetricKeyUsage:                 util.PtrString(""),
-		EncryptedRsaKey:                    nil,
-		EncryptedRsaKeyPublicKeyDer:        util.PtrString(""),
-		EncryptedRsaKeyEncryptedD:          util.PtrString(""),
-		EncryptedRsaKeyEncryptedP:          util.PtrString(""),
-		EncryptedRsaKeyEncryptedQ:          util.PtrString(""),
-		EncryptedRsaKeyEncryptedDp:         util.PtrString(""),
-		EncryptedRsaKeyEncryptedDq:         util.PtrString(""),
-		EncryptedRsaKeyEncryptedQinv:       util.PtrString(""),
-		EncryptedSm2Key:                    nil,
-		EncryptedSm2KeyPublicKeyDer:        util.PtrString(""),
-		EncryptedSm2KeyEncryptedPrivateKey: util.PtrString(""),
+		KeyId:                     util.PtrString(""),
+		ImportToken:               util.PtrString(""),
+		EncryptedKeyEncryptionKey: util.PtrString(""),
+		AsymmetricKeySpec:         util.PtrString(""),
+		AsymmetricKeyUsage:        util.PtrString(""),
+		EncryptedRsaKey:           EncryptedRsaKey,
+		EncryptedSm2Key:           EncryptedSm2Key,
 	}
 	err := KMS_CLIENT.ImportAsymmetricKey(importAsymmetricKeyRequest)
 	ExpectEqual(t.Errorf, nil, err)
 }
 func TestClient_ImportKey(t *testing.T) {
 	importKeyRequest := &ImportKeyRequest{
-		Action:       util.PtrString(""),
 		KeyId:        util.PtrString(""),
 		ImportToken:  util.PtrString(""),
 		EncryptedKey: util.PtrString(""),
@@ -377,12 +363,9 @@ func TestClient_ImportKey(t *testing.T) {
 }
 func TestClient_ListSecrets(t *testing.T) {
 	listSecretsRequest := &ListSecretsRequest{
-		Action:             util.PtrString(""),
-		PageNo:             util.PtrInt32(int32(0)),
-		PageSize:           util.PtrInt32(int32(0)),
-		Filters:            []*interface{}{},
-		FiltersKeywordType: util.PtrString(""),
-		FiltersKeyword:     []*string{},
+		PageNo:   util.PtrInt32(int32(0)),
+		PageSize: util.PtrInt32(int32(0)),
+		Filters:  []*SecretFilter{},
 	}
 	result := &ListSecretsResponse{}
 	result, err := KMS_CLIENT.ListSecrets(listSecretsRequest)
@@ -400,7 +383,6 @@ func TestClient_ListSecrets(t *testing.T) {
 }
 func TestClient_PutSecretValue(t *testing.T) {
 	putSecretValueRequest := &PutSecretValueRequest{
-		Action:        util.PtrString(""),
 		SecretId:      util.PtrString(""),
 		SecretVersion: util.PtrString(""),
 		SecretData:    util.PtrString(""),
@@ -421,7 +403,6 @@ func TestClient_PutSecretValue(t *testing.T) {
 }
 func TestClient_ScheduleKeyDeletion(t *testing.T) {
 	scheduleKeyDeletionRequest := &ScheduleKeyDeletionRequest{
-		Action:              util.PtrString(""),
 		KeyId:               util.PtrString(""),
 		PendingWindowInDays: util.PtrInt32(int32(0)),
 	}
@@ -441,7 +422,6 @@ func TestClient_ScheduleKeyDeletion(t *testing.T) {
 }
 func TestClient_Sign(t *testing.T) {
 	signRequest := &SignRequest{
-		Action:      util.PtrString(""),
 		KeyId:       util.PtrString(""),
 		Algorithm:   util.PtrString(""),
 		Message:     util.PtrString(""),
@@ -464,7 +444,6 @@ func TestClient_Sign(t *testing.T) {
 }
 func TestClient_Verify(t *testing.T) {
 	verifyRequest := &VerifyRequest{
-		Action:      util.PtrString(""),
 		KeyId:       util.PtrString(""),
 		Algorithm:   util.PtrString(""),
 		Signature:   util.PtrString(""),
