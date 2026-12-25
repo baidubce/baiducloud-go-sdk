@@ -256,8 +256,6 @@ func (c *Client) ListStatelessCfw(request *ListStatelessCfwRequest) (*ListStatel
 	err := bce.NewRequestBuilder(c).
 		WithMethod(http.GET).
 		WithURL(getListStatelessCfwUri(VERSION_V1)).
-		WithQueryParamFilter("marker", "cfw-egx34bzjj43k").
-		WithQueryParamFilter("maxKeys", "1").
 		WithQueryParamFilter("marker", util.StringValue(request.Marker)).
 		WithQueryParamFilter("maxKeys", util.Int32Value(request.MaxKeys)).
 		WithResult(result).
