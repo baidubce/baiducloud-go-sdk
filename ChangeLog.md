@@ -1,3 +1,6 @@
+2026-12-25 Version: v0.0.204
+- 涉及产品: KMS，SDK版本更新
+
 2026-12-24 Version: v0.0.203
 - 涉及产品: BLB，keepSessionCookieName字段类型由integer改为string
 
