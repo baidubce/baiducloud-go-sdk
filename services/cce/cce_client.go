@@ -8,6 +8,28 @@ import (
 
 const ()
 
+// BatchCreateDiagnosisTasks
+//
+// PARAMS:
+//   - request: the arguments to BatchCreateDiagnosisTasks
+//
+// RETURNS:
+//   - BatchCreateDiagnosisTasksResponse: The return type of the BatchCreateDiagnosisTasks interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) BatchCreateDiagnosisTasks(request *BatchCreateDiagnosisTasksRequest) (*BatchCreateDiagnosisTasksResponse, error) {
+	result := &BatchCreateDiagnosisTasksResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.POST).
+		WithURL(getBatchCreateDiagnosisTasksUri(util.StringValue(request.ClusterID))).
+		WithBody(request).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
 // CheckAuxiliaryIPCIDR
 //
 // PARAMS:
@@ -117,6 +139,28 @@ func (c *Client) CreateAnAutoscalerV2(request *CreateAnAutoscalerV2Request) (*Cr
 	return result, nil
 }
 
+// CreateDiagnosisTask
+//
+// PARAMS:
+//   - request: the arguments to CreateDiagnosisTask
+//
+// RETURNS:
+//   - CreateDiagnosisTaskResponse: The return type of the CreateDiagnosisTask interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) CreateDiagnosisTask(request *CreateDiagnosisTaskRequest) (*CreateDiagnosisTaskResponse, error) {
+	result := &CreateDiagnosisTaskResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.POST).
+		WithURL(getCreateDiagnosisTaskUri(util.StringValue(request.ClusterID))).
+		WithBody(request).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
 // CreateExpansionNodeGroupTaskV2
 //
 // PARAMS:
@@ -132,6 +176,27 @@ func (c *Client) CreateExpansionNodeGroupTaskV2(request *CreateExpansionNodeGrou
 		WithURL(getCreateExpansionNodeGroupTaskV2Uri(util.StringValue(request.ClusterID), util.StringValue(request.InstanceGroupID))).
 		WithQueryParamFilter("upToReplicas", util.Int32Value(request.UpToReplicas)).
 		WithQueryParamFilter("upReplicas", util.Int32Value(request.UpReplicas)).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// CreateInspection
+//
+// PARAMS:
+//   - request: the arguments to CreateInspection
+//
+// RETURNS:
+//   - CreateInspectionResponse: The return type of the CreateInspection interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) CreateInspection(request *CreateInspectionRequest) (*CreateInspectionResponse, error) {
+	result := &CreateInspectionResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.POST).
+		WithURL(getCreateInspectionUri(util.StringValue(request.ClusterID))).
 		WithResult(result).
 		Do()
 	if err != nil {
@@ -207,6 +272,84 @@ func (c *Client) DeleteNodesClusterScalingV2(request *DeleteNodesClusterScalingV
 	return result, nil
 }
 
+// GetDiagnosisReportDetail
+//
+// PARAMS:
+//   - request: the arguments to GetDiagnosisReportDetail
+//
+// RETURNS:
+//   - GetDiagnosisReportDetailResponse: The return type of the GetDiagnosisReportDetail interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) GetDiagnosisReportDetail(request *GetDiagnosisReportDetailRequest) (*GetDiagnosisReportDetailResponse, error) {
+	result := &GetDiagnosisReportDetailResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.GET).
+		WithURL(getGetDiagnosisReportDetailUri(util.StringValue(request.ClusterID), util.StringValue(request.TaskID))).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// GetInspectionItems
+//
+// PARAMS:
+//   - request: the arguments to GetInspectionItems
+//
+// RETURNS:
+
+// - error: nil if success otherwise the specific error
+func (c *Client) GetInspectionItems(request *GetInspectionItemsRequest) error {
+	return bce.NewRequestBuilder(c).
+		WithMethod(http.GET).
+		WithURL(getGetInspectionItemsUri(util.StringValue(request.ClusterID))).
+		Do()
+}
+
+// GetInspectionSubscriptionConfig
+//
+// PARAMS:
+//   - request: the arguments to GetInspectionSubscriptionConfig
+//
+// RETURNS:
+//   - GetInspectionSubscriptionConfigResponse: The return type of the GetInspectionSubscriptionConfig interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) GetInspectionSubscriptionConfig(request *GetInspectionSubscriptionConfigRequest) (*GetInspectionSubscriptionConfigResponse, error) {
+	result := &GetInspectionSubscriptionConfigResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.GET).
+		WithURL(getGetInspectionSubscriptionConfigUri(util.StringValue(request.ClusterID))).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// GetLatestReport
+//
+// PARAMS:
+//   - request: the arguments to GetLatestReport
+//
+// RETURNS:
+//   - GetLatestReportResponse: The return type of the GetLatestReport interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) GetLatestReport(request *GetLatestReportRequest) (*GetLatestReportResponse, error) {
+	result := &GetLatestReportResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.GET).
+		WithURL(getGetLatestReportUri(util.StringValue(request.ClusterID))).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
 // GetNodeDetailsV2
 //
 // PARAMS:
@@ -264,6 +407,75 @@ func (c *Client) GetPackageListV2(request *GetPackageListV2Request) (*GetPackage
 		WithURL(getGetPackageListV2Uri()).
 		WithQueryParamFilter("type", util.StringValue(request.Type)).
 		WithBody(request).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// GetReportByTaskID
+//
+// PARAMS:
+//   - request: the arguments to GetReportByTaskID
+//
+// RETURNS:
+//   - GetReportByTaskIDResponse: The return type of the GetReportByTaskID interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) GetReportByTaskID(request *GetReportByTaskIDRequest) (*GetReportByTaskIDResponse, error) {
+	result := &GetReportByTaskIDResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.GET).
+		WithURL(getGetReportByTaskIDUri(util.StringValue(request.ClusterID), util.StringValue(request.TaskID))).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// GetReportConfig
+//
+// PARAMS:
+//   - request: the arguments to GetReportConfig
+//
+// RETURNS:
+//   - GetReportConfigResponse: The return type of the GetReportConfig interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) GetReportConfig(request *GetReportConfigRequest) (*GetReportConfigResponse, error) {
+	result := &GetReportConfigResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.GET).
+		WithURL(getGetReportConfigUri(util.StringValue(request.ClusterID))).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// GetReportList
+//
+// PARAMS:
+//   - request: the arguments to GetReportList
+//
+// RETURNS:
+//   - GetReportListResponse: The return type of the GetReportList interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) GetReportList(request *GetReportListRequest) (*GetReportListResponse, error) {
+	result := &GetReportListResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.GET).
+		WithURL(getGetReportListUri(util.StringValue(request.ClusterID))).
+		WithQueryParamFilter("pageNo", util.Int32Value(request.PageNo)).
+		WithQueryParamFilter("pageSize", util.Int32Value(request.PageSize)).
+		WithQueryParamFilter("order", util.StringValue(request.Order)).
+		WithQueryParamFilter("orderBy", util.StringValue(request.OrderBy)).
+		WithQueryParamFilter("inspectionType", util.StringValue(request.InspectionType)).
+		WithQueryParamFilter("inspectionStatus", util.StringValue(request.InspectionStatus)).
 		WithResult(result).
 		Do()
 	if err != nil {
@@ -346,6 +558,48 @@ func (c *Client) GetTheListOfClusterNodesV2(request *GetTheListOfClusterNodesV2R
 		WithQueryParamFilter("order", util.StringValue(request.Order)).
 		WithQueryParamFilter("pageNo", util.Int32Value(request.PageNo)).
 		WithQueryParamFilter("pageSize", util.Int32Value(request.PageSize)).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// HasInspectingTask
+//
+// PARAMS:
+//   - request: the arguments to HasInspectingTask
+//
+// RETURNS:
+
+// - error: nil if success otherwise the specific error
+func (c *Client) HasInspectingTask(request *HasInspectingTaskRequest) error {
+	return bce.NewRequestBuilder(c).
+		WithMethod(http.GET).
+		WithURL(getHasInspectingTaskUri(util.StringValue(request.ClusterID))).
+		Do()
+}
+
+// ListDiagnosisReports
+//
+// PARAMS:
+//   - request: the arguments to ListDiagnosisReports
+//
+// RETURNS:
+//   - ListDiagnosisReportsResponse: The return type of the ListDiagnosisReports interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) ListDiagnosisReports(request *ListDiagnosisReportsRequest) (*ListDiagnosisReportsResponse, error) {
+	result := &ListDiagnosisReportsResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.GET).
+		WithURL(getListDiagnosisReportsUri(util.StringValue(request.ClusterID))).
+		WithQueryParamFilter("type", util.StringValue(request.Type)).
+		WithQueryParamFilter("pageNo", util.Int32Value(request.PageNo)).
+		WithQueryParamFilter("pageSize", util.Int32Value(request.PageSize)).
+		WithQueryParamFilter("order", util.StringValue(request.Order)).
+		WithQueryParamFilter("orderBy", util.StringValue(request.OrderBy)).
+		WithQueryParamFilter("resultFilter", util.StringValue(request.ResultFilter)).
 		WithResult(result).
 		Do()
 	if err != nil {
@@ -592,6 +846,37 @@ func (c *Client) UpdateAutoscalerConfigurationV2(request *UpdateAutoscalerConfig
 		return nil, err
 	}
 	return result, nil
+}
+
+// UpdateInspectionItems
+//
+// PARAMS:
+//   - request: the arguments to UpdateInspectionItems
+//
+// RETURNS:
+
+// - error: nil if success otherwise the specific error
+func (c *Client) UpdateInspectionItems(request *UpdateInspectionItemsRequest) error {
+	return bce.NewRequestBuilder(c).
+		WithMethod(http.PUT).
+		WithURL(getUpdateInspectionItemsUri(util.StringValue(request.ClusterID))).
+		Do()
+}
+
+// UpdateInspectionSubscriptionConfig
+//
+// PARAMS:
+//   - request: the arguments to UpdateInspectionSubscriptionConfig
+//
+// RETURNS:
+
+// - error: nil if success otherwise the specific error
+func (c *Client) UpdateInspectionSubscriptionConfig(request *UpdateInspectionSubscriptionConfigRequest) error {
+	return bce.NewRequestBuilder(c).
+		WithMethod(http.PUT).
+		WithURL(getUpdateInspectionSubscriptionConfigUri(util.StringValue(request.ClusterID))).
+		WithBody(request).
+		Do()
 }
 
 // UpdateNodeAttributesV2

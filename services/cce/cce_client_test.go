@@ -69,6 +69,26 @@ func ExpectEqual(alert func(format string, args ...interface{}),
 	return true
 }
 
+func TestClient_BatchCreateDiagnosisTasks(t *testing.T) {
+	batchCreateDiagnosisTasksRequest := &BatchCreateDiagnosisTasksRequest{
+		ClusterID: util.PtrString(""),
+		CceType:   util.PtrString(""),
+		Targets:   []*Target{},
+	}
+	result := &BatchCreateDiagnosisTasksResponse{}
+	result, err := CCE_CLIENT.BatchCreateDiagnosisTasks(batchCreateDiagnosisTasksRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
 func TestClient_CheckAuxiliaryIPCIDR(t *testing.T) {
 	checkAuxiliaryIPCIDRRequest := &CheckAuxiliaryIPCIDRRequest{
 		IpVersion:         util.PtrString(""),
@@ -188,6 +208,36 @@ func TestClient_CreateAnAutoscalerV2(t *testing.T) {
 	fmt.Println(string(data))
 	ExpectEqual(t.Errorf, nil, err)
 }
+func TestClient_CreateDiagnosisTask(t *testing.T) {
+	Target := &Target{
+		NodeName:  util.PtrString(""),
+		Namespace: util.PtrString(""),
+		PodName:   util.PtrString(""),
+	}
+	ExistedOption := &ExistedOption{
+		ExistedTask: util.PtrBool(false),
+		TaskId:      util.PtrString(""),
+	}
+	createDiagnosisTaskRequest := &CreateDiagnosisTaskRequest{
+		ClusterID:     util.PtrString(""),
+		CceType:       util.PtrString(""),
+		Target:        Target,
+		ExistedOption: ExistedOption,
+	}
+	result := &CreateDiagnosisTaskResponse{}
+	result, err := CCE_CLIENT.CreateDiagnosisTask(createDiagnosisTaskRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
 func TestClient_CreateExpansionNodeGroupTaskV2(t *testing.T) {
 	createExpansionNodeGroupTaskV2Request := &CreateExpansionNodeGroupTaskV2Request{
 		ClusterID:       util.PtrString(""),
@@ -197,6 +247,24 @@ func TestClient_CreateExpansionNodeGroupTaskV2(t *testing.T) {
 	}
 	result := &CreateExpansionNodeGroupTaskV2Response{}
 	result, err := CCE_CLIENT.CreateExpansionNodeGroupTaskV2(createExpansionNodeGroupTaskV2Request)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_CreateInspection(t *testing.T) {
+	createInspectionRequest := &CreateInspectionRequest{
+		ClusterID: util.PtrString(""),
+	}
+	result := &CreateInspectionResponse{}
+	result, err := CCE_CLIENT.CreateInspection(createInspectionRequest)
 	if err != nil {
 		fmt.Println("request failed:", err)
 		return
@@ -314,6 +382,68 @@ func TestClient_DeleteNodesClusterScalingV2(t *testing.T) {
 	fmt.Println(string(data))
 	ExpectEqual(t.Errorf, nil, err)
 }
+func TestClient_GetDiagnosisReportDetail(t *testing.T) {
+	getDiagnosisReportDetailRequest := &GetDiagnosisReportDetailRequest{
+		ClusterID: util.PtrString(""),
+		TaskID:    util.PtrString(""),
+	}
+	result := &GetDiagnosisReportDetailResponse{}
+	result, err := CCE_CLIENT.GetDiagnosisReportDetail(getDiagnosisReportDetailRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_GetInspectionItems(t *testing.T) {
+	getInspectionItemsRequest := &GetInspectionItemsRequest{
+		ClusterID: util.PtrString(""),
+	}
+	err := CCE_CLIENT.GetInspectionItems(getInspectionItemsRequest)
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_GetInspectionSubscriptionConfig(t *testing.T) {
+	getInspectionSubscriptionConfigRequest := &GetInspectionSubscriptionConfigRequest{
+		ClusterID: util.PtrString(""),
+	}
+	result := &GetInspectionSubscriptionConfigResponse{}
+	result, err := CCE_CLIENT.GetInspectionSubscriptionConfig(getInspectionSubscriptionConfigRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_GetLatestReport(t *testing.T) {
+	getLatestReportRequest := &GetLatestReportRequest{
+		ClusterID: util.PtrString(""),
+	}
+	result := &GetLatestReportResponse{}
+	result, err := CCE_CLIENT.GetLatestReport(getLatestReportRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
 func TestClient_GetNodeDetailsV2(t *testing.T) {
 	getNodeDetailsV2Request := &GetNodeDetailsV2Request{
 		ClusterID:  util.PtrString(""),
@@ -359,6 +489,67 @@ func TestClient_GetPackageListV2(t *testing.T) {
 	}
 	result := &GetPackageListV2Response{}
 	result, err := CCE_CLIENT.GetPackageListV2(getPackageListV2Request)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_GetReportByTaskID(t *testing.T) {
+	getReportByTaskIDRequest := &GetReportByTaskIDRequest{
+		ClusterID: util.PtrString(""),
+		TaskID:    util.PtrString(""),
+	}
+	result := &GetReportByTaskIDResponse{}
+	result, err := CCE_CLIENT.GetReportByTaskID(getReportByTaskIDRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_GetReportConfig(t *testing.T) {
+	getReportConfigRequest := &GetReportConfigRequest{
+		ClusterID: util.PtrString(""),
+	}
+	result := &GetReportConfigResponse{}
+	result, err := CCE_CLIENT.GetReportConfig(getReportConfigRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_GetReportList(t *testing.T) {
+	getReportListRequest := &GetReportListRequest{
+		ClusterID:        util.PtrString(""),
+		PageNo:           util.PtrInt32(int32(0)),
+		PageSize:         util.PtrInt32(int32(0)),
+		Order:            util.PtrString(""),
+		OrderBy:          util.PtrString(""),
+		InspectionType:   util.PtrString(""),
+		InspectionStatus: util.PtrString(""),
+	}
+	result := &GetReportListResponse{}
+	result, err := CCE_CLIENT.GetReportList(getReportListRequest)
 	if err != nil {
 		fmt.Println("request failed:", err)
 		return
@@ -432,6 +623,37 @@ func TestClient_GetTheListOfClusterNodesV2(t *testing.T) {
 	}
 	result := &GetTheListOfClusterNodesV2Response{}
 	result, err := CCE_CLIENT.GetTheListOfClusterNodesV2(getTheListOfClusterNodesV2Request)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_HasInspectingTask(t *testing.T) {
+	hasInspectingTaskRequest := &HasInspectingTaskRequest{
+		ClusterID: util.PtrString(""),
+	}
+	err := CCE_CLIENT.HasInspectingTask(hasInspectingTaskRequest)
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_ListDiagnosisReports(t *testing.T) {
+	listDiagnosisReportsRequest := &ListDiagnosisReportsRequest{
+		ClusterID:    util.PtrString(""),
+		Type:         util.PtrString(""),
+		PageNo:       util.PtrInt32(int32(0)),
+		PageSize:     util.PtrInt32(int32(0)),
+		Order:        util.PtrString(""),
+		OrderBy:      util.PtrString(""),
+		ResultFilter: util.PtrString(""),
+	}
+	result := &ListDiagnosisReportsResponse{}
+	result, err := CCE_CLIENT.ListDiagnosisReports(listDiagnosisReportsRequest)
 	if err != nil {
 		fmt.Println("request failed:", err)
 		return
@@ -696,6 +918,31 @@ func TestClient_UpdateAutoscalerConfigurationV2(t *testing.T) {
 		return
 	}
 	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_UpdateInspectionItems(t *testing.T) {
+	updateInspectionItemsRequest := &UpdateInspectionItemsRequest{
+		ClusterID: util.PtrString(""),
+	}
+	err := CCE_CLIENT.UpdateInspectionItems(updateInspectionItemsRequest)
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_UpdateInspectionSubscriptionConfig(t *testing.T) {
+	InspectionConfig := &InspectionConfig{
+		IsInspectionEnabled: util.PtrBool(false),
+		InspectionFrequency: util.PtrString(""),
+	}
+	SubscriptionConfig := &SubscriptionConfig{
+		IsSubscriptionEnabled: util.PtrBool(false),
+		SubscriptionFrequency: util.PtrString(""),
+		ReceiveMethod:         [][]string{},
+	}
+	updateInspectionSubscriptionConfigRequest := &UpdateInspectionSubscriptionConfigRequest{
+		ClusterID:          util.PtrString(""),
+		InspectionConfig:   InspectionConfig,
+		SubscriptionConfig: SubscriptionConfig,
+	}
+	err := CCE_CLIENT.UpdateInspectionSubscriptionConfig(updateInspectionSubscriptionConfigRequest)
 	ExpectEqual(t.Errorf, nil, err)
 }
 func TestClient_UpdateNodeAttributesV2(t *testing.T) {
