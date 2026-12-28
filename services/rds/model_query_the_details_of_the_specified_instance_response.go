@@ -65,7 +65,7 @@ type QueryTheDetailsOfTheSpecifiedInstanceResponse struct {
 	NodeReadReplica       *RoleInfo                 `json:"nodeReadReplica,omitempty"`
 	NodeMaster            *RoleInfo                 `json:"nodeMaster,omitempty"`
 	NodeSlave             *RoleInfo                 `json:"nodeSlave,omitempty"`
-	NodeProxy             *RoleInfo                 `json:"nodeProxy,omitempty"`
+	NodeProxy             *NodeProxyInfo            `json:"nodeProxy,omitempty"`
 	DiskIoType            *string                   `json:"diskIoType,omitempty"`
 	GroupId               *string                   `json:"groupId,omitempty"`
 	GroupName             *string                   `json:"groupName,omitempty"`
