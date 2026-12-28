@@ -271,7 +271,18 @@ func TestClient_ApmExportAlarmPolicies(t *testing.T) {
 		NotifyId:   util.PtrString(""),
 		Format:     util.PtrString(""),
 	}
-	err := APM_CLIENT.ApmExportAlarmPolicies(apmExportAlarmPoliciesRequest)
+	result := &ApmExportAlarmPoliciesResponse{}
+	result, err := APM_CLIENT.ApmExportAlarmPolicies(apmExportAlarmPoliciesRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
 	ExpectEqual(t.Errorf, nil, err)
 }
 func TestClient_ApmUpdateAlarmPolicy(t *testing.T) {
@@ -751,7 +762,7 @@ func TestClient_CreateSkill(t *testing.T) {
 	createSkillRequest := &CreateSkillRequest{
 		Name:        util.PtrString(""),
 		Description: util.PtrString(""),
-		File:        util.PtrString(""),
+		File:        nil,
 	}
 	result := &CreateSkillResponse{}
 	result, err := APM_CLIENT.CreateSkill(createSkillRequest)
@@ -2525,7 +2536,18 @@ func TestClient_ExportAnnotationQueueItems(t *testing.T) {
 		TraceIds:     []*string{},
 		ExportFormat: util.PtrString(""),
 	}
-	err := APM_CLIENT.ExportAnnotationQueueItems(exportAnnotationQueueItemsRequest)
+	result := &ExportAnnotationQueueItemsResponse{}
+	result, err := APM_CLIENT.ExportAnnotationQueueItems(exportAnnotationQueueItemsRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
 	ExpectEqual(t.Errorf, nil, err)
 }
 func TestClient_ExportCompareExperimentResults(t *testing.T) {
@@ -2541,7 +2563,18 @@ func TestClient_ExportCompareExperimentResults(t *testing.T) {
 		ExportFormat:           util.PtrString(""),
 		ExportContents:         []*string{},
 	}
-	err := APM_CLIENT.ExportCompareExperimentResults(exportCompareExperimentResultsRequest)
+	result := &ExportCompareExperimentResultsResponse{}
+	result, err := APM_CLIENT.ExportCompareExperimentResults(exportCompareExperimentResultsRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
 	ExpectEqual(t.Errorf, nil, err)
 }
 func TestClient_ExportDatasetRecords(t *testing.T) {
@@ -2551,7 +2584,18 @@ func TestClient_ExportDatasetRecords(t *testing.T) {
 		ExportFormat: util.PtrString(""),
 		ExportCount:  util.PtrInt32(int32(0)),
 	}
-	err := APM_CLIENT.ExportDatasetRecords(exportDatasetRecordsRequest)
+	result := &ExportDatasetRecordsResponse{}
+	result, err := APM_CLIENT.ExportDatasetRecords(exportDatasetRecordsRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
 	ExpectEqual(t.Errorf, nil, err)
 }
 func TestClient_ExportExperimentResults(t *testing.T) {
@@ -2565,7 +2609,18 @@ func TestClient_ExportExperimentResults(t *testing.T) {
 		ExportFormat:      util.PtrString(""),
 		ExportContents:    []*string{},
 	}
-	err := APM_CLIENT.ExportExperimentResults(exportExperimentResultsRequest)
+	result := &ExportExperimentResultsResponse{}
+	result, err := APM_CLIENT.ExportExperimentResults(exportExperimentResultsRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
 	ExpectEqual(t.Errorf, nil, err)
 }
 func TestClient_ExportTrajectories(t *testing.T) {
@@ -2578,7 +2633,18 @@ func TestClient_ExportTrajectories(t *testing.T) {
 		ExportFormat: util.PtrString(""),
 		ExportCount:  util.PtrInt32(int32(0)),
 	}
-	err := APM_CLIENT.ExportTrajectories(exportTrajectoriesRequest)
+	result := &ExportTrajectoriesResponse{}
+	result, err := APM_CLIENT.ExportTrajectories(exportTrajectoriesRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
 	ExpectEqual(t.Errorf, nil, err)
 }
 func TestClient_PreviewDatasetRecords(t *testing.T) {
@@ -3014,7 +3080,7 @@ func TestClient_UpdateSkill(t *testing.T) {
 	updateSkillRequest := &UpdateSkillRequest{
 		Id:          util.PtrString(""),
 		Description: util.PtrString(""),
-		File:        util.PtrString(""),
+		File:        nil,
 	}
 	result := &UpdateSkillResponse{}
 	result, err := APM_CLIENT.UpdateSkill(updateSkillRequest)

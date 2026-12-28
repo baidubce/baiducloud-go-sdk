@@ -1,6 +1,8 @@
 package apm
 
 import (
+	"fmt"
+
 	"github.com/baidubce/baiducloud-go-sdk/bce"
 	"github.com/baidubce/baiducloud-go-sdk/core/http"
 	"github.com/baidubce/baiducloud-go-sdk/core/util"
@@ -199,15 +201,23 @@ func (c *Client) ApmDescribeAlarms(request *ApmDescribeAlarmsRequest) (*ApmDescr
 //   - request: the arguments to ApmExportAlarmPolicies
 //
 // RETURNS:
-
-// - error: nil if success otherwise the specific error
-func (c *Client) ApmExportAlarmPolicies(request *ApmExportAlarmPoliciesRequest) error {
-	return bce.NewRequestBuilder(c).
+//   - ApmExportAlarmPoliciesResponse: The return type of the ApmExportAlarmPolicies interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) ApmExportAlarmPolicies(request *ApmExportAlarmPoliciesRequest) (*ApmExportAlarmPoliciesResponse, error) {
+	result := &ApmExportAlarmPoliciesResponse{}
+	var streamResp bce.StreamResponse
+	err := bce.NewRequestBuilder(c).
 		WithMethod(http.POST).
 		WithURL(getApmExportAlarmPoliciesUri()).
 		WithQueryParamFilter("action", "ExportAlarmPolicies").
 		WithBody(request).
+		WithStreamResult(&streamResp).
 		Do()
+	if err != nil {
+		return nil, err
+	}
+	result.ObjectContent = streamResp.Body
+	return result, nil
 }
 
 // ApmUpdateAlarmPolicy
@@ -610,14 +620,11 @@ func (c *Client) CreateScoreConfig(request *CreateScoreConfigRequest) (*CreateSc
 //   - CreateSkillResponse: The return type of the CreateSkill interface.
 //   - error: nil if success otherwise the specific error
 func (c *Client) CreateSkill(request *CreateSkillRequest) (*CreateSkillResponse, error) {
+	if request == nil {
+		return nil, fmt.Errorf("apm: CreateSkill request is required")
+	}
 	result := &CreateSkillResponse{}
-	err := bce.NewRequestBuilder(c).
-		WithMethod(http.POST).
-		WithURL(getCreateSkillUri()).
-		WithQueryParamFilter("action", "CreateSkill").
-		WithBody(request).
-		WithResult(result).
-		Do()
+	err := c.uploadSkill(getCreateSkillUri(), "CreateSkill", "name", request.Name, request.Description, request.File, result)
 	if err != nil {
 		return nil, err
 	}
@@ -2511,15 +2518,23 @@ func (c *Client) DescribeTrajectoryPipeline() (*DescribeTrajectoryPipelineRespon
 //   - request: the arguments to ExportAnnotationQueueItems
 //
 // RETURNS:
-
-// - error: nil if success otherwise the specific error
-func (c *Client) ExportAnnotationQueueItems(request *ExportAnnotationQueueItemsRequest) error {
-	return bce.NewRequestBuilder(c).
+//   - ExportAnnotationQueueItemsResponse: The return type of the ExportAnnotationQueueItems interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) ExportAnnotationQueueItems(request *ExportAnnotationQueueItemsRequest) (*ExportAnnotationQueueItemsResponse, error) {
+	result := &ExportAnnotationQueueItemsResponse{}
+	var streamResp bce.StreamResponse
+	err := bce.NewRequestBuilder(c).
 		WithMethod(http.POST).
 		WithURL(getExportAnnotationQueueItemsUri()).
 		WithQueryParamFilter("action", "ExportAnnotationQueueItems").
 		WithBody(request).
+		WithStreamResult(&streamResp).
 		Do()
+	if err != nil {
+		return nil, err
+	}
+	result.ObjectContent = streamResp.Body
+	return result, nil
 }
 
 // ExportCompareExperimentResults
@@ -2528,15 +2543,23 @@ func (c *Client) ExportAnnotationQueueItems(request *ExportAnnotationQueueItemsR
 //   - request: the arguments to ExportCompareExperimentResults
 //
 // RETURNS:
-
-// - error: nil if success otherwise the specific error
-func (c *Client) ExportCompareExperimentResults(request *ExportCompareExperimentResultsRequest) error {
-	return bce.NewRequestBuilder(c).
+//   - ExportCompareExperimentResultsResponse: The return type of the ExportCompareExperimentResults interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) ExportCompareExperimentResults(request *ExportCompareExperimentResultsRequest) (*ExportCompareExperimentResultsResponse, error) {
+	result := &ExportCompareExperimentResultsResponse{}
+	var streamResp bce.StreamResponse
+	err := bce.NewRequestBuilder(c).
 		WithMethod(http.POST).
 		WithURL(getExportCompareExperimentResultsUri()).
 		WithQueryParamFilter("action", "ExportCompareExperimentResults").
 		WithBody(request).
+		WithStreamResult(&streamResp).
 		Do()
+	if err != nil {
+		return nil, err
+	}
+	result.ObjectContent = streamResp.Body
+	return result, nil
 }
 
 // ExportDatasetRecords
@@ -2545,15 +2568,23 @@ func (c *Client) ExportCompareExperimentResults(request *ExportCompareExperiment
 //   - request: the arguments to ExportDatasetRecords
 //
 // RETURNS:
-
-// - error: nil if success otherwise the specific error
-func (c *Client) ExportDatasetRecords(request *ExportDatasetRecordsRequest) error {
-	return bce.NewRequestBuilder(c).
+//   - ExportDatasetRecordsResponse: The return type of the ExportDatasetRecords interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) ExportDatasetRecords(request *ExportDatasetRecordsRequest) (*ExportDatasetRecordsResponse, error) {
+	result := &ExportDatasetRecordsResponse{}
+	var streamResp bce.StreamResponse
+	err := bce.NewRequestBuilder(c).
 		WithMethod(http.POST).
 		WithURL(getExportDatasetRecordsUri()).
 		WithQueryParamFilter("action", "ExportDatasetRecords").
 		WithBody(request).
+		WithStreamResult(&streamResp).
 		Do()
+	if err != nil {
+		return nil, err
+	}
+	result.ObjectContent = streamResp.Body
+	return result, nil
 }
 
 // ExportExperimentResults
@@ -2562,15 +2593,23 @@ func (c *Client) ExportDatasetRecords(request *ExportDatasetRecordsRequest) erro
 //   - request: the arguments to ExportExperimentResults
 //
 // RETURNS:
-
-// - error: nil if success otherwise the specific error
-func (c *Client) ExportExperimentResults(request *ExportExperimentResultsRequest) error {
-	return bce.NewRequestBuilder(c).
+//   - ExportExperimentResultsResponse: The return type of the ExportExperimentResults interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) ExportExperimentResults(request *ExportExperimentResultsRequest) (*ExportExperimentResultsResponse, error) {
+	result := &ExportExperimentResultsResponse{}
+	var streamResp bce.StreamResponse
+	err := bce.NewRequestBuilder(c).
 		WithMethod(http.POST).
 		WithURL(getExportExperimentResultsUri()).
 		WithQueryParamFilter("action", "ExportExperimentResults").
 		WithBody(request).
+		WithStreamResult(&streamResp).
 		Do()
+	if err != nil {
+		return nil, err
+	}
+	result.ObjectContent = streamResp.Body
+	return result, nil
 }
 
 // ExportTrajectories
@@ -2579,15 +2618,23 @@ func (c *Client) ExportExperimentResults(request *ExportExperimentResultsRequest
 //   - request: the arguments to ExportTrajectories
 //
 // RETURNS:
-
-// - error: nil if success otherwise the specific error
-func (c *Client) ExportTrajectories(request *ExportTrajectoriesRequest) error {
-	return bce.NewRequestBuilder(c).
+//   - ExportTrajectoriesResponse: The return type of the ExportTrajectories interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) ExportTrajectories(request *ExportTrajectoriesRequest) (*ExportTrajectoriesResponse, error) {
+	result := &ExportTrajectoriesResponse{}
+	var streamResp bce.StreamResponse
+	err := bce.NewRequestBuilder(c).
 		WithMethod(http.POST).
 		WithURL(getExportTrajectoriesUri()).
 		WithQueryParamFilter("action", "ExportTrajectories").
 		WithBody(request).
+		WithStreamResult(&streamResp).
 		Do()
+	if err != nil {
+		return nil, err
+	}
+	result.ObjectContent = streamResp.Body
+	return result, nil
 }
 
 // PreviewDatasetRecords
@@ -2967,14 +3014,11 @@ func (c *Client) UpdateServiceConfig(request *UpdateServiceConfigRequest) (*Upda
 //   - UpdateSkillResponse: The return type of the UpdateSkill interface.
 //   - error: nil if success otherwise the specific error
 func (c *Client) UpdateSkill(request *UpdateSkillRequest) (*UpdateSkillResponse, error) {
+	if request == nil {
+		return nil, fmt.Errorf("apm: UpdateSkill request is required")
+	}
 	result := &UpdateSkillResponse{}
-	err := bce.NewRequestBuilder(c).
-		WithMethod(http.POST).
-		WithURL(getUpdateSkillUri()).
-		WithQueryParamFilter("action", "UpdateSkill").
-		WithBody(request).
-		WithResult(result).
-		Do()
+	err := c.uploadSkill(getUpdateSkillUri(), "UpdateSkill", "id", request.Id, request.Description, request.File, result)
 	if err != nil {
 		return nil, err
 	}

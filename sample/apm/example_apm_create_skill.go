@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"github.com/baidubce/baiducloud-go-sdk/core/util"
 	"github.com/baidubce/baiducloud-go-sdk/services/apm"
+	"os"
 )
 
 func CreateSkill() {
@@ -18,10 +19,16 @@ func CreateSkill() {
 		fmt.Println("create client err:", err)
 		return
 	}
+	file, err := os.Open("skill.zip")
+	if err != nil {
+		fmt.Println("open file err:", err)
+		return
+	}
+	defer file.Close()
 	createSkillRequest := &apm.CreateSkillRequest{
-		Name:        util.PtrString(""),
-		Description: util.PtrString(""),
-		File:        util.PtrString(""),
+		Name:        util.PtrString("order-check"),
+		Description: util.PtrString("Validate orders"),
+		File:        file,
 	}
 	result, err := client.CreateSkill(createSkillRequest)
 	if err != nil {

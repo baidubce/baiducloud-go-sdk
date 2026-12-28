@@ -4,6 +4,8 @@ import (
 	"fmt"
 	"github.com/baidubce/baiducloud-go-sdk/core/util"
 	"github.com/baidubce/baiducloud-go-sdk/services/apm"
+	"io"
+	"os"
 )
 
 func ApmExportAlarmPolicies() {
@@ -27,9 +29,12 @@ func ApmExportAlarmPolicies() {
 		NotifyId:   util.PtrString(""),
 		Format:     util.PtrString(""),
 	}
-	err = client.ApmExportAlarmPolicies(apmExportAlarmPoliciesRequest)
+	result, err := client.ApmExportAlarmPolicies(apmExportAlarmPoliciesRequest)
 	if err != nil {
 		// 此处仅做打印展示，请谨慎对待异常处理，在工程项目中切勿直接忽略异常。
 		fmt.Println("request failed:", err)
+		return
 	}
+	defer result.ObjectContent.Close()
+	io.Copy(os.Stdout, result.ObjectContent)
 }

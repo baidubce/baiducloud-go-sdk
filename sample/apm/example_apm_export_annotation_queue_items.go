@@ -4,6 +4,8 @@ import (
 	"fmt"
 	"github.com/baidubce/baiducloud-go-sdk/core/util"
 	"github.com/baidubce/baiducloud-go-sdk/services/apm"
+	"io"
+	"os"
 )
 
 func ExportAnnotationQueueItems() {
@@ -22,9 +24,12 @@ func ExportAnnotationQueueItems() {
 		TraceIds:     []*string{},
 		ExportFormat: util.PtrString(""),
 	}
-	err = client.ExportAnnotationQueueItems(exportAnnotationQueueItemsRequest)
+	result, err := client.ExportAnnotationQueueItems(exportAnnotationQueueItemsRequest)
 	if err != nil {
 		// 此处仅做打印展示，请谨慎对待异常处理，在工程项目中切勿直接忽略异常。
 		fmt.Println("request failed:", err)
+		return
 	}
+	defer result.ObjectContent.Close()
+	io.Copy(os.Stdout, result.ObjectContent)
 }
