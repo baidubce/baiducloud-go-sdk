@@ -1,3 +1,6 @@
+2026-12-28 Version: v0.0.215
+- 涉及产品: AIHC，SDK版本更新
+
 2026-12-28 Version: v0.0.214
 - 涉及产品: CPROM，远程读URL字段由path迁移至query
 
