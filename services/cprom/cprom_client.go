@@ -636,7 +636,8 @@ func (c *Client) RemoteRead(request *RemoteReadRequest) (*RemoteReadResponse, er
 	result := &RemoteReadResponse{}
 	err := bce.NewRequestBuilder(c).
 		WithMethod(http.POST).
-		WithURL(getRemoteReadUri(util.StringValue(request.RemoteReadUrl))).
+		WithURL(getRemoteReadUri()).
+		WithQueryParamFilter("remoteReadUrl", util.StringValue(request.RemoteReadUrl)).
 		WithBody(request).
 		WithResult(result).
 		Do()

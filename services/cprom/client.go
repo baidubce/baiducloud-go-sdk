@@ -150,7 +150,7 @@ func getListRelatedCloudProductsUri() string {
 func getListServiceMonitorsUri() string {
 	return bce.URI_PREFIX + CONSTANT_V2 + bce.URI_PREFIX + CONSTANT_SERVICE_MONITOR
 }
-func getRemoteReadUri(RemoteReadUrl string) string {
+func getRemoteReadUri() string {
 	return bce.URI_PREFIX + CONSTANT_PROMETHEUS + bce.URI_PREFIX + CONSTANT_API + bce.URI_PREFIX + CONSTANT_V1 + bce.URI_PREFIX + CONSTANT_QUERY_RANGE
 }
 func getRemoteWriteUri(RemoteWriteUrl string) string {

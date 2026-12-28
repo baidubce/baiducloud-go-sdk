@@ -36,7 +36,9 @@ func init() {
 	confObj := &Conf{}
 	decoder.Decode(confObj)
 
+	// ==== AK/SK 鉴权 ====
 	CPROM_CLIENT, _ = NewClient(confObj.AK, confObj.SK, confObj.Endpoint)
+
 	log.SetLogLevel(log.WARN)
 }
 
@@ -118,8 +120,8 @@ func TestClient_CreateAlert(t *testing.T) {
 		NotifyRuleId: util.PtrString(""),
 		Enable:       util.PtrBool(false),
 		Severity:     util.PtrString(""),
-		Labels:       nil,
-		Annotations:  nil,
+		Labels:       &Labels,
+		Annotations:  &Annotations,
 	}
 	result := &CreateAlertResponse{}
 	result, err := CPROM_CLIENT.CreateAlert(createAlertRequest)
@@ -666,8 +668,8 @@ func TestClient_UpdateAlert(t *testing.T) {
 		NotifyRuleId:   util.PtrString(""),
 		Severity:       util.PtrString(""),
 		Enable:         util.PtrBool(false),
-		Labels:         nil,
-		Annotations:    nil,
+		Labels:         &Labels,
+		Annotations:    &Annotations,
 	}
 	err := CPROM_CLIENT.UpdateAlert(updateAlertRequest)
 	ExpectEqual(t.Errorf, nil, err)

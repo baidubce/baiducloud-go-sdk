@@ -7,15 +7,18 @@ import (
 )
 
 func UpdateAlert() {
-	// 设置Client的Access Key ID和Secret Access Key，获取AKSK详见:https://cloud.baidu.com/doc/Reference/s/9jwvz2egb
-	ak, sk, endpoint := "Your Ak", "Your Sk", "Your endpoint"
+	endpoint := "Your Endpoint"
+
+	// ==== AK/SK 鉴权 ====
+	ak, sk := "Your Ak", "Your Sk"
 	client, err := cprom.NewClient(ak, sk, endpoint)
+
 	if err != nil {
 		fmt.Println("create client err:", err)
 		return
 	}
-	labels := make(map[string]string)
-	annotations := make(map[string]string)
+	Labels := make(map[string]string)
+	Annotations := make(map[string]string)
 	updateAlertRequest := &cprom.UpdateAlertRequest{
 		AlertingRuleId: util.PtrString(""),
 		InstanceId:     util.PtrString(""),
@@ -26,8 +29,8 @@ func UpdateAlert() {
 		NotifyRuleId:   util.PtrString(""),
 		Severity:       util.PtrString(""),
 		Enable:         util.PtrBool(false),
-		Labels:         &labels,
-		Annotations:    &annotations,
+		Labels:         &Labels,
+		Annotations:    &Annotations,
 	}
 	err = client.UpdateAlert(updateAlertRequest)
 	if err != nil {
