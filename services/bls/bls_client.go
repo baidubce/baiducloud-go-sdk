@@ -329,7 +329,6 @@ func (c *Client) CreateLogReduce(request *CreateLogReduceRequest) (*CreateLogRed
 		WithMethod(http.POST).
 		WithURL(getCreateLogReduceUri(VERSION_V3)).
 		WithQueryParamFilter("action", "CreateLogReduce").
-		WithQueryParamFilter("action", util.StringValue(request.Action)).
 		WithBody(request).
 		WithResult(result).
 		Do()
@@ -850,7 +849,6 @@ func (c *Client) DescribeLogReduceResult(request *DescribeLogReduceResultRequest
 		WithMethod(http.POST).
 		WithURL(getDescribeLogReduceResultUri(VERSION_V3)).
 		WithQueryParamFilter("action", "DescribeLogReduceResult").
-		WithQueryParamFilter("action", util.StringValue(request.Action)).
 		WithBody(request).
 		WithResult(result).
 		Do()
@@ -874,7 +872,6 @@ func (c *Client) DescribeLogReduceSample(request *DescribeLogReduceSampleRequest
 		WithMethod(http.POST).
 		WithURL(getDescribeLogReduceSampleUri(VERSION_V3)).
 		WithQueryParamFilter("action", "DescribeLogReduceSample").
-		WithQueryParamFilter("action", util.StringValue(request.Action)).
 		WithBody(request).
 		WithResult(result).
 		Do()
@@ -1594,7 +1591,6 @@ func (c *Client) ParseSampleLogV3(request *ParseSampleLogV3Request) (*ParseSampl
 		WithMethod(http.POST).
 		WithURL(getParseSampleLogV3Uri(VERSION_V3)).
 		WithQueryParam("parse", "").
-		WithQueryParamFilter("parse", util.StringValue(request.Parse)).
 		WithBody(request).
 		WithResult(result).
 		Do()

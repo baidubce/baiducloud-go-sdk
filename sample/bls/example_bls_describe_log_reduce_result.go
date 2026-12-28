@@ -19,8 +19,7 @@ func DescribeLogReduceResult() {
 		return
 	}
 	describeLogReduceResultRequest := &bls.DescribeLogReduceResultRequest{
-		Action: util.PtrString(""),
-		Id:     util.PtrString(""),
+		Id: util.PtrString(""),
 	}
 	result, err := client.DescribeLogReduceResult(describeLogReduceResultRequest)
 	if err != nil {

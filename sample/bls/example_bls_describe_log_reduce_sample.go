@@ -19,7 +19,6 @@ func DescribeLogReduceSample() {
 		return
 	}
 	describeLogReduceSampleRequest := &bls.DescribeLogReduceSampleRequest{
-		Action:        util.PtrString(""),
 		Id:            util.PtrString(""),
 		Pattern:       util.PtrString(""),
 		PatternRegexp: util.PtrString(""),

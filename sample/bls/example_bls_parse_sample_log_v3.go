@@ -45,7 +45,6 @@ func ParseSampleLogV3() {
 		KeepOriginal:     util.PtrBool(false),
 	}
 	parseSampleLogV3Request := &bls.ParseSampleLogV3Request{
-		Parse:         util.PtrString(""),
 		ProcessType:   util.PtrString(""),
 		ProcessConfig: ProcessConfig,
 	}

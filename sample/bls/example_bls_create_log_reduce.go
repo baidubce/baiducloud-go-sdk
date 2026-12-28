@@ -19,7 +19,6 @@ func CreateLogReduce() {
 		return
 	}
 	createLogReduceRequest := &bls.CreateLogReduceRequest{
-		Action:        util.PtrString(""),
 		Project:       util.PtrString(""),
 		LogstoreName:  util.PtrString(""),
 		LogStreamName: util.PtrString(""),

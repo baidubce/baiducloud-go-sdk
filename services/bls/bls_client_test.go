@@ -345,7 +345,6 @@ func TestClient_CreateIndex(t *testing.T) {
 }
 func TestClient_CreateLogReduce(t *testing.T) {
 	createLogReduceRequest := &CreateLogReduceRequest{
-		Action:        util.PtrString(""),
 		Project:       util.PtrString(""),
 		LogstoreName:  util.PtrString(""),
 		LogStreamName: util.PtrString(""),
@@ -422,7 +421,7 @@ func TestClient_CreateLogStore(t *testing.T) {
 		CaseSensitive:  util.PtrBool(false),
 		IncludeChinese: util.PtrBool(false),
 		Separators:     util.PtrString(""),
-		Fields:         make(map[string]*Field),
+		Fields:         &map[string]*Field{},
 	}
 	createLogStoreRequest := &CreateLogStoreRequest{
 		Project:               util.PtrString(""),
@@ -464,7 +463,7 @@ func TestClient_CreateLogStoreTemplate(t *testing.T) {
 			CaseSensitive:  util.PtrBool(false),
 			IncludeChinese: util.PtrBool(false),
 			Separators:     util.PtrString(""),
-			Fields:         make(map[string]*Field),
+			Fields:         &map[string]*Field{},
 		},
 		Name:             util.PtrString(""),
 		ProjectPatterns:  []*string{},
@@ -937,8 +936,7 @@ func TestClient_DescribeIndex(t *testing.T) {
 }
 func TestClient_DescribeLogReduceResult(t *testing.T) {
 	describeLogReduceResultRequest := &DescribeLogReduceResultRequest{
-		Action: util.PtrString(""),
-		Id:     util.PtrString(""),
+		Id: util.PtrString(""),
 	}
 	result := &DescribeLogReduceResultResponse{}
 	result, err := BLS_CLIENT.DescribeLogReduceResult(describeLogReduceResultRequest)
@@ -956,7 +954,6 @@ func TestClient_DescribeLogReduceResult(t *testing.T) {
 }
 func TestClient_DescribeLogReduceSample(t *testing.T) {
 	describeLogReduceSampleRequest := &DescribeLogReduceSampleRequest{
-		Action:        util.PtrString(""),
 		Id:            util.PtrString(""),
 		Pattern:       util.PtrString(""),
 		PatternRegexp: util.PtrString(""),
@@ -1648,7 +1645,6 @@ func TestClient_ParseSampleLogV3(t *testing.T) {
 		KeepOriginal:     util.PtrBool(false),
 	}
 	parseSampleLogV3Request := &ParseSampleLogV3Request{
-		Parse:         util.PtrString(""),
 		ProcessType:   util.PtrString(""),
 		ProcessConfig: ProcessConfig,
 	}
@@ -2029,7 +2025,7 @@ func TestClient_UpdateLogStoreTemplate(t *testing.T) {
 			CaseSensitive:  util.PtrBool(false),
 			IncludeChinese: util.PtrBool(false),
 			Separators:     util.PtrString(""),
-			Fields:         make(map[string]*Field),
+			Fields:         &map[string]*Field{},
 		},
 		Name:             util.PtrString(""),
 		ProjectPatterns:  []*string{},
