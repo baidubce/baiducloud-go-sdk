@@ -96,6 +96,28 @@ func (c *Client) CheckContainerNetworkCIDR(request *CheckContainerNetworkCIDRReq
 	return result, nil
 }
 
+// CreateAClusterV2
+//
+// PARAMS:
+//   - request: the arguments to CreateAClusterV2
+//
+// RETURNS:
+//   - CreateAClusterV2Response: The return type of the CreateAClusterV2 interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) CreateAClusterV2(request *CreateAClusterV2Request) (*CreateAClusterV2Response, error) {
+	result := &CreateAClusterV2Response{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.POST).
+		WithURL(getCreateAClusterV2Uri()).
+		WithBody(request).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
 // CreateAShrinkingNodeGroupTaskV2
 //
 // PARAMS:
@@ -227,6 +249,30 @@ func (c *Client) CreateNodeGroupV2(request *CreateNodeGroupV2Request) (*CreateNo
 	return result, nil
 }
 
+// DeleteCluster
+//
+// PARAMS:
+//   - request: the arguments to DeleteCluster
+//
+// RETURNS:
+//   - DeleteClusterResponse: The return type of the DeleteCluster interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) DeleteCluster(request *DeleteClusterRequest) (*DeleteClusterResponse, error) {
+	result := &DeleteClusterResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.DELETE).
+		WithURL(getDeleteClusterUri(util.StringValue(request.ClusterID))).
+		WithQueryParamFilter("deleteResource", util.BoolValue(request.DeleteResource)).
+		WithQueryParamFilter("deleteCDSSnapshot", util.BoolValue(request.DeleteCDSSnapshot)).
+		WithQueryParamFilter("moveOut", util.BoolValue(request.MoveOut)).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
 // DeleteNodeGroupV2
 //
 // PARAMS:
@@ -264,6 +310,91 @@ func (c *Client) DeleteNodesClusterScalingV2(request *DeleteNodesClusterScalingV
 		WithMethod(http.PUT).
 		WithURL(getDeleteNodesClusterScalingV2Uri(util.StringValue(request.ClusterID))).
 		WithBody(request).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// GetAdminKubeconfig
+//
+// PARAMS:
+//   - request: the arguments to GetAdminKubeconfig
+//
+// RETURNS:
+//   - GetAdminKubeconfigResponse: The return type of the GetAdminKubeconfig interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) GetAdminKubeconfig(request *GetAdminKubeconfigRequest) (*GetAdminKubeconfigResponse, error) {
+	result := &GetAdminKubeconfigResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.GET).
+		WithURL(getGetAdminKubeconfigUri(util.StringValue(request.ClusterID), util.StringValue(request.Type))).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// GetCluster
+//
+// PARAMS:
+//   - request: the arguments to GetCluster
+//
+// RETURNS:
+//   - GetClusterResponse: The return type of the GetCluster interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) GetCluster(request *GetClusterRequest) (*GetClusterResponse, error) {
+	result := &GetClusterResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.GET).
+		WithURL(getGetClusterUri(util.StringValue(request.ClusterID))).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// GetClusterEventSteps
+//
+// PARAMS:
+//   - request: the arguments to GetClusterEventSteps
+//
+// RETURNS:
+//   - GetClusterEventStepsResponse: The return type of the GetClusterEventSteps interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) GetClusterEventSteps(request *GetClusterEventStepsRequest) (*GetClusterEventStepsResponse, error) {
+	result := &GetClusterEventStepsResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.GET).
+		WithURL(getGetClusterEventStepsUri(util.StringValue(request.ClusterID))).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// GetComponentStatusV2
+//
+// PARAMS:
+//   - request: the arguments to GetComponentStatusV2
+//
+// RETURNS:
+//   - GetComponentStatusV2Response: The return type of the GetComponentStatusV2 interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) GetComponentStatusV2(request *GetComponentStatusV2Request) (*GetComponentStatusV2Response, error) {
+	result := &GetComponentStatusV2Response{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.GET).
+		WithURL(getGetComponentStatusV2Uri(util.StringValue(request.ClusterID))).
+		WithQueryParamFilter("addons", util.StringValue(request.Addons)).
 		WithResult(result).
 		Do()
 	if err != nil {
@@ -581,6 +712,55 @@ func (c *Client) HasInspectingTask(request *HasInspectingTaskRequest) error {
 		Do()
 }
 
+// InstallAddon
+//
+// PARAMS:
+//   - request: the arguments to InstallAddon
+//
+// RETURNS:
+//   - InstallAddonResponse: The return type of the InstallAddon interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) InstallAddon(request *InstallAddonRequest) (*InstallAddonResponse, error) {
+	result := &InstallAddonResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.POST).
+		WithURL(getInstallAddonUri(util.StringValue(request.ClusterID))).
+		WithBody(request).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// ListClusters
+//
+// PARAMS:
+//   - request: the arguments to ListClusters
+//
+// RETURNS:
+//   - ListClustersResponse: The return type of the ListClusters interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) ListClusters(request *ListClustersRequest) (*ListClustersResponse, error) {
+	result := &ListClustersResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.GET).
+		WithURL(getListClustersUri()).
+		WithQueryParamFilter("keywordType", util.StringValue(request.KeywordType)).
+		WithQueryParamFilter("keyword", util.StringValue(request.Keyword)).
+		WithQueryParamFilter("orderBy", util.StringValue(request.OrderBy)).
+		WithQueryParamFilter("order", util.StringValue(request.Order)).
+		WithQueryParamFilter("pageNo", util.Int32Value(request.PageNo)).
+		WithQueryParamFilter("pageSize", util.Int32Value(request.PageSize)).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
 // ListDiagnosisReports
 //
 // PARAMS:
@@ -826,6 +1006,50 @@ func (c *Client) SynchronizeNodeMetadataV2(request *SynchronizeNodeMetadataV2Req
 	return result, nil
 }
 
+// UnInstallAddon
+//
+// PARAMS:
+//   - request: the arguments to UnInstallAddon
+//
+// RETURNS:
+//   - UnInstallAddonResponse: The return type of the UnInstallAddon interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) UnInstallAddon(request *UnInstallAddonRequest) (*UnInstallAddonResponse, error) {
+	result := &UnInstallAddonResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.DELETE).
+		WithURL(getUnInstallAddonUri(util.StringValue(request.ClusterID))).
+		WithBody(request).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// UpdateAddon
+//
+// PARAMS:
+//   - request: the arguments to UpdateAddon
+//
+// RETURNS:
+//   - UpdateAddonResponse: The return type of the UpdateAddon interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) UpdateAddon(request *UpdateAddonRequest) (*UpdateAddonResponse, error) {
+	result := &UpdateAddonResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.PUT).
+		WithURL(getUpdateAddonUri(util.StringValue(request.ClusterID))).
+		WithBody(request).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
 // UpdateAutoscalerConfigurationV2
 //
 // PARAMS:
@@ -839,6 +1063,72 @@ func (c *Client) UpdateAutoscalerConfigurationV2(request *UpdateAutoscalerConfig
 	err := bce.NewRequestBuilder(c).
 		WithMethod(http.PUT).
 		WithURL(getUpdateAutoscalerConfigurationV2Uri(util.StringValue(request.ClusterID))).
+		WithBody(request).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// UpdateClusterCert
+//
+// PARAMS:
+//   - request: the arguments to UpdateClusterCert
+//
+// RETURNS:
+//   - UpdateClusterCertResponse: The return type of the UpdateClusterCert interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) UpdateClusterCert(request *UpdateClusterCertRequest) (*UpdateClusterCertResponse, error) {
+	result := &UpdateClusterCertResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.PUT).
+		WithURL(getUpdateClusterCertUri(util.StringValue(request.ClusterID))).
+		WithBody(request).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// UpdateClusterDeleteProtec
+//
+// PARAMS:
+//   - request: the arguments to UpdateClusterDeleteProtec
+//
+// RETURNS:
+//   - UpdateClusterDeleteProtecResponse: The return type of the UpdateClusterDeleteProtec interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) UpdateClusterDeleteProtec(request *UpdateClusterDeleteProtecRequest) (*UpdateClusterDeleteProtecResponse, error) {
+	result := &UpdateClusterDeleteProtecResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.PUT).
+		WithURL(getUpdateClusterDeleteProtecUri(util.StringValue(request.ClusterID))).
+		WithBody(request).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// UpdateClusterDiskEncryp
+//
+// PARAMS:
+//   - request: the arguments to UpdateClusterDiskEncryp
+//
+// RETURNS:
+//   - UpdateClusterDiskEncrypResponse: The return type of the UpdateClusterDiskEncryp interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) UpdateClusterDiskEncryp(request *UpdateClusterDiskEncrypRequest) (*UpdateClusterDiskEncrypResponse, error) {
+	result := &UpdateClusterDiskEncrypResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.PUT).
+		WithURL(getUpdateClusterDiskEncrypUri(util.StringValue(request.ClusterID))).
 		WithBody(request).
 		WithResult(result).
 		Do()
@@ -892,6 +1182,28 @@ func (c *Client) UpdateNodeAttributesV2(request *UpdateNodeAttributesV2Request) 
 	err := bce.NewRequestBuilder(c).
 		WithMethod(http.PUT).
 		WithURL(getUpdateNodeAttributesV2Uri(util.StringValue(request.ClusterID), util.StringValue(request.InstanceID))).
+		WithBody(request).
+		WithResult(result).
+		Do()
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// UpgradeAddon
+//
+// PARAMS:
+//   - request: the arguments to UpgradeAddon
+//
+// RETURNS:
+//   - UpgradeAddonResponse: The return type of the UpgradeAddon interface.
+//   - error: nil if success otherwise the specific error
+func (c *Client) UpgradeAddon(request *UpgradeAddonRequest) (*UpgradeAddonResponse, error) {
+	result := &UpgradeAddonResponse{}
+	err := bce.NewRequestBuilder(c).
+		WithMethod(http.POST).
+		WithURL(getUpgradeAddonUri(util.StringValue(request.ClusterID))).
 		WithBody(request).
 		WithResult(result).
 		Do()

@@ -162,11 +162,78 @@ func TestClient_CheckContainerNetworkCIDR(t *testing.T) {
 	fmt.Println(string(data))
 	ExpectEqual(t.Errorf, nil, err)
 }
+func TestClient_CreateAClusterV2(t *testing.T) {
+	Cluster := &ClusterSpec{
+		ClusterID:      util.PtrString(""),
+		ClusterName:    util.PtrString(""),
+		ClusterType:    util.PtrString(""),
+		Description:    util.PtrString(""),
+		K8sVersion:     util.PtrString(""),
+		RuntimeType:    util.PtrString(""),
+		RuntimeVersion: util.PtrString(""),
+		VpcID:          util.PtrString(""),
+		VpcCIDR:        util.PtrString(""),
+		VpcCIDRIPv6:    util.PtrString(""),
+		Plugins:        []*string{},
+		MasterConfig: &MasterConfig{
+			MasterType:                 util.PtrString(""),
+			ClusterHA:                  util.PtrInt32(int32(0)),
+			ClusterBLBVPCSubnetID:      util.PtrString(""),
+			ManagedClusterMasterOption: nil,
+			ExposedPublic:              util.PtrBool(false),
+		},
+		ContainerNetworkConfig: &ContainerNetworkConfig{
+			Mode:                 util.PtrString(""),
+			IpVersion:            util.PtrString(""),
+			LbServiceVPCSubnetID: util.PtrString(""),
+			NodePortRangeMin:     util.PtrInt32(int32(0)),
+			NodePortRangeMax:     util.PtrInt32(int32(0)),
+			ClusterPodCIDR:       util.PtrString(""),
+			ClusterIPServiceCIDR: util.PtrString(""),
+			MaxPodsPerNode:       util.PtrInt32(int32(0)),
+			KubeProxyMode:        util.PtrString(""),
+		},
+		K8sCustomConfig: &K8SCustomConfig{
+			KubeAPIQPS:   util.PtrInt32(int32(0)),
+			KubeAPIBurst: util.PtrInt32(int32(0)),
+		},
+		PluginsConfig:          util.PtrString(""),
+		ForbidDelete:           util.PtrBool(false),
+		ResourceChargingOption: nil,
+		AuthenticateMode:       util.PtrString(""),
+		Tags:                   []*Tag{},
+	}
+	Options := &CreateClusterOptions{
+		SkipNetworkCheck: util.PtrBool(false),
+	}
+	createAClusterV2Request := &CreateAClusterV2Request{
+		Cluster: Cluster,
+		Masters: []*InstanceSet{},
+		Nodes:   []*InstanceSet{},
+		Options: Options,
+	}
+	result := &CreateAClusterV2Response{}
+	result, err := CCE_CLIENT.CreateAClusterV2(createAClusterV2Request)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
 func TestClient_CreateAShrinkingNodeGroupTaskV2(t *testing.T) {
 	DeleteOption := &DeleteOption{
-		DeleteResource:    util.PtrBool(false),
-		DeleteCDSSnapshot: util.PtrBool(false),
-		MoveOut:           util.PtrBool(false),
+		DeleteResource:      util.PtrBool(false),
+		DeleteCDSSnapshot:   util.PtrBool(false),
+		MoveOut:             util.PtrBool(false),
+		DrainNode:           util.PtrBool(false),
+		Rebuild:             util.PtrBool(false),
+		BatchRefundResource: util.PtrBool(false),
 	}
 	createAShrinkingNodeGroupTaskV2Request := &CreateAShrinkingNodeGroupTaskV2Request{
 		ClusterID:            util.PtrString(""),
@@ -335,6 +402,27 @@ func TestClient_CreateNodeGroupV2(t *testing.T) {
 	fmt.Println(string(data))
 	ExpectEqual(t.Errorf, nil, err)
 }
+func TestClient_DeleteCluster(t *testing.T) {
+	deleteClusterRequest := &DeleteClusterRequest{
+		ClusterID:         util.PtrString(""),
+		DeleteResource:    util.PtrBool(false),
+		DeleteCDSSnapshot: util.PtrBool(false),
+		MoveOut:           util.PtrBool(false),
+	}
+	result := &DeleteClusterResponse{}
+	result, err := CCE_CLIENT.DeleteCluster(deleteClusterRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
 func TestClient_DeleteNodeGroupV2(t *testing.T) {
 	deleteNodeGroupV2Request := &DeleteNodeGroupV2Request{
 		ClusterID:          util.PtrString(""),
@@ -358,9 +446,12 @@ func TestClient_DeleteNodeGroupV2(t *testing.T) {
 }
 func TestClient_DeleteNodesClusterScalingV2(t *testing.T) {
 	DeleteOption := &DeleteOption{
-		DeleteResource:    util.PtrBool(false),
-		DeleteCDSSnapshot: util.PtrBool(false),
-		MoveOut:           util.PtrBool(false),
+		DeleteResource:      util.PtrBool(false),
+		DeleteCDSSnapshot:   util.PtrBool(false),
+		MoveOut:             util.PtrBool(false),
+		DrainNode:           util.PtrBool(false),
+		Rebuild:             util.PtrBool(false),
+		BatchRefundResource: util.PtrBool(false),
 	}
 	deleteNodesClusterScalingV2Request := &DeleteNodesClusterScalingV2Request{
 		ClusterID:    util.PtrString(""),
@@ -370,6 +461,80 @@ func TestClient_DeleteNodesClusterScalingV2(t *testing.T) {
 	}
 	result := &DeleteNodesClusterScalingV2Response{}
 	result, err := CCE_CLIENT.DeleteNodesClusterScalingV2(deleteNodesClusterScalingV2Request)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_GetAdminKubeconfig(t *testing.T) {
+	getAdminKubeconfigRequest := &GetAdminKubeconfigRequest{
+		ClusterID: util.PtrString(""),
+		Type:      util.PtrString(""),
+	}
+	result := &GetAdminKubeconfigResponse{}
+	result, err := CCE_CLIENT.GetAdminKubeconfig(getAdminKubeconfigRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_GetCluster(t *testing.T) {
+	getClusterRequest := &GetClusterRequest{
+		ClusterID: util.PtrString(""),
+	}
+	result := &GetClusterResponse{}
+	result, err := CCE_CLIENT.GetCluster(getClusterRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_GetClusterEventSteps(t *testing.T) {
+	getClusterEventStepsRequest := &GetClusterEventStepsRequest{
+		ClusterID: util.PtrString(""),
+	}
+	result := &GetClusterEventStepsResponse{}
+	result, err := CCE_CLIENT.GetClusterEventSteps(getClusterEventStepsRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_GetComponentStatusV2(t *testing.T) {
+	getComponentStatusV2Request := &GetComponentStatusV2Request{
+		ClusterID: util.PtrString(""),
+		Addons:    util.PtrString(""),
+	}
+	result := &GetComponentStatusV2Response{}
+	result, err := CCE_CLIENT.GetComponentStatusV2(getComponentStatusV2Request)
 	if err != nil {
 		fmt.Println("request failed:", err)
 		return
@@ -642,6 +807,50 @@ func TestClient_HasInspectingTask(t *testing.T) {
 	err := CCE_CLIENT.HasInspectingTask(hasInspectingTaskRequest)
 	ExpectEqual(t.Errorf, nil, err)
 }
+func TestClient_InstallAddon(t *testing.T) {
+	installAddonRequest := &InstallAddonRequest{
+		ClusterID: util.PtrString(""),
+		Name:      util.PtrString(""),
+		Params:    util.PtrString(""),
+		Version:   util.PtrString(""),
+	}
+	result := &InstallAddonResponse{}
+	result, err := CCE_CLIENT.InstallAddon(installAddonRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_ListClusters(t *testing.T) {
+	listClustersRequest := &ListClustersRequest{
+		KeywordType: util.PtrString(""),
+		Keyword:     util.PtrString(""),
+		OrderBy:     util.PtrString(""),
+		Order:       util.PtrString(""),
+		PageNo:      util.PtrInt32(int32(0)),
+		PageSize:    util.PtrInt32(int32(0)),
+	}
+	result := &ListClustersResponse{}
+	result, err := CCE_CLIENT.ListClusters(listClustersRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
 func TestClient_ListDiagnosisReports(t *testing.T) {
 	listDiagnosisReportsRequest := &ListDiagnosisReportsRequest{
 		ClusterID:    util.PtrString(""),
@@ -711,9 +920,12 @@ func TestClient_ModifyNodeGroupNodeShrinkProtectionStatusV2(t *testing.T) {
 }
 func TestClient_ModifyTheNumberOfNodeReplicasInANodeGroupV2(t *testing.T) {
 	DeleteOption := &DeleteOption{
-		DeleteResource:    util.PtrBool(false),
-		DeleteCDSSnapshot: util.PtrBool(false),
-		MoveOut:           util.PtrBool(false),
+		DeleteResource:      util.PtrBool(false),
+		DeleteCDSSnapshot:   util.PtrBool(false),
+		MoveOut:             util.PtrBool(false),
+		DrainNode:           util.PtrBool(false),
+		Rebuild:             util.PtrBool(false),
+		BatchRefundResource: util.PtrBool(false),
 	}
 	modifyTheNumberOfNodeReplicasInANodeGroupV2Request := &ModifyTheNumberOfNodeReplicasInANodeGroupV2Request{
 		ClusterID:       util.PtrString(""),
@@ -889,6 +1101,47 @@ func TestClient_SynchronizeNodeMetadataV2(t *testing.T) {
 	fmt.Println(string(data))
 	ExpectEqual(t.Errorf, nil, err)
 }
+func TestClient_UnInstallAddon(t *testing.T) {
+	unInstallAddonRequest := &UnInstallAddonRequest{
+		ClusterID:    util.PtrString(""),
+		Name:         util.PtrString(""),
+		InstanceName: util.PtrString(""),
+	}
+	result := &UnInstallAddonResponse{}
+	result, err := CCE_CLIENT.UnInstallAddon(unInstallAddonRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_UpdateAddon(t *testing.T) {
+	updateAddonRequest := &UpdateAddonRequest{
+		ClusterID:    util.PtrString(""),
+		Name:         util.PtrString(""),
+		InstanceName: util.PtrString(""),
+		Params:       util.PtrString(""),
+	}
+	result := &UpdateAddonResponse{}
+	result, err := CCE_CLIENT.UpdateAddon(updateAddonRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
 func TestClient_UpdateAutoscalerConfigurationV2(t *testing.T) {
 	CustomConfigs := make(map[string]string)
 	updateAutoscalerConfigurationV2Request := &UpdateAutoscalerConfigurationV2Request{
@@ -908,6 +1161,71 @@ func TestClient_UpdateAutoscalerConfigurationV2(t *testing.T) {
 	}
 	result := &UpdateAutoscalerConfigurationV2Response{}
 	result, err := CCE_CLIENT.UpdateAutoscalerConfigurationV2(updateAutoscalerConfigurationV2Request)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_UpdateClusterCert(t *testing.T) {
+	ConfigureAPIServerCertSAN := &ConfigureAPIServerCertSAN{
+		ClusterID:        util.PtrString(""),
+		ApiServerCertSAN: []*string{},
+	}
+	updateClusterCertRequest := &UpdateClusterCertRequest{
+		ClusterID:                 util.PtrString(""),
+		ConfigureAPIServerCertSAN: ConfigureAPIServerCertSAN,
+	}
+	result := &UpdateClusterCertResponse{}
+	result, err := CCE_CLIENT.UpdateClusterCert(updateClusterCertRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_UpdateClusterDeleteProtec(t *testing.T) {
+	updateClusterDeleteProtecRequest := &UpdateClusterDeleteProtecRequest{
+		ClusterID:    util.PtrString(""),
+		ForbidDelete: util.PtrBool(false),
+	}
+	result := &UpdateClusterDeleteProtecResponse{}
+	result, err := CCE_CLIENT.UpdateClusterDeleteProtec(updateClusterDeleteProtecRequest)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_UpdateClusterDiskEncryp(t *testing.T) {
+	ConfigureKMSEncryption := &ConfigureKMSEncryption{
+		Action:   util.PtrString(""),
+		KmsKeyID: util.PtrString(""),
+	}
+	updateClusterDiskEncrypRequest := &UpdateClusterDiskEncrypRequest{
+		ClusterID:              util.PtrString(""),
+		ConfigureKMSEncryption: ConfigureKMSEncryption,
+	}
+	result := &UpdateClusterDiskEncrypResponse{}
+	result, err := CCE_CLIENT.UpdateClusterDiskEncryp(updateClusterDiskEncrypRequest)
 	if err != nil {
 		fmt.Println("request failed:", err)
 		return
@@ -958,6 +1276,28 @@ func TestClient_UpdateNodeAttributesV2(t *testing.T) {
 	}
 	result := &UpdateNodeAttributesV2Response{}
 	result, err := CCE_CLIENT.UpdateNodeAttributesV2(updateNodeAttributesV2Request)
+	if err != nil {
+		fmt.Println("request failed:", err)
+		return
+	}
+	data, err := json.MarshalIndent(result, "", "    ")
+	if err != nil {
+		fmt.Println("json marshalIndent failed:", err)
+		return
+	}
+	fmt.Println(string(data))
+	ExpectEqual(t.Errorf, nil, err)
+}
+func TestClient_UpgradeAddon(t *testing.T) {
+	upgradeAddonRequest := &UpgradeAddonRequest{
+		ClusterID:     util.PtrString(""),
+		Name:          util.PtrString(""),
+		TargetVersion: util.PtrString(""),
+		InstanceName:  util.PtrString(""),
+		Params:        util.PtrString(""),
+	}
+	result := &UpgradeAddonResponse{}
+	result, err := CCE_CLIENT.UpgradeAddon(upgradeAddonRequest)
 	if err != nil {
 		fmt.Println("request failed:", err)
 		return

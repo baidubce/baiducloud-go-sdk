@@ -19,9 +19,12 @@ func DeleteNodesClusterScalingV2() {
 		return
 	}
 	DeleteOption := &cce.DeleteOption{
-		DeleteResource:    util.PtrBool(false),
-		DeleteCDSSnapshot: util.PtrBool(false),
-		MoveOut:           util.PtrBool(false),
+		DeleteResource:      util.PtrBool(false),
+		DeleteCDSSnapshot:   util.PtrBool(false),
+		MoveOut:             util.PtrBool(false),
+		DrainNode:           util.PtrBool(false),
+		Rebuild:             util.PtrBool(false),
+		BatchRefundResource: util.PtrBool(false),
 	}
 	deleteNodesClusterScalingV2Request := &cce.DeleteNodesClusterScalingV2Request{
 		ClusterID:    util.PtrString(""),

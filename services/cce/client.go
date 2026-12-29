@@ -23,21 +23,23 @@ const (
 
 	CONSTANT_ATTACH_INSTANCES = "attachInstances"
 
-	CONSTANT_INSTANCE_SCALE_DOWN = "instanceScaleDown"
+	CONSTANT_DIAGNOSIS = "diagnosis"
+
+	CONSTANT_REPORT = "report"
+
+	CONSTANT_ADDON = "addon"
+
+	CONSTANT_INSPECTION = "inspection"
 
 	CONSTANT_AUTOSCALER = "autoscaler"
 
 	CONSTANT_NET = "net"
 
-	CONSTANT_RECOMMEND_CLUSTERIP_CIDR = "recommend_clusterip_cidr"
-
-	CONSTANT_DIAGNOSIS = "diagnosis"
-
-	CONSTANT_REPORT = "report"
-
-	CONSTANT_INSPECTION = "inspection"
-
 	CONSTANT_RECOMMEND_CONTAINER_CIDR = "recommend_container_cidr"
+
+	CONSTANT_KUBECONFIG = "kubeconfig"
+
+	CONSTANT_ADMIN = "admin"
 
 	CONSTANT_REPLICAS = "replicas"
 
@@ -45,13 +47,33 @@ const (
 
 	CONSTANT_INSTANCES = "instances"
 
-	CONSTANT_CHECK_CLUSTERIP_CIDR = "check_clusterip_cidr"
-
-	CONSTANT_INSPECTION_PLAN = "inspection_plan"
-
 	CONSTANT_SYNC = "sync"
 
 	CONSTANT_DIAGNOSES = "diagnoses"
+
+	CONSTANT_KMSENCRYPTION = "kmsencryption"
+
+	CONSTANT_INSTANCE = "instance"
+
+	CONSTANT_CHECK_AUXILIARYIP_CIDR = "check_auxiliaryip_cidr"
+
+	CONSTANT_UPGRADE = "upgrade"
+
+	CONSTANT_FORBIDDELETE = "forbiddelete"
+
+	CONSTANT_SCALEUP = "scaleup"
+
+	CONSTANT_INSPECTIONS = "inspections"
+
+	CONSTANT_INSTANCE_SCALE_DOWN = "instanceScaleDown"
+
+	CONSTANT_RECOMMEND_CLUSTERIP_CIDR = "recommend_clusterip_cidr"
+
+	CONSTANT_APISERVERCERTSAN = "apiservercertsan"
+
+	CONSTANT_CHECK_CLUSTERIP_CIDR = "check_clusterip_cidr"
+
+	CONSTANT_INSPECTION_PLAN = "inspection_plan"
 
 	CONSTANT_API = "api"
 
@@ -63,25 +85,19 @@ const (
 
 	CONSTANT_MACHINE_SPECS = "machine-specs"
 
-	CONSTANT_INSTANCE = "instance"
-
 	CONSTANT_INSPECTION_REPORTER_TYPE = "inspection_reporter_type"
 
 	CONSTANT_EVENT = "event"
-
-	CONSTANT_CHECK_AUXILIARYIP_CIDR = "check_auxiliaryip_cidr"
 
 	CONSTANT_INSPECTION_ITEMS = "inspection_items"
 
 	CONSTANT_TASK = "task"
 
-	CONSTANT_SCALEUP = "scaleup"
-
 	CONSTANT_INSPECTION_LATEST_REPORT = "inspection_latest_report"
 
-	CONSTANT_INSPECTIONS = "inspections"
-
 	CONSTANT_CHECK_CONTAINER_NETWORK_CIDR = "check_container_network_cidr"
+
+	CONSTANT_CLUSTERS = "clusters"
 
 	CONSTANT_SCALEDOWN = "scaledown"
 )
@@ -114,6 +130,9 @@ func getCheckClusterIPCIDRUri() string {
 func getCheckContainerNetworkCIDRUri() string {
 	return bce.URI_PREFIX + CONSTANT_V2 + bce.URI_PREFIX + CONSTANT_NET + bce.URI_PREFIX + CONSTANT_CHECK_CONTAINER_NETWORK_CIDR
 }
+func getCreateAClusterV2Uri() string {
+	return bce.URI_PREFIX + CONSTANT_V2 + bce.URI_PREFIX + CONSTANT_CLUSTER
+}
 func getCreateAShrinkingNodeGroupTaskV2Uri(ClusterID string, InstanceGroupID string) string {
 	return bce.URI_PREFIX + CONSTANT_V2 + bce.URI_PREFIX + CONSTANT_CLUSTER + bce.URI_PREFIX + ClusterID + bce.URI_PREFIX + CONSTANT_INSTANCEGROUP + bce.URI_PREFIX + InstanceGroupID + bce.URI_PREFIX + CONSTANT_SCALEDOWN
 }
@@ -132,11 +151,26 @@ func getCreateInspectionUri(ClusterID string) string {
 func getCreateNodeGroupV2Uri(ClusterID string) string {
 	return bce.URI_PREFIX + CONSTANT_V2 + bce.URI_PREFIX + CONSTANT_CLUSTER + bce.URI_PREFIX + ClusterID + bce.URI_PREFIX + CONSTANT_INSTANCEGROUP
 }
+func getDeleteClusterUri(ClusterID string) string {
+	return bce.URI_PREFIX + CONSTANT_V2 + bce.URI_PREFIX + CONSTANT_CLUSTER + bce.URI_PREFIX + ClusterID
+}
 func getDeleteNodeGroupV2Uri(ClusterID string, InstanceGroupID string) string {
 	return bce.URI_PREFIX + CONSTANT_V2 + bce.URI_PREFIX + CONSTANT_CLUSTER + bce.URI_PREFIX + ClusterID + bce.URI_PREFIX + CONSTANT_INSTANCEGROUP + bce.URI_PREFIX + InstanceGroupID
 }
 func getDeleteNodesClusterScalingV2Uri(ClusterID string) string {
 	return bce.URI_PREFIX + CONSTANT_V2 + bce.URI_PREFIX + CONSTANT_CLUSTER + bce.URI_PREFIX + ClusterID + bce.URI_PREFIX + CONSTANT_INSTANCES
+}
+func getGetAdminKubeconfigUri(ClusterID string, Type string) string {
+	return bce.URI_PREFIX + CONSTANT_V2 + bce.URI_PREFIX + CONSTANT_KUBECONFIG + bce.URI_PREFIX + ClusterID + bce.URI_PREFIX + CONSTANT_ADMIN + bce.URI_PREFIX + Type
+}
+func getGetClusterUri(ClusterID string) string {
+	return bce.URI_PREFIX + CONSTANT_V2 + bce.URI_PREFIX + CONSTANT_CLUSTER + bce.URI_PREFIX + ClusterID
+}
+func getGetClusterEventStepsUri(ClusterID string) string {
+	return bce.URI_PREFIX + CONSTANT_V2 + bce.URI_PREFIX + CONSTANT_EVENT + bce.URI_PREFIX + CONSTANT_CLUSTER + bce.URI_PREFIX + ClusterID
+}
+func getGetComponentStatusV2Uri(ClusterID string) string {
+	return bce.URI_PREFIX + CONSTANT_V2 + bce.URI_PREFIX + CONSTANT_CLUSTER + bce.URI_PREFIX + ClusterID + bce.URI_PREFIX + CONSTANT_ADDON
 }
 func getGetDiagnosisReportDetailUri(ClusterID string, TaskID string) string {
 	return bce.URI_PREFIX + CONSTANT_V2 + bce.URI_PREFIX + CONSTANT_CLUSTER + bce.URI_PREFIX + ClusterID + bce.URI_PREFIX + CONSTANT_DIAGNOSIS + bce.URI_PREFIX + TaskID + bce.URI_PREFIX + CONSTANT_REPORT
@@ -180,6 +214,12 @@ func getGetTheListOfClusterNodesV2Uri(ClusterID string) string {
 func getHasInspectingTaskUri(ClusterID string) string {
 	return bce.URI_PREFIX + CONSTANT_V2 + bce.URI_PREFIX + CONSTANT_CLUSTER + bce.URI_PREFIX + ClusterID + bce.URI_PREFIX + CONSTANT_INSPECTION_IS_RUNNING
 }
+func getInstallAddonUri(ClusterID string) string {
+	return bce.URI_PREFIX + CONSTANT_V2 + bce.URI_PREFIX + CONSTANT_CLUSTER + bce.URI_PREFIX + ClusterID + bce.URI_PREFIX + CONSTANT_ADDON
+}
+func getListClustersUri() string {
+	return bce.URI_PREFIX + CONSTANT_V2 + bce.URI_PREFIX + CONSTANT_CLUSTERS
+}
 func getListDiagnosisReportsUri(ClusterID string) string {
 	return bce.URI_PREFIX + CONSTANT_V2 + bce.URI_PREFIX + CONSTANT_CLUSTER + bce.URI_PREFIX + ClusterID + bce.URI_PREFIX + CONSTANT_DIAGNOSES
 }
@@ -213,8 +253,23 @@ func getStepsToObtainNodeEventsV2Uri(InstanceID string) string {
 func getSynchronizeNodeMetadataV2Uri(ClusterID string) string {
 	return bce.URI_PREFIX + CONSTANT_V2 + bce.URI_PREFIX + CONSTANT_SYNC + bce.URI_PREFIX + CONSTANT_CLUSTER + bce.URI_PREFIX + ClusterID + bce.URI_PREFIX + CONSTANT_INSTANCES
 }
+func getUnInstallAddonUri(ClusterID string) string {
+	return bce.URI_PREFIX + CONSTANT_V2 + bce.URI_PREFIX + CONSTANT_CLUSTER + bce.URI_PREFIX + ClusterID + bce.URI_PREFIX + CONSTANT_ADDON
+}
+func getUpdateAddonUri(ClusterID string) string {
+	return bce.URI_PREFIX + CONSTANT_V2 + bce.URI_PREFIX + CONSTANT_CLUSTER + bce.URI_PREFIX + ClusterID + bce.URI_PREFIX + CONSTANT_ADDON
+}
 func getUpdateAutoscalerConfigurationV2Uri(ClusterID string) string {
 	return bce.URI_PREFIX + CONSTANT_V2 + bce.URI_PREFIX + CONSTANT_AUTOSCALER + bce.URI_PREFIX + ClusterID
+}
+func getUpdateClusterCertUri(ClusterID string) string {
+	return bce.URI_PREFIX + CONSTANT_V2 + bce.URI_PREFIX + CONSTANT_CLUSTER + bce.URI_PREFIX + ClusterID + bce.URI_PREFIX + CONSTANT_APISERVERCERTSAN
+}
+func getUpdateClusterDeleteProtecUri(ClusterID string) string {
+	return bce.URI_PREFIX + CONSTANT_V2 + bce.URI_PREFIX + CONSTANT_CLUSTER + bce.URI_PREFIX + ClusterID + bce.URI_PREFIX + CONSTANT_FORBIDDELETE
+}
+func getUpdateClusterDiskEncrypUri(ClusterID string) string {
+	return bce.URI_PREFIX + CONSTANT_V2 + bce.URI_PREFIX + CONSTANT_CLUSTER + bce.URI_PREFIX + ClusterID + bce.URI_PREFIX + CONSTANT_KMSENCRYPTION
 }
 func getUpdateInspectionItemsUri(ClusterID string) string {
 	return bce.URI_PREFIX + CONSTANT_V2 + bce.URI_PREFIX + CONSTANT_CLUSTER + bce.URI_PREFIX + ClusterID + bce.URI_PREFIX + CONSTANT_INSPECTION_ITEMS
@@ -224,6 +279,9 @@ func getUpdateInspectionSubscriptionConfigUri(ClusterID string) string {
 }
 func getUpdateNodeAttributesV2Uri(ClusterID string, InstanceID string) string {
 	return bce.URI_PREFIX + CONSTANT_V2 + bce.URI_PREFIX + CONSTANT_CLUSTER + bce.URI_PREFIX + ClusterID + bce.URI_PREFIX + CONSTANT_INSTANCE + bce.URI_PREFIX + InstanceID
+}
+func getUpgradeAddonUri(ClusterID string) string {
+	return bce.URI_PREFIX + CONSTANT_V2 + bce.URI_PREFIX + CONSTANT_CLUSTER + bce.URI_PREFIX + ClusterID + bce.URI_PREFIX + CONSTANT_ADDON + bce.URI_PREFIX + CONSTANT_UPGRADE
 }
 func getViewTaskDetailsV2Uri(TaskType string, TaskID string) string {
 	return bce.URI_PREFIX + CONSTANT_V2 + bce.URI_PREFIX + CONSTANT_TASK + bce.URI_PREFIX + TaskType + bce.URI_PREFIX + TaskID
